@@ -1,0 +1,49 @@
+---
+name: make-a-reel
+description: Write an approval-ready script and, on approval, create a vertical reel with ElevenLabs narration. Use for topic-only reel requests or a named Paper Desk tabletop collage, Plot Twist 3D demo, or Vox Paper Collage editorial explainer, including storyboards and shot prompts.
+---
+
+# Make a reel from any topic
+
+Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
+
+## Choose one style
+
+| Style | Choose it when | Production notes |
+| --- | --- | --- |
+| Paper Desk · tabletop paper collage | An arrangement of physical pieces can make one idea understandable. Use it for a preference moving between chats, a sequence or a comparison. | [Paper Desk](references/paper-desk.md) |
+| Plot Twist · 3D demo with a surprise reveal | An honest, interesting setup creates an expectation and one hard cut can overturn it. Use it for a product, event or everyday consequence. | [Plot Twist](references/plot-twist.md) |
+| Vox Paper Collage · editorial documentary collage | A visual clue, source, contrast or dataset can carry a short investigation. Use it when the viewer should see how we know something. | [Vox Paper Collage](references/vox-paper-collage.md) |
+
+Honor the named style. When the user gives only a topic, choose the strongest fit and give a one-line reason alongside the draft. If more than one fits equally and there is no stated preference, use Paper Desk. Read the selected style's production notes before writing. They cover writing, narration, materials, camera, motion, edit rhythm, typography, sound and the final check. For revisions, carry forward the selected style unless asked to switch.
+
+## Write for the ear and the picture
+
+Write the one thought the viewer should leave with. Choose a concrete opening that can be seen and spoken in the first second. Use a real detail from the brief, or make a hypothetical example clear. For factual topics, verify the central claim and any names, numbers or cause-and-effect statement that drives the story. Where a claim depends on visible evidence, identify that evidence during the draft.
+
+Write in the user's voice when a sample is supplied. Prefer spoken, specific language and one new thought per beat. Give the narration and the picture different jobs: the picture can show where the slip goes, while the voice explains why it will matter next Friday. Cut a line if the story reads just as well without it. Finish by answering the opening question or resolving the visual setup. Add a call to action when the brief calls for one.
+
+Read the draft through at the intended pace. Listen for a mouthful, an unexplained term, a repeated point or a generic hook that could introduce any topic. Budget time for actions, comprehension and silence. Estimate the runtime using the actual word count and the style's read pace; a visual reveal or document can take longer than its spoken line. Shorten an overfull draft before approval.
+
+### Edit every script with Clear Professional Writing
+
+Apply the [Clear Professional Writing standard](references/clear-professional-writing.md) while drafting and again after revisions, before asking for approval. Use the installed `clear-professional-writing` skill when available. The included reference carries the same standard for use in other environments.
+
+Read each spoken line in context. If it sounds polished but says little, identify who does what, what changes, and what supports the claim. Rewrite the line around that change. Cut repeated explanations, stock openings and staged lists. Keep terms the audience needs, the user's phrasing, and details that earn their place in the story. Apply the same judgment to original on-screen copy. Preserve source quotations and the wording used in approved captions.
+
+Read the revision aloud in the selected style. In Paper Desk, give the listener one concrete change to follow as the hands work. In Plot Twist, keep a purposeful pause or double meaning that earns the reveal. In Vox Paper Collage, keep the qualifiers the evidence requires. Preserve intentional warmth, humor and rhythm. Present the polished script directly. For a requested writing audit, show only the passages worth changing, why, and a concrete rewrite. Bring proposed edits to previously approved narration back through the existing approval step.
+
+## Get the script approved
+
+Present one recommended draft for a new reel. Include the selected style, estimated runtime, exact voiceover as clean readable paragraphs, and a compact beat list with the key visual actions and necessary on-screen words. Keep pronunciation notes, performance directions and source links outside spoken copy. For a silent reel, present the exact on-screen copy and visual beats as the script. For a script-only or storyboard-only request, deliver the requested material.
+
+For a finished reel, ask once whether to produce this version and wait for the user's approval before generating narration, visual assets or the video. Research and written shot planning belong in the draft. A request for edits means revise and return the updated wording. Approval of a named style alone leaves the script pending. “Yes,” “approved,” or “make it” in response to an identified draft is sufficient. If the user supplies an already-approved script and asks for production, proceed with that exact version. Carry approval forward across the voiceover, captions and export. Bring a proposed change to spoken wording back for approval; ordinary timing, framing and audio adjustments can proceed.
+
+## Produce the approved reel
+
+1. **Record the approved words with ElevenLabs.** Use the user's chosen voice when specified, else select an available voice suited to the language and the selected style's performance direction. Keep the same narrator throughout unless different speakers are part of the brief. Use an authenticated ElevenLabs connection or its speech-with-timing API. Keep directions outside the text sent for speech. Listen for names, acronyms, emphasis, pauses and clipped starts or ends. Correct pronunciation using supported controls. Honor requests for silence or supplied recorded narration. If ElevenLabs access is unavailable, retain the approved copy and identify the connection needed. Use another voice provider only if the user explicitly chooses one. [ElevenLabs speech with timing](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps)
+   With a configured API key, the packaged helper accepts the approved spoken text as a UTF-8 file. Run `python3 scripts/narrate.py --script approved.txt --voice-id VOICE_ID --out take-01` from the skill directory. It saves the recording, exact text and both alignment variants together. The direct API or an authenticated ElevenLabs app is also suitable when using this guide in another environment.
+
+2. **Time the edit to the recorded performance.** Use returned character timings to form words or phrases using the conventions of the language. Where timings are unavailable, align the final recording to the approved text. Use the approved spelling in captions and check spoken expansions of numbers and abbreviations. Apply the selected style's caption rhythm. Keep everything legible in the vertical safe area.
+3. **Build each shot.** Specify its exact cue, start frame, one meaningful action, camera behavior and readable end frame. Generate or film original material and preserve supplied footage, products and artwork. Carry objects, screen direction and lighting across related beats. When a live-action or cutout hand enters the frame, keep the wrist, cuff and sleeve connected to the entry edge through the entire reach and withdrawal. Check the deepest reach on the exported crop. For a request limited to shot prompts, supply these instructions in the selected style.
+4. **Review and deliver.** Watch the actual 9:16 export at phone size with sound for script fidelity, intelligibility and timing, then mute it to check the visual argument. Check the opening second, decisive beat, final reading hold, overlays and audio/video duration. Follow the selected style's own final check. Deliver the playable video for a production request. If a required capability is missing, deliver usable work and label its status accurately.

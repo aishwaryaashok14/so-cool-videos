@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reel-studio",
+  "version": "1.1.2",
+  "description": "Create script-approved vertical reels in three styles with ElevenLabs narration and style-specific production direction."
+}

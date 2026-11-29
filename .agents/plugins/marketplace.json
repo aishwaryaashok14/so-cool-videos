@@ -1,0 +1,11 @@
+{
+  "name": "so-cool-videos",
+  "plugins": [
+    {
+      "name": "reel-studio",
+      "source": { "source": "local", "path": "./plugins/reel-studio" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
