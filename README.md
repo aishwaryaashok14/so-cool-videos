@@ -26,7 +26,7 @@ codex plugin marketplace add aishwaryaashok14/so-cool-videos
 
 ## Make a reel
 
-**[Browse the Instagram explainer style library](plugins/reel-studio/skills/make-a-reel/references/instagram-explainer-styles.md)** for eight sourced formats. Each card includes original Reels, reported reception, what to film or animate, and a sample request. Try “Explain how an agent chooses a tool as a hand-drawn explainer,” or give just the topic and let the workflow choose.
+**[Browse the Instagram explainer style library](plugins/reel-studio/skills/make-a-reel/references/instagram-explainer-styles.md)** for eight sourced formats. Each format links to original Reels and a dedicated production guide covering staging, writing, motion, sound, silent delivery, a worked beat sheet and repairs for common editing problems. Try “Explain how an agent chooses a tool as a hand-drawn explainer,” or give just the topic and let the workflow choose.
 
 > Make a reel about why bread rises. Paper Desk style.
 

@@ -9,13 +9,20 @@ Use a topic as the brief. Carry forward the user's audience, language, runtime, 
 | Paper Desk · tabletop paper collage | An arrangement of physical pieces can make one idea understandable. Use it for a preference moving between chats, a sequence or a comparison. | [Paper Desk](#paper-desk) |
 | Plot Twist · 3D demo with a surprise reveal | An honest, interesting setup creates an expectation and one hard cut can overturn it. Use it for a product, event or everyday consequence. | [Plot Twist](#plot-twist) |
 | Vox Paper Collage · editorial documentary collage | A visual clue, source, contrast or dataset can carry a short investigation. Use it when the viewer should see how we know something. | [Vox Paper Collage](#vox-paper-collage) |
-| Instagram explainer formats | Choose a hand-drawn explainer, object demonstration, green-screen commentary, map explainer, two-character skit, screen-recorded walkthrough, animated diagram or 3D cutaway. | [Style selector, original Reels and production cards](#instagram-explainer-style-library) |
+| Hand-drawn explainer | A pen stroke or new mark discloses a relationship. Also called a whiteboard or live-drawing explainer. | [Production guide](#hand-drawn-explainer-production-guide) |
+| Object demonstration | A viewer can see the outcome on a real object. Includes hands-on tests and side-by-side product demos. | [Production guide](#object-demonstration-production-guide) |
+| Green-screen commentary | A host can locate and interpret a visible feature in a photo, chart, document or clip. | [Production guide](#green-screen-commentary-production-guide) |
+| Map explainer | A route, boundary or distribution makes a spatial relationship intelligible. | [Production guide](#map-explainer-production-guide) |
+| Two-character skit | Two roles making a decision can expose a rule. Includes solo role-play and dialogue sketches. | [Production guide](#two-character-skit-production-guide) |
+| Screen-recorded walkthrough | Someone needs to reproduce a real interface action. Includes a screencast or software tutorial. | [Production guide](#screen-recorded-walkthrough-production-guide) |
+| Animated diagram | An abstract process becomes clear when one entity visibly changes state. Includes 2D motion-graphics explainers. | [Production guide](#animated-diagram-production-guide) |
+| 3D cutaway | A section reveals real depth, clearance or contact. Includes see-through mechanism explainers. | [Production guide](#3d-cutaway-production-guide) |
 
 Honor a named format or a recognizable reference. Hunter Has Ideas selects Paper Desk, TOASTED selects Plot Twist, and a Vox-style paper investigation selects Vox Paper Collage. Resolve other creator references through the linked examples. If the creator uses several formats, match the referenced post or describe the treatment you inferred. Carry the choice forward through revisions.
 
 For a topic alone, use the [Instagram style selector](#instagram-explainer-style-library) alongside the three project treatments. Pick the format whose visible action best answers the question using the materials available. Drawing a relationship, moving paper pieces and demonstrating the actual object are different choices. Give one sentence explaining the choice. If equally suitable, prefer Paper Desk. For a named format with a missing asset, draft the requested treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
 
-Read the selected production card before writing. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
+Read the selected production guide before writing. Use its decisive visual action and continuity notes in the draft, then its shot instructions and failure checks in production. Adapt the worked timings to the brief and the actual performance. The sample storyboards and timing choices are original production suggestions. The linked creator examples document the format. Carry an explicitly silent brief through the export with no audio. For a voice-free brief, use optional natural sound only when it suits the request. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
 
 ## Write for the ear and the picture
 
@@ -231,6 +238,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ### Hand-drawn explainer
 
+[Full production guide](#hand-drawn-explainer-production-guide)
+
 **Watch.** Natalie Fratto starts her Crusoe case study on camera, then draws the energy problem and the company’s response. Viral Hooks lists 981.7K views for the 25 August Reel. Marcelina uses hand-drawn charts in a news roundup, which the same tracker lists at 114.4K views. [Crusoe Reel](https://www.instagram.com/p/Dcd0nZkCnAa) · [News roundup Reel](https://www.instagram.com/p/DZBk8FSteZG) · [Crusoe breakdown](https://viralhooks.org/database/42783-hand-drawn-business-case-study/) · [Roundup breakdown](https://viralhooks.org/database/37583-hand-drawn-data-viz-news-roundup/) · [Fratto on how she draws the series](https://www.linkedin.com/posts/nataliefratto_i-gained-155k-instagram-followers-in-the-activity-7477414448287084544-CIhO)
 
 **Build it.** Compose the finished drawing first so the last label fits. Lock the camera above the paper or record pen strokes on a tablet. Start with one entity. Draw the second as it enters the explanation, then add the arrow, crossing or missing link that changes the meaning. Speed up repetitive lettering and play the decisive stroke at reading speed. Return to the whole drawing.
@@ -240,6 +249,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Draw how an agent retrieves one saved preference when a new conversation starts.” The hand can trace the path from the new question to the stored note and back.
 
 ### Object demonstration
+
+[Full production guide](#object-demonstration-production-guide)
 
 **Watch.** Thoughtfully Designed asks viewers to inspect a gym weight stack. Scrptly recorded 1.9M views and found a similar invitation to look in five of the account’s six selected Reels. Craighill demonstrates how a conventional pen clip bends, then handles a wire-gate alternative. Viral Hooks lists 7.8M views for that Reel. [Weight-stack Reel](https://www.instagram.com/reel/DbxiVAcJWIY/) · [Pen-clip Reel](https://www.instagram.com/p/DU4ELyXkoV5) · [Six-Reel study](https://scrptly.io/learn/thoughtfully-designed-instagram-reels) · [Pen-clip breakdown](https://viralhooks.org/database/19406-explains-engineering-behind-pen-clips/)
 
@@ -251,6 +262,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ### Green-screen commentary
 
+[Full production guide](#green-screen-commentary-production-guide)
+
 **Watch.** Astro Alexandra talks over a James Webb telescope image and points out features against comparison images. Learning Nik uses a tiger photograph and visual comparisons to explain what prey can see. EditorOP’s 25 October snapshot lists 2.7M and 2.1M views respectively. Its selected sample contained 14 Instagram green screens. [Webb image Reel](https://www.instagram.com/reel/Dd4uJwZR28C/) · [Tiger Reel](https://www.instagram.com/reel/DeT1q6goGef/) · [Post-level figures and method](https://editorop.com/blog/green-screen-reels)
 
 **Build it.** Open with the source already readable. Place the presenter on the emptier side and line up their gaze or pointing hand with one feature. Enlarge that feature on the sentence that interprets it. Change the background when the evidence changes. Return to the original image so the viewer can find the feature unaided.
@@ -260,6 +273,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Use this old theatre programme to explain how to read the evening’s concert lineup.” Start with the full programme, then point to the specific line that answers the question.
 
 ### Map explainer
+
+[Full production guide](#map-explainer-production-guide)
 
 **Watch.** Matt Forrest layers geography over an ancient US coastline. Psychopoly follows Karl Bushby’s walk with a route map and archive images. EditorOP’s 25 October snapshot lists 3.1M and 5.2M views respectively. Both pair a presenter with the map. [Coastline Reel](https://www.instagram.com/reel/Dd70KOytDrx/) · [Walking-route Reel](https://www.instagram.com/reel/DeKt8F4y_AS/) · [Post breakdowns and counts](https://editorop.com/blog/documentary-style-reels)
 
@@ -271,6 +286,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ### Two-character skit
 
+[Full production guide](#two-character-skit-production-guide)
+
 **Watch.** Jack Corbett plays a new CEO and the person explaining his pay in an NPR/Planet Money Reel. Viral Hooks lists 2.5M views. Chris Kohler plays two office workers discussing a business decline, and a character’s own habit makes the point. The skit family also has a measured upward trend in the November sample above. [NPR Reel](https://www.instagram.com/p/DYxXS31gzBB) · [Kohler Reel](https://www.instagram.com/reel/DfGoRHrA0cI/) · [NPR breakdown](https://viralhooks.org/database/30431-skit-explains-ceo-pay-loophole/) · [Kohler scene breakdown](https://shorti.ai/en/v/instagram_DfGoRHrA0cI)
 
 **Build it.** Give each role a reason to speak. Start on a request, refusal or choice. Let one person act on a plausible assumption, let the other introduce the missing rule, and replay the decision with the consequence visible. Film both angles with fixed opposing eyelines. A prop, position or wardrobe cue should identify each speaker before the captions do.
@@ -280,6 +297,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Explain an ambiguous product requirement as a PM and an engineer trying to decide whether a feature is done.” Let the second character try a concrete case that the first forgot to specify.
 
 ### Screen-recorded walkthrough
+
+[Full production guide](#screen-recorded-walkthrough-production-guide)
 
 **Watch.** Nolan Perkins builds a supermarket aisle from flat components inside Figma. The detailed post record lists 1.1M views for the 18 November Reel and identifies it as a Figma partnership. Miss Excel demonstrates email colour-coding over a screen recording. EditorOP recorded 941.8K views on 25 October. [Figma Reel](https://www.instagram.com/p/Df4yslKt88d) · [Miss Excel Reel](https://www.instagram.com/reel/DeNdoFsCyl1/) · [Figma breakdown](https://viralhooks.org/database/51471-figma-3d-supermarket-aisle-tutorial/) · [Miss Excel breakdown](https://editorop.com/blog/green-screen-reels)
 
@@ -291,6 +310,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ### Animated diagram
 
+[Full production guide](#animated-diagram-production-guide)
+
 **Watch.** Hugues at @speedy_devv explains how a touchscreen works in a full-screen animation. He reported 12,265,011 views in his 21 October Instagram API snapshot. A second Reel uses the treatment for a phone keyboard. Gauss.Watt uses animated diagrams for mathematics and reported 290K+ views for its imaginary-number Reel by 23 November. [Touchscreen Reel](https://www.instagram.com/reel/DeW3kuNM2v5/) · [Keyboard Reel](https://www.instagram.com/reel/DeZ-ddqMWFE/) · [Creator’s figures and frames](https://getkeyframes.com/blogs/guides/43-million-views-in-30-days) · [Gauss.Watt’s three playable excerpts](https://claudiasolutions.com/videos)
 
 **Build it.** Assign each entity a stable shape and a short label. Open on the familiar outcome. Rewind to the starting condition, send one input through the system and animate only the element that changes at each beat. Reveal the result in the same visual vocabulary. Record the voice before setting holds, or use a short state label for each silent beat.
@@ -300,6 +321,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Animate what happens when two people try to book the last seat.” Keep the same seat icon on screen and illustrate the verified booking rule in the chosen system.
 
 ### 3D cutaway
+
+[Full production guide](#3d-cutaway-production-guide)
 
 **Watch.** See Through Works uses a transparent model to explain a tape measure’s loose hook. PostReadyGo shows frames and reports 37.8M views as of 12 November. A related engineering Reel by @desmontandoomundo reveals a wall and the surrounding soil in 3D. Its frame study recorded 16.78M plays on 7 November. [Wall Reel](https://www.instagram.com/reel/DfK3j32JpGS/) · [Tape-measure frames and count](https://www.postreadygo.com/playbooks/claude-everyday-object-3d-explainers) · [Wall frame study](https://aivideoeditingflows.com/faceless-theme-pages/profiles/desmontandoomundo/)
 
@@ -314,3 +337,351 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 A request can name a style and a topic in either order. “Why does lettering reverse in a lino print?” can open on a real block and its impression in an **object demonstration**. In a **hand-drawn explainer**, trace an asymmetric letter and mark where its left edge lands after the transfer. In an **animated diagram**, assign a dot to one corner and keep that dot visible as the surfaces meet and separate. Each route answers the same question through a different visible action.
 
 When updating this library, add a format only when there are traceable Instagram examples, evidence of repeated explainer use and a documented reception signal. Record the post, metric, source and observation date when available. Use “rising” only when a source compares periods. Keep the project’s three earlier treatments available by name alongside these researched formats.
+
+## Hand-drawn explainer production guide
+
+The audience learns by watching a mark acquire meaning. Plan the stroke at which a viewer could answer the opening question. Give that stroke the cleanest part of the page and enough time to follow the tip.
+
+**Reference.** Natalie Fratto draws the relationships in her Crusoe case study. Marcelina presents several hand-drawn charts in one news roundup. The first is a model for building one explanation over time. The second is useful when the unit of the edit is a complete chart. [Fratto’s Reel](https://www.instagram.com/p/Dcd0nZkCnAa) · [Fratto on her process](https://www.linkedin.com/posts/nataliefratto_i-gained-155k-instagram-followers-in-the-activity-7477414448287084544-CIhO) · [Marcelina’s Reel](https://www.instagram.com/p/DZBk8FSteZG)
+
+### Design the finished page first
+
+Sketch the last frame at phone size. Give each object a permanent position and reserve space for the late-arriving mark. For a flow, map where the eye enters and exits. For a comparison, put both cases on the same baseline. For arithmetic, keep the unit visible while the amounts change. Choose one colour for emphasis and a shape, label or line pattern that still distinguishes the mark in greyscale.
+
+Choose how the drawing will appear. Film one sheet when an earlier mark matters later. Turn to a new sheet when the question changes. For a long calculation, pre-letter the axes or headings and draw the operation live. For a tablet capture or generated animation, reveal each line along its actual pen path. Preserve writing direction and natural pen lifts between separate marks.
+
+### Direct the hand and the narrator
+
+Place a right-handed drawer’s next label where their palm can lift clear of the previous one. Reverse the layout for a left-handed drawer if that improves visibility. Secure the sheet, lock focus at its surface and start a beat before the tip touches down. Put the camera close enough to read the smallest meaningful mark. Use a tighter crop only if the viewer can still locate its origin.
+
+Speak the premise while setting up the page. Land the operative verb as the pen joins, divides or crosses something. Finish writing a new term before asking viewers to use it. Keep a quiet stretch for looking. For voice-free delivery, put the question at the top and let a short handwritten answer appear after the decisive stroke. Fully silent delivery should also work without pen sounds.
+
+### Worked beat sheet · 20 seconds
+
+Illustrative brief: “How can an average hide a difference?” Use two sets of five dots. The vertical positions represent values on a common scale.
+
+| Time | Drawing and camera | Exact spoken line |
+| --- | --- | --- |
+| 0–4 s | Reveal two small columns on a scale from 0 to 4. Mark the rows clearly. | “Could these two groups have the same average?” |
+| 4–9 s | In the first column draw five dots side by side at 2. | “In this group, everyone scored two.” |
+| 9–15 s | In the second column put two dots at 0, one at 2 and two at 4. Let the last dot settle. | “Here, two scored zero and two scored four. Only one scored two.” |
+| 15–20 s | Draw one level line through 2 across both groups. Hold the whole page. | “Same average. The second group is much more spread out.” |
+
+### Scale the cut and brief the shot
+
+In a short cut, prepare the labels and draw only the relationship. With more time, let a second case change one input on the same page so the viewer can compare the outcomes.
+
+For each cue, specify the mark already on the page, the stroke start and end, the hand’s exit and the frame to hold. For example, lock the camera over both groups of dots, introduce the pen at the left-hand 2 mark, draw the mean line through both groups, lift the nib, then hold the unoccluded page.
+
+### Diagnose the edit
+
+- If viewers read the answer before the demonstration, conceal the decisive mark until its cue. Leave anchor labels in place.
+- If the hand hides the only evidence, move the label, reframe the stroke or cut to the unobstructed drawing immediately after the lift.
+- If every stroke has equal weight, compress repeated shading or lettering. Keep the relationship-forming stroke at a pace the eye can trace.
+- Freeze the first, decisive and last frames. A new viewer should be able to say what each symbol means and which mark answered the question. Count dots, check labels and trace every arrow against the source.
+
+## Object demonstration production guide
+
+Put a real object in a situation where the viewer can predict the result and watch what happens. Identify the one observation that would settle the question. Build the shot around that observation.
+
+**Reference.** Thoughtfully Designed opens on a gym weight stack and asks the audience to notice a detail. Craighill handles two pen-clip constructions to explain a difference in behaviour. These offer two openings: noticing something already in frame, or applying a test whose outcome is visible. [Weight-stack Reel](https://www.instagram.com/reel/DbxiVAcJWIY/) · [Six-Reel study](https://scrptly.io/learn/thoughtfully-designed-instagram-reels) · [Pen-clip Reel](https://www.instagram.com/p/DU4ELyXkoV5)
+
+### Choose the test and angle
+
+Write the claim in observable terms. “The print reverses the letter” suggests a comparison you can film. “This paper feels premium” needs a more specific property or an explicitly personal observation. If comparing two objects, keep the same grip, surface, light, framing and action wherever those affect the result. Limit the conclusion to the conditions shown.
+
+Use an overhead angle for alignment, an oblique angle for depth and a side view for bending or clearance. Find the angle at which the two possible outcomes look most different. Keep something recognisable in a macro shot, such as the pen barrel around the clip. For a size claim, include a known scale or the verified dimensions of the supplied product. Preserve the artwork, finish and actual proportions.
+
+### Shoot the moment that proves it
+
+Record a continuous take from setup through result. Keep the object, contact point and relevant hand in frame. Protect highlights on reflective objects and lock focus on the contact plane. If a hand reaches deep into an overhead frame, keep its wrist and sleeve connected to the frame edge. A second angle can replay an action after the audience has seen the uninterrupted take. Identify a replay if it could look like a second trial.
+
+Ask the prediction while the viewer is looking at the starting state. Let the action happen before naming its outcome. A well-timed click, scrape or peel can draw attention to contact. Preserve the actual sound if it supplies evidence. For a voice-free brief, use one short question and a held comparison. For complete silence, let the change be legible in the picture alone. Use generated material as an identified illustration when real test footage is unavailable.
+
+### Worked beat sheet · 16 seconds
+
+Illustrative silent brief: “Why is this lino letter backwards?” Use a real, inked asymmetric letter and footage of its impression.
+
+| Time | What the viewer sees | Exact overlay |
+| --- | --- | --- |
+| 0–3 s | A reversed capital R on its block. A thumb holds the edge clear of the letter. | “Did I carve this backwards?” |
+| 3–7 s | Lower a sheet onto the block. Keep one corner as the orientation reference. | None |
+| 7–12 s | Press and peel in one take. Pause as the printed R becomes readable. | None |
+| 12–16 s | Place the finished print beside the original block, both upright. | “Backwards on the block. Forwards on paper.” |
+
+### Scale the cut and brief the shot
+
+For a short cut, keep one prediction and one test. Extend by repeating the test under one clearly stated change, such as paper texture, while the other conditions stay comparable.
+
+Name the physical item, true scale, grip, contact point, expected visible change and exact instant the hand lets go. For a lino print, specify which corner stays registered as the sheet lifts so the mirror relationship survives the edit.
+
+### Diagnose the edit
+
+- If viewers suspect a swap, show a distinctive edge or mark before, during and after the operation.
+- If the feature vanishes under the demonstrator’s fingers, change the grip or move to a side view. Rehearse with the actual object.
+- If the outcome looks stronger only after a lighting or scale change, match the shots or use one continuous take.
+- Mute the export and stop on the result. A viewer should be able to name what was tested and point to the evidence.
+
+## Green-screen commentary production guide
+
+Give the host a reason to share the frame with a source. Choose the feature they can help the viewer find and the inference they can help the viewer make. The host’s gaze, hand and words should all direct attention to the same place.
+
+**Reference.** Astro Alexandra moves from a telescope image to comparisons while pointing out features. Learning Nik uses a tiger image and visual comparisons to explain a difference in perception. Study how each background carries a piece of the explanation. [Webb Reel](https://www.instagram.com/reel/Dd4uJwZR28C/) · [Tiger Reel](https://www.instagram.com/reel/DeT1q6goGef/) · [Descriptions of the backgrounds](https://editorop.com/blog/green-screen-reels)
+
+### Prepare the source and stage the host
+
+Make a full-frame view, a legible detail crop and, if needed, one comparison. Save the original and its provenance. Keep the date, units, axis, legend or surrounding quotation when they affect meaning. If a chart cannot be read at phone size, use a clean transcription of the relevant labels and credit the original. Mark a reconstruction or simulation clearly.
+
+Place the source on a vertical canvas first. Reserve the area containing the evidence, then find the host’s position. Give a pointing finger space to travel and stop beside the target. Check the exported orientation with a word of text and a left/right gesture. Mirroring the presenter or the background can quietly reverse the pointing direction or the source itself.
+
+For a moving source, let it establish, freeze at the significant frame, then mark the detail. Return to motion when the viewer knows where to look. With a static source, a deliberate crop-in can carry the entire middle beat. Keep the host in one position across crops or move them during a motivated cut.
+
+### Write the host’s part
+
+Start with an observation a viewer can verify. Use a concrete locator such as “the line just below the date.” Give them time to find it before explaining what follows. Separate the source’s wording from the host’s interpretation. A raised eyebrow can introduce a question. It cannot establish the answer.
+
+Keep speech clear over source audio. If a clip’s own sound matters, pause the host while it plays and identify whose voice we hear. Put captions away from both the face and the evidence. For a silent treatment, use the host’s gaze, a held point and two short text beats. If the brief requires a faceless source study, propose an annotated source-led treatment and make the change of style explicit.
+
+### Worked beat sheet · 18 seconds
+
+Illustrative brief: a mock event ticket explicitly says “Doors 18:00” and “Performance 19:00.” Label it as a sample. Use its actual text as the background.
+
+| Time | Picture | Host line |
+| --- | --- | --- |
+| 0–4 s | Full ticket, host at lower left. Keep both times visible. | “This ticket gives you two times. Which one starts the show?” |
+| 4–8 s | Point just beside “Doors 18:00.” Hold until readable. | “Six is when they open the doors.” |
+| 8–13 s | Crop both rows larger and point beside the second. | “The performance starts at seven.” |
+| 13–18 s | Return to the full ticket with both labels visible. Lower the hand. | “If you’re meeting someone when the doors open, tell them six.” |
+
+### Scale the cut and brief the shot
+
+In a short cut, work from one source and a single detail crop. Extend with a second genuinely comparable source. Re-establish the first so viewers can judge the difference themselves.
+
+Specify the source, crop, target feature, host position, gesture endpoint and spoken cue. For a timetable, place the host below the two rows and stop the fingertip just outside the time. Add source and gesture as separate layers to preserve legible type.
+
+### Diagnose the edit
+
+- If the viewer follows the host’s hand to blank space, composite the actual performance over the final crop and realign the gesture.
+- If a source change feels like a slideshow, move it to the word that introduces the new evidence, or stay with the first image.
+- If hair, sleeves or fingertips disappear into the key, inspect at full size and use a cleaner matte or a framed host inset if the user accepts that variation.
+- Test with the host layer hidden, then muted with the host visible. The source should support the claim and the gesture should identify the feature.
+
+## Map explainer production guide
+
+Use a map when location, distance, access or sequence in space explains something. Finish the sentence “Once you see where ___ sits relative to ___, you can understand ___.” That relationship determines which features survive the vertical crop.
+
+**Reference.** Matt Forrest connects an ancient coastline to a later geographic pattern by layering maps. Psychopoly pairs a route and archive images to follow Karl Bushby’s journey. One uses registration between layers, the other continuity along a path. [Coastline Reel](https://www.instagram.com/reel/Dd70KOytDrx/) · [Walking-route Reel](https://www.instagram.com/reel/DeKt8F4y_AS/) · [Published descriptions](https://editorop.com/blog/documentary-style-reels)
+
+### Choose the map and its evidence
+
+For a journey, establish the endpoints, one recognisable landmark and the verified order of stops. For a boundary change, align two dated layers to the same stable features. For a distribution, ask what the colour encodes, which areas have no data and whether the values are counts or rates. Put the unit and a readable legend in the crop. A visual overlap can motivate a question. A causal claim needs its own evidence.
+
+Use a supplied itinerary for stop order and a reliable map or trace for the actual line of travel. With only a list of stops, use a labelled schematic or show separate pins. Render the map from geographic data or a supplied original. Draw creative flourishes in a separate layer so labels and routes stay accurate.
+
+### Choreograph location, movement and time
+
+Begin wide enough to recognise the place. Establish one anchor before moving closer. On a small screen, take the viewer from wide to local in one purposeful move. Hold the camera while drawing the route, then move when the line reaches the edge. Keep the travelled trail visible. Use a locator inset or re-establishing wide shot after a long jump.
+
+Give geography, route, current position and date distinct roles. A moving dot can show position. A solid trace can show the verified route. A dashed trace needs a legend if it means a proposal or approximation. Keep travel direction consistent across cuts. Match historical layers in position and scale before fading between them. Keep old and new dates visible throughout a comparison.
+
+Say place names when their labels appear. Give the viewer time to locate a name before introducing the next. In a silent reel, use a persistent anchor and a brief question, then end on the labelled relationship. Sound can mark arrival or a date change. Keep its meaning consistent.
+
+### Worked beat sheet · 18 seconds
+
+Illustrative schematic: two paths reach a reading room from a station, but only one crosses a footbridge. Use this invented layout for a draft exercise. Use surveyed paths or a supplied route for a real neighbourhood.
+
+| Time | Map action | Exact overlay |
+| --- | --- | --- |
+| 0–4 s | Show the station, reading room and both river crossings. Mark the footbridge by name. Keep north up. | “Which walk crosses the footbridge?” |
+| 4–8 s | Trace Path A on the same bank. Leave the trace in place. | “Path A” |
+| 8–13 s | Trace Path B crossing to the opposite bank and returning by a second marked crossing. Pause at the footbridge. | “Path B · footbridge” |
+| 13–18 s | Hold the complete schematic. Mark Path B with a distinct line pattern. | “Only Path B crosses the footbridge.” |
+
+### Scale the cut and brief the shot
+
+For a short cut, follow one path or compare two aligned outlines. Extend with a dated layer or archival insert only if returning to the same landmark advances the geographic question.
+
+Give the map source or schematic, start extent, anchor landmark, route or layer, label cue and final extent. Where a route doubles back, retain the old trace and briefly change its pattern on the repeated segment so overlap stays visible.
+
+### Diagnose the edit
+
+- If the viewer loses their place after a zoom, repeat the preceding landmark or use a locator inset at the same orientation.
+- If two eras appear to shift the entire city, align stable reference points before animating the boundary.
+- If a duration or distance is implied by line speed, label the sequence schematic or use verified timing.
+- Check every stop, boundary, date, unit and attribution in the final crop. Ask someone to trace the answer backwards from the last frame.
+
+## Two-character skit production guide
+
+Write a scene in which one person needs something from the other. The explanation lands when a choice, objection or consequence makes the underlying rule clear. Give both characters a reasonable way to see the situation.
+
+**Reference.** Jack Corbett uses a new CEO’s pay as the reason for two roles to talk. Chris Kohler lets an office worker’s everyday habit illustrate the very business problem under discussion. In both, casting the idea as a conversation gives the second person something consequential to do. [NPR Reel](https://www.instagram.com/p/DYxXS31gzBB) · [Kohler Reel](https://www.instagram.com/reel/DfGoRHrA0cI/) · [Breakdown of the reaction shot](https://shorti.ai/en/v/instagram_DfGoRHrA0cI)
+
+### Write the exchange before the coverage
+
+Give each character a goal, a piece of knowledge and a reason to speak now. Start on the request or decision. Write the reply a person in that situation would actually give. When the dialogue turns into “What does that mean?” followed by a paragraph, give the listener a concrete move: accept the wrong file, count the objects, try the door, or apply the stated rule. The move earns the next line.
+
+Choose the ending before polishing the joke. An inversion lets the confident character discover their own mistake. A replay puts the same character through the decision again with one changed fact. A dry reaction lets a prop disclose the answer. Cut a final explanation when a gesture already makes the consequence unmistakable. Let the laugh land on the situation or mistaken assumption.
+
+### Stage two readable performances
+
+Fix the axis between the roles. Give one a rightward eyeline and the other a leftward eyeline, with similar camera height and lens distance. For one performer, mark both positions on the floor, use eyeline targets, and record each side with the other side’s lines played back for rhythm. Differentiate the roles through posture, tempo or one wardrobe cue. Keep prop position, handedness and screen direction consistent on a handoff.
+
+Use a split screen when seeing simultaneous reactions is the joke. Lock exposure and framing, leave separation along the compositing seam and check for a hand crossing it. Use a reverse shot when attention should move to the listener. An off-screen line can begin over the reaction, provided captions still identify the speaker. Let a beat of silence belong to a character who has just realised something.
+
+Write the exact approved dialogue with speaker names outside the spoken words. For generated narration, make separate labelled takes and time the edit to both. Use the same room tone across the cut. For a silent version, stage the physical action, place each short dialogue card near its speaker and let the last reaction play uncaptained when it reads clearly.
+
+### Worked beat sheet · about 20 seconds
+
+Illustrative brief: two teammates discover that “done” means different things to them. Keep the unsent invitations on Maya’s laptop and the signup page on a phone.
+
+| Beat | Dialogue | Performance and edit |
+| --- | --- | --- |
+| Request | Maya: “Can I send the invitations?” Dev: “Yep. The page is done.” | Start on Maya’s cursor hovering over Send. Dev glances at the finished page. |
+| Test | Maya: “Great. Sign up as my guest.” | She hands Dev the phone. Cut on the handoff. |
+| Discovery | Dev: “Where’s the button?” Maya: “That was my question.” | Hold on Dev searching the page. Let Maya’s reply begin over the reaction. |
+| Consequence | Dev: “Hold those invitations.” | Dev turns the phone towards Maya. She moves her cursor away from Send on the laptop. Hold the unsent draft. |
+
+### Scale the cut and brief the shot
+
+In a short cut, start at the mistaken decision and go straight to its consequence. Extend by giving the characters a second decision that tests what they just learned.
+
+For each line, identify speaker, addressee, eyeline, prop state and who owns the reaction shot. At the missing-button reveal, hold on the person searching the phone while the other person’s reply begins. Record enough silence on both takes to adjust that overlap.
+
+### Diagnose the edit
+
+- If either role could say every line, rewrite one character’s incentive and let it change a decision.
+- If looks or handoffs point the same way, reposition the take. Flipping a shot can reverse text and props.
+- If viewers read the punchline early, split the captions at the turn and hold the listener’s face through the reveal.
+- Cover the captions to test role recognition. Then mute the export and read them to check speaker identity, timing and the consequence.
+
+## Screen-recorded walkthrough production guide
+
+Build the reel around an action a viewer can repeat. Define the starting state, the control they need to touch and the visible change that confirms success. Source the interface from real footage or a real session in the version the audience will use.
+
+**Reference.** Nolan Perkins builds a Figma aisle by reusing nested components. The project changes on screen as he works. Miss Excel pairs an email colour-coding demonstration with a host overlay and concise step labels. Both keep the interface available as evidence. [Figma Reel](https://www.instagram.com/p/Df4yslKt88d) · [Miss Excel Reel](https://www.instagram.com/reel/DeNdoFsCyl1/) · [Published breakdown](https://editorop.com/blog/green-screen-reels)
+
+### Set up a reproducible capture
+
+Write down the product, platform, relevant version and prerequisite state. Open a small, believable sample file. Seed it with the few items needed to distinguish success from an empty screen. Where access level or an existing selection changes the available controls, show that prerequisite. Remove unrelated account, notification and client details from the capture.
+
+Record a clean wide master. For a desktop app, enlarge the interface before recording or capture at enough resolution to crop the active region. Keep one stable landmark, such as the file name, selected row or panel title. Record the result, reset the sample to the precise starting state, and record the operation. If only supplied footage is available, log what it actually shows and where an insert would be needed. For an unreleased mockup, identify it as a prototype.
+
+### Direct the pointer, crop and sound
+
+Give the viewer a chance to find the control. Park the pointer beside its label, move directly to it, click once and pause for the response. For a drag, show the pickup, travel and release as one action. For keyboard input, expose the focused field or selected object before displaying the shortcut. Write the key combination for the platform shown.
+
+Cut dead waiting time after the triggering action is readable. If a result arrives later or in another app, signal the elapsed time or switch in context. Show the changed state in its original location. Stay wide through navigation, punch in on a small target and return wide to verify the result. A moving cursor and a travelling crop compete for attention, so settle one before moving the other.
+
+Narrate the intention or consequence. Use the actual control name in the action caption. Keep a presenter inset only where it leaves the active area free. With narration off, step captions can be short verbs plus labels. With complete silence, the interface must still communicate selection, progress and success.
+
+### Worked beat sheet · 17 seconds
+
+Illustrative brief: show how sorting a sample table keeps each person paired with their score. Match the sort command to the recorded app. Capture three distinct name–score pairs.
+
+| Time | Screen action | Exact overlay |
+| --- | --- | --- |
+| 0–3 s | Show the sorted result. Highlight one complete row as a pair. | “Sort the scores. Keep the names.” |
+| 3–7 s | Return to the unsorted sample. Show that the whole table is the selected range. | “Select the whole table.” |
+| 7–12 s | Open the real sort command, choose the Score column and ascending order, then apply. | “Sort by Score, lowest first.” |
+| 12–17 s | Return to the same full table. Follow the highlighted name and its score into their new row. | “Same pair. New position.” |
+
+### Scale the cut and brief the shot
+
+A short cut can cover one control and one confirmation. For a multi-step task, group clicks by outcome. Restore a wide view between groups and leave room to read any changed setting.
+
+For every recording, list its starting state, selected area, exact interaction, confirming state and what must fit inside the crop. An app-specific control name belongs in the script only once it is confirmed in the capture.
+
+### Diagnose the edit
+
+- If a click seems to happen by magic, widen to show the command’s parent menu or insert the missing selection.
+- If a vertical crop removes the result, cut from the action to the resulting region using a shared label to reorient the eye.
+- If a callout covers the selected value, stop the pointer beside it or use an outline outside the text.
+- Replay against the real interface from the stated starting state. Compare each label and verify the final data. If the required screen is missing, identify the exact pickup shot.
+
+## Animated diagram production guide
+
+Use motion to explain a rule, transformation or flow. Before designing a palette, describe the two states the viewer must distinguish and the event that takes the system from one to the other. Design the motion around that event.
+
+**Reference.** Hugues explains a touchscreen and a phone keyboard through full-screen animation. Gauss.Watt pairs mathematical narration with changing diagrams and formulae and publishes short silent excerpts. Use these references to study how a visual state can carry a sentence. [Touchscreen Reel](https://www.instagram.com/reel/DeW3kuNM2v5/) · [Creator’s breakdown](https://getkeyframes.com/blogs/guides/43-million-views-in-30-days) · [Gauss.Watt excerpts](https://claudiasolutions.com/videos)
+
+### Turn the claim into a model
+
+Choose the smallest example that still preserves the rule. Write its inputs, starting state, event and outcome. If the reel explains an actual system, verify which steps are sequential, parallel, conditional or optional. When the example is a deliberately simplified model, say what the viewer needs to assume. Keep unrelated implementation detail out of the drawing.
+
+Assign each entity a persistent visual identity. A badge or letter can distinguish individual items through a move. A container can show where an item currently belongs. Give labels to actions such as “copies,” “waits” and “returns.” The same moving dot can otherwise imply a physical object, a message or an amount of time. If one item is copied, visibly retain the original and introduce the copy. If transferred, visibly vacate the original slot.
+
+### Stage motion for comprehension
+
+Storyboard three stills first: the initial state, the frame at the decision and the outcome. Use one stable layout unless a scale change answers a new question. Show arrows when their relationship becomes relevant. Move the item on a readable path, then settle before the next state changes. Use simultaneous movement only when simultaneity is part of the claim. If two sequences are being compared, keep their time bases and units visible.
+
+For a chart or equation, hold the axes, baseline or unchanged terms steady. Animate the term that changes. A changing axis range or unlabelled speed-up can falsely suggest a different rate. Keep identity readable through shape and type as well as colour. A legend belongs near the first use of an unfamiliar symbol.
+
+Sync the decisive transition with the verb that explains it. Let narration carry the reason and the picture carry the change. Reserve sound cues for meaningful events and keep their meaning consistent. For silent delivery, attach short state labels to the entities, add a question at the start and allow the last configuration to answer it.
+
+### Worked beat sheet · 18 seconds
+
+Illustrative model: a printer handles one two-sided job at a time, in arrival order, with no interruptions. Here the jobs are A and B. The aim is to show waiting, so individual pages can stay outside the drawing.
+
+| Time | Change on screen | Exact spoken line |
+| --- | --- | --- |
+| 0–4 s | One printer, one active slot, A inside it. B arrives at a marked waiting slot. | “I sent B. Why is A still printing?” |
+| 4–8 s | Keep B parked. Only A’s progress indicator advances. | “This printer finishes one job at a time.” |
+| 8–13 s | Move A to Finished. Hold the empty active slot, then move B into it. | “B can start when A leaves this slot.” |
+| 13–18 s | B’s progress begins. Leave A visible in Finished. | “It was waiting its turn.” |
+
+### Scale the cut and brief the shot
+
+In a short cut, follow one entity through the decision. With more time, replay a second input or branch on the same canvas. Show the branch condition before the paths diverge.
+
+Specify which element may move, from where to where, what triggers it and which labels and objects stay fixed. For the printer sequence, hold B in the waiting slot until A clears the active slot. Animate B’s progress only after it arrives.
+
+### Diagnose the edit
+
+- If an object appears to teleport or duplicate, track a single identity frame by frame and repair its path, source and destination.
+- If the point is obvious only after narration, pause at the decisive state and add a local label or a meaningful hold.
+- If arrows look decorative, put the action verb on each useful one and remove the rest.
+- Count the entities before and after. Check units, conditions, time direction and any deliberate simplification. Ask what would change under a different input and make sure the diagram supports the answer.
+
+## 3D cutaway production guide
+
+Choose a cutaway when depth, contact or constrained motion matters. Start with an ordinary action on the outside. Reveal the hidden part that explains it, then restore the exterior and repeat the action so the viewer can predict what is happening inside.
+
+**Reference.** See Through Works exposes the loose hook on a tape measure. A separate study of @desmontandoomundo follows a continuous camera move through a model of a retaining wall and its surroundings. The small mechanism and the larger spatial model call for different camera distances. [Tape-measure frames](https://www.postreadygo.com/playbooks/claude-everyday-object-3d-explainers) · [Wall Reel](https://www.instagram.com/reel/DfK3j32JpGS/) · [Wall frame study](https://aivideoeditingflows.com/faceless-theme-pages/profiles/desmontandoomundo/)
+
+### Verify the mechanism before modelling
+
+Identify the object variant, the driving input, the responding part, the constraint and the result the viewer can see from outside. Use a technical drawing, teardown or working reference for the named variant. When geometry is unavailable, specify the missing view and offer a clearly labelled schematic for the draft. Use a simplified generic model when the claim is about a principle and its geometry is known. A universal claim needs evidence beyond a single product.
+
+Choose a section plane that exposes the contact surface without removing the reference point that makes it intelligible. A clipped housing can show a part engaging. A partly transparent housing preserves position but can obscure edges. An exploded view can identify parts before the motion begins. Reassemble them before explaining force, contact or operation.
+
+### Block the movement before lighting
+
+Set the exterior view, section view and contact close-up using a rough model. Match a hinge, opening or edge across the transition so the audience knows which way is up. Establish the resting state. Animate the input and response on their real axes. Check the clearance in side view as well as from the final camera. Play one complete cycle slowly enough to see the moment of engagement or release.
+
+Give the housing a quiet material, one moving part a distinctive finish and the sectioned material a consistent cut face. Light the gap between surfaces. Use arrows for invisible forces or direction only when the reference supports them. Keep labels attached to the components they name. Pause the camera at contact, especially if two parts are moving relative to one another. A continuous camera move works when the reference landmark survives it.
+
+Use the outside action as the question. Speak the part name once it is visible. Time a mechanical sound to its actual contact if the object makes one. For silence, use an input arrow, a short label beside the contact point and the repeat of the outside action. Leave room in the score or narration for the reveal.
+
+### Worked beat sheet · 19 seconds
+
+Illustrative brief: show how a simple butt hinge lets a door swing. Use a verified reference or a labelled generic hinge with interleaved knuckles and a pin. Keep the frame-side leaf fixed.
+
+| Time | Picture and camera | Exact overlay |
+| --- | --- | --- |
+| 0–4 s | Show the door opening from above at an oblique angle. Keep the frame visible. | “What does the door rotate around?” |
+| 4–8 s | Move close to the hinge and section a near knuckle to expose the pin. Keep the frame-side leaf in shot. | “Hinge pin” |
+| 8–14 s | Lock the camera. Swing the door-side leaf around the pin’s axis, leaving the frame-side leaf stationary. | “The door turns around this axis.” |
+| 14–19 s | Restore the cut material and repeat the exterior swing from the opening angle. | None |
+
+### Scale the cut and brief the shot
+
+For a short cut, expose one hidden interface and play its movement once. Extend by repeating at a different load or position only if the reference supports that behaviour.
+
+Give the reference variant, fixed component, moving component, pivot or travel axis, section plane, camera landmark and contact frame. For the door, keep the jamb fixed and the pin axis in the same place while the door leaf swings.
+
+### Diagnose the edit
+
+- If making everything transparent hides the contact, remove a smaller portion or cut from a solid exterior to a clean section.
+- If parts pass through each other, fix pivots, travel limits or geometry before changing the camera.
+- If the camera turn looks like a part turn, freeze the camera and replay the motion against a fixed landmark.
+- Scrub one cycle forwards and backwards. At the decisive frame, the viewer should be able to identify what moved, what stayed still and how that produced the visible result.

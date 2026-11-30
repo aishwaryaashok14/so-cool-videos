@@ -14,13 +14,20 @@ Use a topic as the brief. Carry forward the user's audience, language, runtime, 
 | Paper Desk · tabletop paper collage | An arrangement of physical pieces can make one idea understandable. Use it for a preference moving between chats, a sequence or a comparison. | [Paper Desk](references/paper-desk.md) |
 | Plot Twist · 3D demo with a surprise reveal | An honest, interesting setup creates an expectation and one hard cut can overturn it. Use it for a product, event or everyday consequence. | [Plot Twist](references/plot-twist.md) |
 | Vox Paper Collage · editorial documentary collage | A visual clue, source, contrast or dataset can carry a short investigation. Use it when the viewer should see how we know something. | [Vox Paper Collage](references/vox-paper-collage.md) |
-| Instagram explainer formats | Choose a hand-drawn explainer, object demonstration, green-screen commentary, map explainer, two-character skit, screen-recorded walkthrough, animated diagram or 3D cutaway. | [Style selector, original Reels and production cards](references/instagram-explainer-styles.md) |
+| Hand-drawn explainer | A pen stroke or new mark discloses a relationship. Also called a whiteboard or live-drawing explainer. | [Production guide](references/hand-drawn-explainer.md) |
+| Object demonstration | A viewer can see the outcome on a real object. Includes hands-on tests and side-by-side product demos. | [Production guide](references/object-demonstration.md) |
+| Green-screen commentary | A host can locate and interpret a visible feature in a photo, chart, document or clip. | [Production guide](references/green-screen-commentary.md) |
+| Map explainer | A route, boundary or distribution makes a spatial relationship intelligible. | [Production guide](references/map-explainer.md) |
+| Two-character skit | Two roles making a decision can expose a rule. Includes solo role-play and dialogue sketches. | [Production guide](references/two-character-skit.md) |
+| Screen-recorded walkthrough | Someone needs to reproduce a real interface action. Includes a screencast or software tutorial. | [Production guide](references/screen-recorded-walkthrough.md) |
+| Animated diagram | An abstract process becomes clear when one entity visibly changes state. Includes 2D motion-graphics explainers. | [Production guide](references/animated-diagram.md) |
+| 3D cutaway | A section reveals real depth, clearance or contact. Includes see-through mechanism explainers. | [Production guide](references/3d-cutaway.md) |
 
 Honor a named format or a recognizable reference. Hunter Has Ideas selects Paper Desk, TOASTED selects Plot Twist, and a Vox-style paper investigation selects Vox Paper Collage. Resolve other creator references through the linked examples. If the creator uses several formats, match the referenced post or describe the treatment you inferred. Carry the choice forward through revisions.
 
 For a topic alone, use the [Instagram style selector](references/instagram-explainer-styles.md) alongside the three project treatments. Pick the format whose visible action best answers the question using the materials available. Drawing a relationship, moving paper pieces and demonstrating the actual object are different choices. Give one sentence explaining the choice. If equally suitable, prefer Paper Desk. For a named format with a missing asset, draft the requested treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
 
-Read the selected production card before writing. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
+Read the selected production guide before writing. Use its decisive visual action and continuity notes in the draft, then its shot instructions and failure checks in production. Adapt the worked timings to the brief and the actual performance. The sample storyboards and timing choices are original production suggestions. The linked creator examples document the format. Carry an explicitly silent brief through the export with no audio. For a voice-free brief, use optional natural sound only when it suits the request. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
 
 ## Write for the ear and the picture
 

@@ -21,6 +21,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ## Hand-drawn explainer
 
+[Full production guide](hand-drawn-explainer.md)
+
 **Watch.** Natalie Fratto starts her Crusoe case study on camera, then draws the energy problem and the company’s response. Viral Hooks lists 981.7K views for the 25 August Reel. Marcelina uses hand-drawn charts in a news roundup, which the same tracker lists at 114.4K views. [Crusoe Reel](https://www.instagram.com/p/Dcd0nZkCnAa) · [News roundup Reel](https://www.instagram.com/p/DZBk8FSteZG) · [Crusoe breakdown](https://viralhooks.org/database/42783-hand-drawn-business-case-study/) · [Roundup breakdown](https://viralhooks.org/database/37583-hand-drawn-data-viz-news-roundup/) · [Fratto on how she draws the series](https://www.linkedin.com/posts/nataliefratto_i-gained-155k-instagram-followers-in-the-activity-7477414448287084544-CIhO)
 
 **Build it.** Compose the finished drawing first so the last label fits. Lock the camera above the paper or record pen strokes on a tablet. Start with one entity. Draw the second as it enters the explanation, then add the arrow, crossing or missing link that changes the meaning. Speed up repetitive lettering and play the decisive stroke at reading speed. Return to the whole drawing.
@@ -30,6 +32,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Draw how an agent retrieves one saved preference when a new conversation starts.” The hand can trace the path from the new question to the stored note and back.
 
 ## Object demonstration
+
+[Full production guide](object-demonstration.md)
 
 **Watch.** Thoughtfully Designed asks viewers to inspect a gym weight stack. Scrptly recorded 1.9M views and found a similar invitation to look in five of the account’s six selected Reels. Craighill demonstrates how a conventional pen clip bends, then handles a wire-gate alternative. Viral Hooks lists 7.8M views for that Reel. [Weight-stack Reel](https://www.instagram.com/reel/DbxiVAcJWIY/) · [Pen-clip Reel](https://www.instagram.com/p/DU4ELyXkoV5) · [Six-Reel study](https://scrptly.io/learn/thoughtfully-designed-instagram-reels) · [Pen-clip breakdown](https://viralhooks.org/database/19406-explains-engineering-behind-pen-clips/)
 
@@ -41,6 +45,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ## Green-screen commentary
 
+[Full production guide](green-screen-commentary.md)
+
 **Watch.** Astro Alexandra talks over a James Webb telescope image and points out features against comparison images. Learning Nik uses a tiger photograph and visual comparisons to explain what prey can see. EditorOP’s 25 October snapshot lists 2.7M and 2.1M views respectively. Its selected sample contained 14 Instagram green screens. [Webb image Reel](https://www.instagram.com/reel/Dd4uJwZR28C/) · [Tiger Reel](https://www.instagram.com/reel/DeT1q6goGef/) · [Post-level figures and method](https://editorop.com/blog/green-screen-reels)
 
 **Build it.** Open with the source already readable. Place the presenter on the emptier side and line up their gaze or pointing hand with one feature. Enlarge that feature on the sentence that interprets it. Change the background when the evidence changes. Return to the original image so the viewer can find the feature unaided.
@@ -50,6 +56,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Use this old theatre programme to explain how to read the evening’s concert lineup.” Start with the full programme, then point to the specific line that answers the question.
 
 ## Map explainer
+
+[Full production guide](map-explainer.md)
 
 **Watch.** Matt Forrest layers geography over an ancient US coastline. Psychopoly follows Karl Bushby’s walk with a route map and archive images. EditorOP’s 25 October snapshot lists 3.1M and 5.2M views respectively. Both pair a presenter with the map. [Coastline Reel](https://www.instagram.com/reel/Dd70KOytDrx/) · [Walking-route Reel](https://www.instagram.com/reel/DeKt8F4y_AS/) · [Post breakdowns and counts](https://editorop.com/blog/documentary-style-reels)
 
@@ -61,6 +69,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ## Two-character skit
 
+[Full production guide](two-character-skit.md)
+
 **Watch.** Jack Corbett plays a new CEO and the person explaining his pay in an NPR/Planet Money Reel. Viral Hooks lists 2.5M views. Chris Kohler plays two office workers discussing a business decline, and a character’s own habit makes the point. The skit family also has a measured upward trend in the November sample above. [NPR Reel](https://www.instagram.com/p/DYxXS31gzBB) · [Kohler Reel](https://www.instagram.com/reel/DfGoRHrA0cI/) · [NPR breakdown](https://viralhooks.org/database/30431-skit-explains-ceo-pay-loophole/) · [Kohler scene breakdown](https://shorti.ai/en/v/instagram_DfGoRHrA0cI)
 
 **Build it.** Give each role a reason to speak. Start on a request, refusal or choice. Let one person act on a plausible assumption, let the other introduce the missing rule, and replay the decision with the consequence visible. Film both angles with fixed opposing eyelines. A prop, position or wardrobe cue should identify each speaker before the captions do.
@@ -70,6 +80,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Explain an ambiguous product requirement as a PM and an engineer trying to decide whether a feature is done.” Let the second character try a concrete case that the first forgot to specify.
 
 ## Screen-recorded walkthrough
+
+[Full production guide](screen-recorded-walkthrough.md)
 
 **Watch.** Nolan Perkins builds a supermarket aisle from flat components inside Figma. The detailed post record lists 1.1M views for the 18 November Reel and identifies it as a Figma partnership. Miss Excel demonstrates email colour-coding over a screen recording. EditorOP recorded 941.8K views on 25 October. [Figma Reel](https://www.instagram.com/p/Df4yslKt88d) · [Miss Excel Reel](https://www.instagram.com/reel/DeNdoFsCyl1/) · [Figma breakdown](https://viralhooks.org/database/51471-figma-3d-supermarket-aisle-tutorial/) · [Miss Excel breakdown](https://editorop.com/blog/green-screen-reels)
 
@@ -81,6 +93,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 
 ## Animated diagram
 
+[Full production guide](animated-diagram.md)
+
 **Watch.** Hugues at @speedy_devv explains how a touchscreen works in a full-screen animation. He reported 12,265,011 views in his 21 October Instagram API snapshot. A second Reel uses the treatment for a phone keyboard. Gauss.Watt uses animated diagrams for mathematics and reported 290K+ views for its imaginary-number Reel by 23 November. [Touchscreen Reel](https://www.instagram.com/reel/DeW3kuNM2v5/) · [Keyboard Reel](https://www.instagram.com/reel/DeZ-ddqMWFE/) · [Creator’s figures and frames](https://getkeyframes.com/blogs/guides/43-million-views-in-30-days) · [Gauss.Watt’s three playable excerpts](https://claudiasolutions.com/videos)
 
 **Build it.** Assign each entity a stable shape and a short label. Open on the familiar outcome. Rewind to the starting condition, send one input through the system and animate only the element that changes at each beat. Reveal the result in the same visual vocabulary. Record the voice before setting holds, or use a short state label for each silent beat.
@@ -90,6 +104,8 @@ The counts below belong to the named posts or series. Read them as snapshots fro
 **Try it.** “Animate what happens when two people try to book the last seat.” Keep the same seat icon on screen and illustrate the verified booking rule in the chosen system.
 
 ## 3D cutaway
+
+[Full production guide](3d-cutaway.md)
 
 **Watch.** See Through Works uses a transparent model to explain a tape measure’s loose hook. PostReadyGo shows frames and reports 37.8M views as of 12 November. A related engineering Reel by @desmontandoomundo reveals a wall and the surrounding soil in 3D. Its frame study recorded 16.78M plays on 7 November. [Wall Reel](https://www.instagram.com/reel/DfK3j32JpGS/) · [Tape-measure frames and count](https://www.postreadygo.com/playbooks/claude-everyday-object-3d-explainers) · [Wall frame study](https://aivideoeditingflows.com/faceless-theme-pages/profiles/desmontandoomundo/)
 
