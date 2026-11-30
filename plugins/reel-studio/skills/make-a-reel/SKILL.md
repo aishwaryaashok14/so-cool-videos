@@ -1,6 +1,6 @@
 ---
 name: make-a-reel
-description: Write an approval-ready script and, on approval, create a vertical reel with ElevenLabs narration. Use for topic-only reel requests or a named Paper Desk tabletop collage, Plot Twist 3D demo, or Vox Paper Collage editorial explainer, including storyboards and shot prompts.
+description: Write an approval-ready script and, on approval, create a vertical reel with ElevenLabs narration. Use for topic-only requests, choosing a researched Instagram explainer style, or a named treatment such as Paper Desk, Plot Twist, Vox Paper Collage, hand-drawn, map, skit, screencast, animated diagram or 3D cutaway. Includes original Reel references, storyboards and shot prompts.
 ---
 
 # Make a reel from any topic
@@ -14,8 +14,13 @@ Use a topic as the brief. Carry forward the user's audience, language, runtime, 
 | Paper Desk · tabletop paper collage | An arrangement of physical pieces can make one idea understandable. Use it for a preference moving between chats, a sequence or a comparison. | [Paper Desk](references/paper-desk.md) |
 | Plot Twist · 3D demo with a surprise reveal | An honest, interesting setup creates an expectation and one hard cut can overturn it. Use it for a product, event or everyday consequence. | [Plot Twist](references/plot-twist.md) |
 | Vox Paper Collage · editorial documentary collage | A visual clue, source, contrast or dataset can carry a short investigation. Use it when the viewer should see how we know something. | [Vox Paper Collage](references/vox-paper-collage.md) |
+| Instagram explainer formats | Choose a hand-drawn explainer, object demonstration, green-screen commentary, map explainer, two-character skit, screen-recorded walkthrough, animated diagram or 3D cutaway. | [Style selector, original Reels and production cards](references/instagram-explainer-styles.md) |
 
-Honor the named style. When the user gives only a topic, choose the strongest fit and give a one-line reason alongside the draft. If more than one fits equally and there is no stated preference, use Paper Desk. Read the selected style's production notes before writing. They cover writing, narration, materials, camera, motion, edit rhythm, typography, sound and the final check. For revisions, carry forward the selected style unless asked to switch.
+Honor a named format or a recognizable reference. Hunter Has Ideas selects Paper Desk, TOASTED selects Plot Twist, and a Vox-style paper investigation selects Vox Paper Collage. Resolve other creator references through the linked examples. If the creator uses several formats, match the referenced post or describe the treatment you inferred. Carry the choice forward through revisions.
+
+For a topic alone, use the [Instagram style selector](references/instagram-explainer-styles.md) alongside the three project treatments. Pick the format whose visible action best answers the question using the materials available. Drawing a relationship, moving paper pieces and demonstrating the actual object are different choices. Give one sentence explaining the choice. If equally suitable, prefer Paper Desk. For a named format with a missing asset, draft the requested treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
+
+Read the selected production card before writing. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
 
 ## Write for the ear and the picture
 
@@ -23,7 +28,7 @@ Write the one thought the viewer should leave with. Choose a concrete opening th
 
 Write in the user's voice when a sample is supplied. Prefer spoken, specific language and one new thought per beat. Give the narration and the picture different jobs: the picture can show where the slip goes, while the voice explains why it will matter next Friday. Cut a line if the story reads just as well without it. Finish by answering the opening question or resolving the visual setup. Add a call to action when the brief calls for one.
 
-Read the draft through at the intended pace. Listen for a mouthful, an unexplained term, a repeated point or a generic hook that could introduce any topic. Budget time for actions, comprehension and silence. Estimate the runtime using the actual word count and the style's read pace; a visual reveal or document can take longer than its spoken line. Shorten an overfull draft before approval.
+Read the draft through at the intended pace. Listen for a mouthful, an unexplained term, a repeated point or a generic hook that could introduce any topic. Budget time for actions, comprehension and silence. Estimate the runtime from an aloud read of the actual word count at the intended pace; a visual reveal or document can take longer than its spoken line. Shorten an overfull draft before approval.
 
 ### Edit every script with Clear Professional Writing
 

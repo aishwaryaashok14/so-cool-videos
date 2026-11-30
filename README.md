@@ -26,6 +26,8 @@ codex plugin marketplace add aishwaryaashok14/so-cool-videos
 
 ## Make a reel
 
+**[Browse the Instagram explainer style library](plugins/reel-studio/skills/make-a-reel/references/instagram-explainer-styles.md)** for eight sourced formats. Each card includes original Reels, reported reception, what to film or animate, and a sample request. Try “Explain how an agent chooses a tool as a hand-drawn explainer,” or give just the topic and let the workflow choose.
+
 > Make a reel about why bread rises. Paper Desk style.
 
 The first response should give you the exact spoken script, estimated runtime and main visual beats. Request any changes there. Once you approve a version, the agent uses ElevenLabs for the voiceover, times captions and visual actions to the recording, mixes the sound and checks the vertical export. A script-only request ends at the draft.
@@ -36,7 +38,7 @@ The first response should give you the exact spoken script, estimated runtime an
 | [Plot Twist](plugins/reel-studio/skills/make-a-reel/references/plot-twist.md) | “Make a Plot Twist reel about how bubbles travel through sparkling water, with a café reveal.” | A glossy 3D demonstration, a curiosity hook, quick cuts and a hard turn into the supplied product or payoff. |
 | [Vox Paper Collage](plugins/reel-studio/skills/make-a-reel/references/vox-paper-collage.md) | “Explain how my neighbourhood changed using these two dated maps. Vox Paper Collage style.” | An editorial question, visible source material and purposeful crops, annotations or reveals. Each move directs attention to a piece of evidence. |
 
-For a topic-only request, the agent chooses a style and gives its reason alongside the draft. All three use the [Clear Professional Writing guide](plugins/reel-studio/skills/make-a-reel/references/clear-professional-writing.md). The [single-file style guide](Reel-Styles.md) is handy for model instructions in a tool that accepts Markdown.
+For a topic-only request, the agent chooses a style and gives its reason alongside the draft. All styles use the [Clear Professional Writing guide](plugins/reel-studio/skills/make-a-reel/references/clear-professional-writing.md). The [single-file style guide](Reel-Styles.md) is handy for model instructions in a tool that accepts Markdown.
 
 ## Narration
 
