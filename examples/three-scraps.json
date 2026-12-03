@@ -1,0 +1,57 @@
+{
+  "brief":"Three scraps, one little story",
+  "takeaway":"A silent, wordless animation made from three doodles. A mouse, a puddle and a wedge of cheese are the working ideas. No footage is needed.",
+  "audience":"People who doodle in the margins and wonder what to do with the drawings.",
+  "tags":["paper","collage","silent","doodles"],
+  "mode":"silent",
+  "seconds":16,
+  "draft_for":"A bridge for one",
+  "script":"",
+  "directions":[
+    {
+      "title":"A bridge for one",
+      "arc":"A tiny crossing",
+      "opening":"A pencil curls a tail on a scrap of folded paper. The tail twitches.",
+      "treatment":"Paper Desk with hand-drawn animation",
+      "emotion":"A moment of worry, then a small triumph",
+      "edit":"Keep the camera straight above the blue cutting mat. Let the pencil race through the doodles, then slow down for the mouse’s first step. Keep the folded edge visible from the start. The hand enters from below and clears the bridge before the mouse moves. The entire reel is silent.",
+      "ending":"Hold for two seconds on the mouse beside the bitten cheese. The cream bridge still stretches across the blue scribble, with all three torn edges in view.",
+      "why":"The mouse needs a way across. When the very scrap it lives on unfolds into a bridge, you see the instant three unrelated sketches become a story.",
+      "traits":{"pace":"playful","primary":"paper","audio":"silent"},
+      "scores":{"story":4,"visual":4,"feasibility":4,"emotion":4,"freshness":4},
+      "beats":[
+        {"label":"0–2 s · Planned shot","action":"A pencil finishes a mouse on folded cream paper. Its ink tail gives a little flick as the pencil lifts."},
+        {"label":"2–5 s · Planned shot","action":"On two separate scraps, the pencil scribbles a blue puddle and draws holes in a yellow wedge of cheese."},
+        {"label":"5–8 s · Planned shot","action":"Fingertips slide the puddle between the mouse on the left and the cheese on the right. The mouse dips one paw in and jerks it back."},
+        {"label":"8–11 s · Planned shot","action":"Thumb and forefinger catch the folded tab beside the mouse. The blank pleats open to the right, across the puddle. The hand lets go at the cheese."},
+        {"label":"11–14 s · Planned shot","action":"The mouse tests the bridge with one paw, scurries along the creases and sinks its teeth into the cheese."},
+        {"label":"14–16 s · Planned shot","action":"A scalloped bite is missing. The mouse’s cheek bulges. Hold the whole desk still."}
+      ],
+      "references":[
+        {"label":"Hunter Has Ideas · Watch how each paper placement changes the scene","url":"https://www.instagram.com/reel/Dfm8v3rMFd3/"},
+        {"label":"Natalie Fratto · Follow the drawing as it takes shape","url":"https://www.instagram.com/p/Dcd0nZkCnAa"}
+      ]
+    },
+    {
+      "title":"Who took a bite?",
+      "arc":"A mystery in reverse",
+      "opening":"A pencil finishes a wedge of cheese. A bite vanishes from the corner the instant the pencil lifts.",
+      "treatment":"Paper Desk with hand-drawn animation",
+      "emotion":"Curiosity and a guilty little grin",
+      "edit":"Pause on the missing bite. Follow the wet prints one pair at a time. Keep the corner down until the tail gives the mouse away. Use only the animated slips and pencil strokes, in complete silence.",
+      "ending":"The mouse tucks a crumb behind its back. A second crumb is still stuck to its whiskers.",
+      "why":"Here the viewer gets to play detective. The footprints tie the scraps together, though the mystery draws some attention away from the act of making the story.",
+      "traits":{"pace":"suspenseful","primary":"paper","audio":"silent"},
+      "scores":{"story":3,"visual":4,"feasibility":4,"emotion":4,"freshness":3},
+      "beats":[
+        {"label":"Planned shot · The clue","action":"A hand draws cheese on a yellow scrap. A scalloped bite disappears from the edge."},
+        {"label":"Planned shot · The trail","action":"The pencil scribbles a puddle on a blue slip. A fingertip slides it beside the cheese. Wet paw prints lead off the puddle onto a folded cream scrap."},
+        {"label":"Planned shot · The culprit","action":"The pencil draws a curling tail on the folded corner. A fingertip lifts the flap and the line continues into a mouse with a mouthful of cheese."}
+      ],
+      "references":[
+        {"label":"Hunter Has Ideas · Watch the hand clear the page after each placement","url":"https://www.instagram.com/reel/Dfm8v3rMFd3/"},
+        {"label":"Natalie Fratto · Notice how a new line connects earlier marks","url":"https://www.instagram.com/p/Dcd0nZkCnAa"}
+      ]
+    }
+  ]
+}

@@ -6,3 +6,8 @@ __pycache__/
 .env.*
 .venv/
 build/
+
+# Local creative history and copied project installs
+.reel-studio/
+.agents/skills/make-a-reel/
+.agents/reel-backups/

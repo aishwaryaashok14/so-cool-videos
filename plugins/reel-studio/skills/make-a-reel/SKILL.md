@@ -1,16 +1,23 @@
 ---
 name: make-a-reel
-description: Write an approval-ready script and, on approval, create a vertical reel with ElevenLabs narration. Use for topic-only requests, choosing a researched Instagram explainer style, or a named treatment such as Paper Desk, Plot Twist, Vox Paper Collage, hand-drawn, map, skit, screencast, animated diagram or 3D cutaway. Includes original Reel references, storyboards and shot prompts.
+description: Direct a short video from a story idea, compare creative directions, inspect footage, recall scoped feedback and produce the approved reel with ElevenLabs narration. Use for topic-only requests, choosing a researched Instagram explainer style, or a named treatment such as Paper Desk, Plot Twist, Vox Paper Collage, hand-drawn, map, skit, screencast, animated diagram or 3D cutaway. Includes original Reel references, storyboards and shot prompts.
 ---
 
 # Make a reel from any topic
 
 Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
 
-## Choose one style
+## Direct the story
+
+For a new brief, follow [directing](references/directing.md) and the [private studio workflow](references/studio.md). Run context before deciding on an angle. Inspect relevant available assets, check facts and retrieve comparable decisions. The agent owns the research, story, visual choices and preview. A creator can give a single sentence. Do not ask them to fill out a form, choose from the style index or operate the helper.
+
+For an open story brief, use the studio helper to compare distinct story angles, save the recommendation and build a portable HTML board with sample openings, three or more frames per direction, concrete references and a complete recommended draft. Use existing media or written shot descriptions before approval. Put your strongest recommendation and its reason in chat. Show alternatives briefly when useful. For a named style, approved script, revision or a limited request stay within that scope. Never generate a new voice take, visual asset or cut on a draft request.
+
+## Compose the treatment
 
 | Style | Choose it when | Production notes |
 | --- | --- | --- |
+| Footage-led documentary | An observed gesture, journey or place carries the story. Let real movement and location sound set the pace. | [Footage-led documentary](references/footage-led.md) |
 | Paper Desk · tabletop paper collage | An arrangement of physical pieces can make one idea understandable. Use it for a preference moving between chats, a sequence or a comparison. | [Paper Desk](references/paper-desk.md) |
 | Plot Twist · 3D demo with a surprise reveal | An honest, interesting setup creates an expectation and one hard cut can overturn it. Use it for a product, event or everyday consequence. | [Plot Twist](references/plot-twist.md) |
 | Vox Paper Collage · editorial documentary collage | A visual clue, source, contrast or dataset can carry a short investigation. Use it when the viewer should see how we know something. | [Vox Paper Collage](references/vox-paper-collage.md) |
@@ -25,9 +32,9 @@ Use a topic as the brief. Carry forward the user's audience, language, runtime, 
 
 Honor a named format or a recognizable reference. Hunter Has Ideas selects Paper Desk, TOASTED selects Plot Twist, and a Vox-style paper investigation selects Vox Paper Collage. Resolve other creator references through the linked examples. If the creator uses several formats, match the referenced post or describe the treatment you inferred. Carry the choice forward through revisions.
 
-For a topic alone, use the [Instagram style selector](references/instagram-explainer-styles.md) alongside the three project treatments. Pick the format whose visible action best answers the question using the materials available. Drawing a relationship, moving paper pieces and demonstrating the actual object are different choices. Give one sentence explaining the choice. If equally suitable, prefer Paper Desk. For a named format with a missing asset, draft the requested treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
+Use the [Instagram style selector](references/instagram-explainer-styles.md) alongside the project treatments and tested techniques. Choose a primary treatment and combine it with a brief insert when the story benefits. Rank by what the viewer will understand and feel, the available material and scoped taste. No format wins by default. For a requested format with a missing asset, draft that treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
 
-Read the selected production guide before writing. Use its decisive visual action and continuity notes in the draft, then its shot instructions and failure checks in production. Adapt the worked timings to the brief and the actual performance. The sample storyboards and timing choices are original production suggestions. The linked creator examples document the format. Carry an explicitly silent brief through the export with no audio. For a voice-free brief, use optional natural sound only when it suits the request. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
+Read the full guide for each treatment used before writing. Use its decisive visual action and continuity notes in the draft, then its shot instructions and failure checks in production. Adapt the worked timings to the brief and the actual performance. The sample storyboards and timing choices are original production suggestions. The linked creator examples document the format. Carry an explicitly silent brief through the export with no audio. For a voice-free brief, use optional natural sound only when it suits the request. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
 
 ## Write for the ear and the picture
 
@@ -47,9 +54,11 @@ Read the revision aloud in the selected style. In Paper Desk, give the listener 
 
 ## Get the script approved
 
-Present one recommended draft for a new reel. Include the selected style, estimated runtime, exact voiceover as clean readable paragraphs, and a compact beat list with the key visual actions and necessary on-screen words. Keep pronunciation notes, performance directions and source links outside spoken copy. For a silent reel, present the exact on-screen copy and visual beats as the script. For a script-only or storyboard-only request, deliver the requested material.
+Present one complete recommended draft for a new reel alongside the directions board when applicable. Include the selected style, estimated runtime, exact voiceover as clean readable paragraphs, and a compact beat list with the key visual actions and necessary on-screen words. Keep pronunciation notes, performance directions and source links outside spoken copy. For a silent reel, present the exact on-screen copy and visual beats as the script. For a script-only or storyboard-only request, deliver the requested material.
 
 For a finished reel, ask once whether to produce this version and wait for the user's approval before generating narration, visual assets or the video. Research and written shot planning belong in the draft. A request for edits means revise and return the updated wording. Approval of a named style alone leaves the script pending. “Yes,” “approved,” or “make it” in response to an identified draft is sufficient. If the user supplies an already-approved script and asks for production, proceed with that exact version. Carry approval forward across the voiceover, captions and export. Bring a proposed change to spoken wording back for approval; ordinary timing, framing and audio adjustments can proceed.
+
+Record the exact approved revision in the [private studio](references/studio.md) only when approval is given. Store the creator’s corrections as they arrive, with the narrowest appropriate scope. Preserve script approval during ordinary editing changes.
 
 ## Produce the approved reel
 
@@ -59,3 +68,4 @@ For a finished reel, ask once whether to produce this version and wait for the u
 2. **Time the edit to the recorded performance.** Use returned character timings to form words or phrases using the conventions of the language. Where timings are unavailable, align the final recording to the approved text. Use the approved spelling in captions and check spoken expansions of numbers and abbreviations. Apply the selected style's caption rhythm. Keep everything legible in the vertical safe area.
 3. **Build each shot.** Specify its exact cue, start frame, one meaningful action, camera behavior and readable end frame. Generate or film original material and preserve supplied footage, products and artwork. Carry objects, screen direction and lighting across related beats. When a live-action or cutout hand enters the frame, keep the wrist, cuff and sleeve connected to the entry edge through the entire reach and withdrawal. Check the deepest reach on the exported crop. For a request limited to shot prompts, supply these instructions in the selected style.
 4. **Review and deliver.** Watch the actual 9:16 export at phone size with sound for script fidelity, intelligibility and timing, then mute it to check the visual argument. Check the opening second, decisive beat, final reading hold, overlays and audio/video duration. Follow the selected style's own final check. Deliver the playable video for a production request. If a required capability is missing, deliver usable work and label its status accurately.
+5. **Review and learn.** Run the [studio checks](references/studio.md) on the actual export and edit manifest. Repair, recheck, and save the final case with its creative lesson. Log feedback during later revisions. When a new technique, failure or example appears, research it, record a candidate, test it and retain the result. When analytics are supplied, connect them to the finished case. Keep taste, technical requirements and audience observations separate. Honor requests to skip private history.

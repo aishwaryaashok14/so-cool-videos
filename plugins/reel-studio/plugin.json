@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reel-studio",
-  "version": "1.3.0",
-  "description": "Create script-approved vertical reels in eight researched Instagram explainer formats and three project styles, with production directions and ElevenLabs narration."
+  "version": "2.0.0",
+  "description": "Direct a reel from a story idea. Compare treatments using real frames, remember feedback per series, and check the approved edit."
 }

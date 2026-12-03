@@ -2,10 +2,17 @@
 
 Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
 
-## Choose one style
+## Direct the story
+
+For a new brief, follow [directing](#direct-a-story-from-a-brief) and the [private studio workflow](#use-the-private-studio). Run context before deciding on an angle. Inspect relevant available assets, check facts and retrieve comparable decisions. The agent owns the research, story, visual choices and preview. A creator can give a single sentence. Do not ask them to fill out a form, choose from the style index or operate the helper.
+
+For an open story brief, use the studio helper to compare distinct story angles, save the recommendation and build a portable HTML board with sample openings, three or more frames per direction, concrete references and a complete recommended draft. Use existing media or written shot descriptions before approval. Put your strongest recommendation and its reason in chat. Show alternatives briefly when useful. For a named style, approved script, revision or a limited request stay within that scope. Never generate a new voice take, visual asset or cut on a draft request.
+
+## Compose the treatment
 
 | Style | Choose it when | Production notes |
 | --- | --- | --- |
+| Footage-led documentary | An observed gesture, journey or place carries the story. Let real movement and location sound set the pace. | [Footage-led documentary](#footage-led-documentary) |
 | Paper Desk · tabletop paper collage | An arrangement of physical pieces can make one idea understandable. Use it for a preference moving between chats, a sequence or a comparison. | [Paper Desk](#paper-desk) |
 | Plot Twist · 3D demo with a surprise reveal | An honest, interesting setup creates an expectation and one hard cut can overturn it. Use it for a product, event or everyday consequence. | [Plot Twist](#plot-twist) |
 | Vox Paper Collage · editorial documentary collage | A visual clue, source, contrast or dataset can carry a short investigation. Use it when the viewer should see how we know something. | [Vox Paper Collage](#vox-paper-collage) |
@@ -20,9 +27,9 @@ Use a topic as the brief. Carry forward the user's audience, language, runtime, 
 
 Honor a named format or a recognizable reference. Hunter Has Ideas selects Paper Desk, TOASTED selects Plot Twist, and a Vox-style paper investigation selects Vox Paper Collage. Resolve other creator references through the linked examples. If the creator uses several formats, match the referenced post or describe the treatment you inferred. Carry the choice forward through revisions.
 
-For a topic alone, use the [Instagram style selector](#instagram-explainer-style-library) alongside the three project treatments. Pick the format whose visible action best answers the question using the materials available. Drawing a relationship, moving paper pieces and demonstrating the actual object are different choices. Give one sentence explaining the choice. If equally suitable, prefer Paper Desk. For a named format with a missing asset, draft the requested treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
+Use the [Instagram style selector](#instagram-explainer-style-library) alongside the project treatments and tested techniques. Choose a primary treatment and combine it with a brief insert when the story benefits. Rank by what the viewer will understand and feel, the available material and scoped taste. No format wins by default. For a requested format with a missing asset, draft that treatment, identify the asset and offer a feasible adaptation. Use original graphics, scripts and performances.
 
-Read the selected production guide before writing. Use its decisive visual action and continuity notes in the draft, then its shot instructions and failure checks in production. Adapt the worked timings to the brief and the actual performance. The sample storyboards and timing choices are original production suggestions. The linked creator examples document the format. Carry an explicitly silent brief through the export with no audio. For a voice-free brief, use optional natural sound only when it suits the request. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
+Read the full guide for each treatment used before writing. Use its decisive visual action and continuity notes in the draft, then its shot instructions and failure checks in production. Adapt the worked timings to the brief and the actual performance. The sample storyboards and timing choices are original production suggestions. The linked creator examples document the format. Carry an explicitly silent brief through the export with no audio. For a voice-free brief, use optional natural sound only when it suits the request. If the user asks to browse styles, show relevant original Reels, what to look for and what footage each needs. Use the dated research notes for performance claims. A request to browse or draft does not start production.
 
 ## Write for the ear and the picture
 
@@ -42,9 +49,11 @@ Read the revision aloud in the selected style. In Paper Desk, give the listener 
 
 ## Get the script approved
 
-Present one recommended draft for a new reel. Include the selected style, estimated runtime, exact voiceover as clean readable paragraphs, and a compact beat list with the key visual actions and necessary on-screen words. Keep pronunciation notes, performance directions and source links outside spoken copy. For a silent reel, present the exact on-screen copy and visual beats as the script. For a script-only or storyboard-only request, deliver the requested material.
+Present one complete recommended draft for a new reel alongside the directions board when applicable. Include the selected style, estimated runtime, exact voiceover as clean readable paragraphs, and a compact beat list with the key visual actions and necessary on-screen words. Keep pronunciation notes, performance directions and source links outside spoken copy. For a silent reel, present the exact on-screen copy and visual beats as the script. For a script-only or storyboard-only request, deliver the requested material.
 
 For a finished reel, ask once whether to produce this version and wait for the user's approval before generating narration, visual assets or the video. Research and written shot planning belong in the draft. A request for edits means revise and return the updated wording. Approval of a named style alone leaves the script pending. “Yes,” “approved,” or “make it” in response to an identified draft is sufficient. If the user supplies an already-approved script and asks for production, proceed with that exact version. Carry approval forward across the voiceover, captions and export. Bring a proposed change to spoken wording back for approval; ordinary timing, framing and audio adjustments can proceed.
+
+Record the exact approved revision in the [private studio](#use-the-private-studio) only when approval is given. Store the creator’s corrections as they arrive, with the narrowest appropriate scope. Preserve script approval during ordinary editing changes.
 
 ## Produce the approved reel
 
@@ -54,6 +63,133 @@ For a finished reel, ask once whether to produce this version and wait for the u
 2. **Time the edit to the recorded performance.** Use returned character timings to form words or phrases using the conventions of the language. Where timings are unavailable, align the final recording to the approved text. Use the approved spelling in captions and check spoken expansions of numbers and abbreviations. Apply the selected style's caption rhythm. Keep everything legible in the vertical safe area.
 3. **Build each shot.** Specify its exact cue, start frame, one meaningful action, camera behavior and readable end frame. Generate or film original material and preserve supplied footage, products and artwork. Carry objects, screen direction and lighting across related beats. When a live-action or cutout hand enters the frame, keep the wrist, cuff and sleeve connected to the entry edge through the entire reach and withdrawal. Check the deepest reach on the exported crop. For a request limited to shot prompts, supply these instructions in the selected style.
 4. **Review and deliver.** Watch the actual 9:16 export at phone size with sound for script fidelity, intelligibility and timing, then mute it to check the visual argument. Check the opening second, decisive beat, final reading hold, overlays and audio/video duration. Follow the selected style's own final check. Deliver the playable video for a production request. If a required capability is missing, deliver usable work and label its status accurately.
+5. **Review and learn.** Run the [studio checks](#use-the-private-studio) on the actual export and edit manifest. Repair, recheck, and save the final case with its creative lesson. Log feedback during later revisions. When a new technique, failure or example appears, research it, record a candidate, test it and retain the result. When analytics are supplied, connect them to the finished case. Keep taste, technical requirements and audience observations separate. Honor requests to skip private history.
+
+## Direct a story from a brief
+
+### Work backwards from the ending
+
+Infer a working audience, the question they arrive with, the feeling to leave behind and the one change they should notice. Preserve the creator's question in their language. If intent is ambiguous, let the alternatives explore different readings. Only ask when a missing fact would materially change the story or its permissions. Never invent an experience, quotation, place, motivation or result. For personal stories, write around observable details and supplied memories. Keep an explicit creator request ahead of any inferred preference.
+
+Review the accessible, relevant material first. Inspect real moments, listen to source audio when it matters and distinguish raw footage, previously edited material, archive, illustration and visual references. Keep a small shot log with file, in/out, motion, subject, visual job, audio, crop and any restrictions. A filename or a handful of samples cannot establish what happened. Scrub around promising frames and resample longer clips. Include gaps. If there are no assets, propose actions you can actually make or mark a specific shot as conditional. A topic alone still earns a draft.
+
+### Choose the story independently of the look
+
+Try different **reasons to keep watching**. Use these as starting points and retrieve other successful structures from comparable projects.
+
+| Audience question | Opening → turn → answer | Avoid |
+| --- | --- | --- |
+| Why is this here? | Point to a peculiar detail, trace its cause, return with new meaning | A chronological introduction before the clue |
+| What changed? | Match the same feature across time, isolate the intervention, show the consequence | An unsupported causal leap |
+| What did I misunderstand? | Establish a fair prediction, show a counterexample, qualify the rule | Inventing a popular belief |
+| Where did this begin? | Start with a familiar ritual, follow one surviving trace back, show what it does now | A string of dates |
+| What did I notice on the way? | Follow one walk, let a small observation interrupt it, return to the walk | Fabricated first-person experience |
+| How does it work? | Track one object or decision through the hidden step, let the viewer predict a second case | Explaining every component |
+| What would you do? | Present a real choice, let two viewpoints expose the trade-off, show the cost | A contrived villain |
+| What does it feel like? | Repeat a gesture with a small difference, break the rhythm, hold on the response | Imposing a lesson on a sensory story |
+
+Choose the emotional progression and the visual action separately. Read the full production guide for each treatment used, including inserts. Let the smallest set of techniques explain the change. A documentary can use one map for distance, then return to the street on the same turn. A product film can use the actual object and a single diagram for an invisible step. Keep one visual identity, caption lane and sound perspective. Remove an insert if the viewer can already see the point.
+
+### Compare and show
+
+Develop two or three materially different routes for an open brief. For each, specify a sample opening in the requested language, a concrete sequence of at least three frames, one turn, the final image, rhythm, feeling, evidence, asset gaps and why it fits. Use the relevant sourced references with a precise detail to notice, ideally two when useful. Clearly distinguish an existing frame from a proposed shot. Use existing material for previews. With no media, show written frames with links to relevant examples. Do not produce new assets at this stage.
+
+Score each route 0–4 on story (answers this question), visual (the turn can be seen), feasibility (available evidence, material and capabilities), emotion (matches the intended feeling) and freshness (offers something distinctive here). 0 means unsupported, 2 plausible, 4 demonstrated. Record the reason in ordinary language. Feasible options outrank those with a missing requirement. The helper weights these criteria 4/3/3/2/1 and adds up to six points either way for relevant preferences. A specific user selection always wins. Break remaining ties by the more legible opening, then fewer assumptions. A score is editorial judgment. Never present it as predicted audience performance.
+
+Present the recommendation first, with the complete script and key visual beats. Attach the board when useful. Give a short contrast in story terms for each alternative. Never require choosing a format or answering a questionnaire. If someone names a style, use it, explore story angles inside it and usually show just the strongest draft. If they ask only for copy, a revision, a production using approved words, or a specific deliverable, respect that scope. Carry a selected direction across edits. An alternative needs its own exact draft before approval.
+
+## Use the private studio
+
+### Start and recall
+
+Run the packaged helper from the user's project working directory. Set S to the absolute path to scripts/studio.py in this skill. Use the same project root throughout. Use Python 3.10 or newer. FFmpeg and ffprobe are needed for frame previews, media inspection, selects and export checks. Plain boards and history use only the standard library. Without execution, follow the editorial workflow in chat and say which records or checks could not be saved.
+
+Choose a stable creator, series and reel slug from the brief and project context. Reuse them across revisions. Never mix accounts. Keep local state out of shared deliverables. Default to the project's .reel-studio directory, or pass an explicit private --root. Do not commit private history or publish boards containing media. Respect requests to skip memory.
+
+```sh
+studio() { python3 "$S" --creator studio-owner --series field-notes "$@"; }
+studio context closing-time street observation
+studio inspect footage/door.mov footage/shop.mp4 --samples 7 --out .reel-studio/closing/selects
+```
+
+Read the returned preferences, prior cases, evidence and current decisions. Check research_queue for unresolved techniques, old sources and repeated revision patterns. Investigate the ones that affect this brief. Search by a few relevant tags. With no tags, list the latest entries. Use history REEL for a prior case's complete route, draft, decisions, feedback, timeline and review. Only transfer a lesson when the underlying problem is comparable. A proposal alone is weak evidence. Keep analytics separate from taste.
+
+Open selects.html and media.json, inspect frames and listen where needed. Use only relevant permitted paths. An unreadable file is reported separately. An earlier export may be used as a labeled reference. Never treat it as raw material without checking.
+
+### Build the board
+
+Write the plan JSON yourself in the private project directory. The creator only supplies their story. This one-route example shows the schema. For open briefs include distinct alternatives in directions. Add "clip" and "at" (seconds) to a beat to embed an existing frame. Use working-directory paths. Add "label" for context and "references" with label/url pairs to a route. Use real references. Set "missing" to a plain-language asset gap when appropriate.
+
+```json
+{
+  "brief":"The last customer before closing", "audience":"Neighbours",
+  "takeaway":"The shopkeeper still knows the order.", "tags":["street","observation"],
+  "mode":"silent", "directions":[{
+    "title":"Under the shutter", "arc":"One observed gesture",
+    "opening":"A shutter stops halfway.", "treatment":"Footage-led documentary",
+    "emotion":"Familiarity", "edit":"Stay on the exchange in real time.",
+    "ending":"The shutter finally touches the ground.",
+    "why":"The gap gives us a reason to wait for the last order.",
+    "traits":{"pace":"natural","primary":"footage"},
+    "scores":{"story":4,"visual":4,"feasibility":3,"emotion":4,"freshness":3},
+    "beats":[{"action":"Hold the half-open gap."},{"action":"A parcel passes through."},{"action":"Let the shutter close."}]
+  }]
+}
+```
+
+Use mode narrated, supplied, silent or voice-free. Give each route comparable traits using keys from context. A current instruction can exempt preference keys via top-level "overrides":["pace"]. Use "chosen" with an exact title only for a user choice. Submit the plan without a script first if ranking is uncertain. Then set "draft_for" to the winning title, "script" to exact approved-or-proposed words (empty string for wordless), and "seconds" to the runtime estimate. Set "omit_captions":true only on explicit request. Run board again. A script attached to the wrong route fails. Keep the returned revision with the displayed draft.
+
+```sh
+studio board closing-time .reel-studio/closing/plan.json --out .reel-studio/closing/directions.html
+studio history closing-time
+```
+
+Return the board and the script in chat. Use only the one normal script approval. After actual approval run `studio approve closing-time REVISION` with the exact returned revision. For already approved copy record that exact draft and approval directly. For fresh narration, run `studio copy closing-time --out take-source/approved.txt` and pass that exact file to narrate.py. The helper refuses stale approvals and other audio modes. Never infer consent from ranking, opening the board, a style choice or a review. Keep ordinary production adjustments in the edit manifest without resubmitting the board. A new spoken draft needs new approval.
+
+### Record feedback and outcomes
+
+Capture corrections in the creator's words, plus a short reusable key and value. A specific change defaults to this reel. Use --scope series or --scope creator only for an explicit broader preference or clear repeated evidence. Use --avoid for a rejected trait. A newer value for the same key at the same scope supersedes the old one. Use value clear to remove a preference at that scope. More specific instructions win. Do not convert a technical fault into a style preference. Add a regression test for recurring defects.
+
+```sh
+studio feedback closing-time pace natural "Keep the breath before the shutter falls"
+studio feedback closing-time music added "I add my own music for this series" --scope series --avoid
+studio feedback closing-time pace clear "Let the action decide the pace"
+```
+
+After approval, use a JSON edit manifest. Optional reusable selects are a silent, padded rough cut, suitable for checking continuity. Use the chosen production guide to finish the picture and sound. In shots use source-video seconds, for example {"shots":[{"source":"door.mov","in":1.2,"out":3.6}]}. Add a "callback" reason for an intentional reuse. Include actual source ranges whenever available. For generated animation retain the renderer and cue list instead.
+
+```sh
+studio cut closing-time edit.json --out selects.mp4
+studio check closing-time edit.json
+studio finish closing-time edit.json
+studio outcome closing-time metrics.json
+```
+
+Add "export" with the final MP4 path. For captioned narration include "alignment" as one [start,end] pair per whitespace-delimited approved word and "captions" as actual renderer cues [{"text":"One order","start":0.1,"end":0.9}]. Use the final performance, mapping expansions back to original spelling. For languages without whitespace group units consistently and inspect visually. The helper checks declared timings, missing audio, silent mode, geometry, source ranges and drift. It cannot see burned text, hear a performance or verify a claim. Repair errors, inspect warnings and recheck. For finish include "review" describing the actual sound-on and muted checks and "lesson" explaining what to reuse or change. Preserve rejected routes and the approved script locally.
+
+When real analytics arrive use {"platform":"instagram","window":"7d","observed":"YYYY-MM-DD","metrics":{"plays":1200,"saves":18,"completion_pct":42}} with actual values only. Other supported metrics include reach, shares, replays, retention_3s_pct, dropoff_s, average_watch_s and satisfaction_5. Context computes medians from at least two reels per platform, time window and length group, using the last recorded snapshot per reel and window. Saves and shares use reach as the denominator. Compare like windows, visibility, audience and duration. Look for drop-offs near edit points, compare save/share rates with the same denominator and keep creator satisfaction separate. A single result suggests an experiment. Never turn correlation into a rule.
+
+### Grow the reference collection
+
+When a brief exposes an unfamiliar technique, a stale source, a recurring failure or a reference the user likes, look up relevant originals and process notes during research. Review the actual material when accessible. Log what was visible, what was only reported, a specific edit, its purpose and a failure condition. Never send a private brief or unreleased footage as a public query. Prefer an original with a concrete move over an engagement leaderboard. Refresh on these triggers or a direct research request. No daemon runs in the background.
+
+Run `studio reference closing-time ref.json` with url, observed (YYYY-MM-DD), tags (array), technique, use_when, limitation and status candidate. For a matching later brief, test the move against the same beat without it using existing material or an approved edit. Document "test" and "result" and re-submit with status tested if it helped. Retire failures with status retired. Only tested entries appear as reusable techniques. Candidate links remain research leads. Keep shared guide changes deliberate, with a repeatable example, reviewed evidence, and a new benchmark. Respect the dated Instagram research criteria for claims about formats.
+
+## Footage-led documentary
+
+Build a scene around something that happens. Watch for the small action that changes how a place, object or person reads. Begin inside that action, give enough context to locate it, then hold on a detail that would have been easy to miss. Keep genuine chronology where it affects the meaning. Never imply two unrelated people, places or moments interacted.
+
+### Direct the sequence
+
+Log the best continuous take and a few cutaways. Use a wide view for orientation, a closer view for the action and an insert for the consequence. Cut on the same movement or eyeline. A foreground crossing can hide a change in time. Let the location sound arrive before the next shot when that gives the viewer a reason to look. Keep speech intelligible and preserve a purposeful breath. Protect original pauses around a reveal. Trim dead air after listening in context.
+
+When a spatial or historical relationship is invisible, briefly switch to a verified map, dated photograph or annotated source. Register one familiar feature before the switch and return through that feature. Read the matching insert guide. Use an unobtrusive caption lane clear of faces, hands and signs. Fit vertical framing to motion. Use a purposeful still when it is the best evidence. Avoid stretching, indiscriminate zooms, distracting mattes and repeated views with no new information.
+
+### Worked rhythm
+
+For a story about the last customer of the day, a possible 30-second sequence is the half-lowered shutter, a familiar order, the handoff through the gap and the shutter reaching the floor. Let the sound of the first movement complete the last image. Use that order only if the footage supports it. With no audio, the closing gap supplies the beat. If the handoff is missing, choose another documented action.
+
+Review at phone size. Check source context, order, crop through movement, unintended people, repeated source intervals and the ending hold. Watch muted for a readable change. Listen without picture for an abrupt opening, rushed captions or an unnatural splice. Do not claim a real event from an illustration or a reconstruction.
 
 ## Paper Desk
 
@@ -65,7 +201,7 @@ For a finished reel, ask once whether to produce this version and wait for the u
 3. **Make each placement mean something.** Bring in one hand-lettered strip as the narrator says the corresponding idea. Show fingers enter, place, and release it. Keep earlier pieces in place. A single overhead composition should let viewers compare examples or follow the process. Preserve paper edges, contact shadows and the slight irregularity of the handwriting.
 4. **Close the thought.** Add one final handwritten note that says what the arrangement shows. Hold the complete desk for a readable beat. Use bold white sans-serif for the changing spoken captions. The paper labels remain in view.
 
-### Direct the hand for the meaning of the beat
+#### Direct the hand for the meaning of the beat
 
 Start with what the viewer needs to understand. Choose a gesture that makes that change visible with the actual prop on the desk. Leave the hand out when the viewer needs a moment to read. Use these as options.
 
@@ -85,13 +221,13 @@ Keep a continuous arm from fingertip to frame edge throughout each reach. Dress 
 
 **Edit check.** Mute a middle beat. Can a viewer see where the new piece belongs and what it adds? Check the final note against what the layout actually demonstrates. Watch the pickup and release at normal speed. Can you tell whether the hand lifted, slid or merely indicated the piece?
 
-### Write and voice for the desk
+#### Write and voice for the desk
 
 Write the explanation in the order that someone can assemble it. Introduce one concrete example early. Give each new piece a job in the sentence. If the label already says “three bullets,” the narrator can explain why that preference is worth saving. Let the last line name what the assembled desk lets the viewer see.
 
 Direct ElevenLabs as a thoughtful person explaining something across a worktable. Use a warm conversational read, a small breath between placements and a little emphasis on the handling verb. Let a complicated placement finish before starting the next thought. For the memory example, place the slip on “save,” leave a breath to read its tab, then begin Friday's question.
 
-### Shoot, animate and mix
+#### Shoot, animate and mix
 
 Keep the board registered across shots with the same grid intersection, hand scale, dominant light direction, sleeve and contact shadow. Frame from directly overhead. Once a column has meaning, keep it in place. A tighter insert can reveal a small label if the return shot preserves orientation. Use a paper edge or a hand covering the frame for a cut when useful.
 
@@ -113,13 +249,13 @@ Keep bold white, word-by-word captions low, with a clear lane between captions a
 
 **Edit check.** Pause immediately before and after the cut. Can you name the expected outcome and identify the surprise from those two frames? If the opening gives away the destination, rewrite the hook.
 
-### Write and voice for the surprise
+#### Write and voice for the surprise
 
 Script the expected outcome and the payoff first. Find a word, shape, cause or movement that can belong to both worlds. Then work backward to a question worth hearing even before the reveal. For a product, let its use supply the punchline. For an educational topic, land on an everyday consequence. A premise that needs a long explanation after the cut needs a clearer visual bridge.
 
 Direct ElevenLabs with straight-faced curiosity. Keep the setup brisk, leave a small breath for the viewer's prediction, and deliver the bridge without a wink in the voice. Let the first real-world image do its work before naming the reveal. Time the hard cut to a specific syllable, sound or motion. The narrator can finish the same sentence across the cut.
 
-### Stage the demonstration and its payoff
+#### Stage the demonstration and its payoff
 
 Start wide enough to establish where each object sits. In the macro, show one physical change at a time. Carry the object's travel direction, the camera axis, reflections and scale through the setup. A pulse of light, a rotating dial or a settling needle can show the mechanism. Give each cut a reason such as a change in scale, a prediction, or new information.
 
@@ -133,14 +269,14 @@ Shoot or generate each medium separately, then make the switch on a single frame
 
 Use an editorial paper collage to answer a question the viewer can investigate on screen. Good starting material includes a dated photograph, an original diagram, a map, a recorded observation or two comparable documents. Pick one visual detail that changes what the viewer understands. For a short reel, start around 45–65 seconds and adjust to the evidence and brief.
 
-### Write the investigation
+#### Write the investigation
 
 1. **Find the opening clue.** Start on something the viewer can inspect immediately. “Follow this bend in the river” gives the eye a job when that bend actually matters. Name the question the clue raises.
 2. **Resolve it through evidence.** For each factual beat, record the spoken claim, the source and date where relevant, and exactly what the frame can establish. Distinguish what the source shows from what the narration infers. Narrow any claim that the material cannot support.
 3. **Build one recurring visual idea.** Choose a material or motif that belongs to this subject. A timetable can turn into a time comparison. A photograph can supply the silhouette used in the next diagram. Use a stable shape, position or scale so the viewer understands the transformation.
 4. **Return to the opening detail.** Show it again after the explanation. The last line should let the viewer interpret something in the image that was puzzling at first.
 
-### Build and move the collage
+#### Build and move the collage
 
 Use a paper field with a restrained palette drawn from the source or its setting. Combine one dominant artifact, a context layer and a single annotation when needed. Paper grain, cutout edges, shallow shadows and subtle registration differences can establish depth. Choose headline typography that suits the story, a legible label face and one accent color that consistently marks the important detail. Keep the maker's own identity on the reel.
 
@@ -155,188 +291,17 @@ Use a paper field with a restrained palette drawn from the source or its setting
 
 The viewer's eye follows a crop, underline, cutout or reveal. Introduce a live hand only when handling the actual material adds evidence, such as unfolding a map to expose a route across the crease. Keep the paper, highlights and labels still long enough to read. If a camera move and an annotation compete, finish one before starting the other.
 
-### Voice, captions and sound
+#### Voice, captions and sound
 
 Direct ElevenLabs as a curious reporter walking one person through a discovery. Let the voice invite inspection, then state the finding plainly. Give names, dates and numbers room to land. Leave a reading beat after the decisive detail. Favor short phrase captions in a clear lane, reserving single-word highlights for the evidence. Keep original source lettering accurate and use a distinct treatment for quotations, labels and subtitles.
 
 Use restrained sound tied to meaningful changes: a light pencil scratch during a trace, a fold on an actual fold, or a little room tone under an archival passage. Give the most important reading moment room to breathe.
 
-### Editorial check
+#### Editorial check
 
 At phone size, can a viewer identify the source, find the marked detail and understand the conclusion on one watch? Check the final graphic against the actual document or data. Illustrative reconstructions should read as illustrations. Keep generated text, synthetic archive and invented numbers out of evidence panels. Carry the source title, date when known, and link into credits or the accompanying source notes. When decisive evidence is unavailable, adjust the script before approval.
 
 **Reference studies.** In Vox’s teaching explainer, schoolroom construction paper fits the subject, and the paper clock becomes a chart of working time. In *Atlas*, mapped transport data gives a geographical claim something the viewer can follow. The color, rhythm and caption choices above are this project's vertical adaptation. [Teaching in the US vs. the rest of the world](https://www.youtube.com/watch?v=wFqQm1541aA) · [Art director Joey Sendaydiego on the paper treatment](https://www.storybench.org/how-vox-uses-animation-to-make-complicated-topics-digestible-for-everyone/) · [Producer Sam Ellis on making the map-led explainer](https://www.storybench.org/how-vox-explained-chinas-belt-and-road-initiative/)
-
-## Clear Professional Writing
-
-Make the writing sound like a person with a clear point, not a template generating emphasis. Preserve the user's meaning, facts, terminology, and recognizable voice.
-
-### Apply the standard
-
-When drafting, apply these checks silently. When reviewing, identify only passages that materially weaken the writing and provide a concrete rewrite for each.
-
-Flag a passage when its underlying claim is understandable but is packaged as rhetoric instead of analysis, especially:
-
-- inflated contrasts such as "not just X, but Y" or "X is not a detail; it is the heart of Y";
-- stock transformation claims such as "not only saves time, but transforms how teams work";
-- generic rhetorical triads such as "faster, smarter, more intuitive";
-- slogan-like fragments or staged cadence used as transitions;
-- repeated negative parallelism such as "not X, not Y, just Z";
-- canned emotional language or strained metaphors such as "gateway," "heartbeat," or "game changer" when no literal mechanism is explained;
-- repeated colons, semicolons, em dashes, or one-line fragments used to manufacture rhythm rather than clarify syntax.
-
-Treat these as diagnostic patterns, not banned constructions. Keep them when they express a real contrast, fit the chosen genre, or are intentionally part of brand or campaign voice.
-
-### Rewrite for substance
-
-Recover the actual claim, then state it in terms of the subject, action, effect, and relevant condition or evidence. Prefer concrete consequences over vague transformation language.
-
-For example:
-
-> The checklist is not just a tracker - it is the gateway to a more reliable release.
-
-becomes:
-
-> The checklist shows which requirements are complete for reliable release tracking.
-
-Use punctuation to show relationships between ideas, not to simulate drama. Combine fragments when they interrupt comprehension, but retain concise labels and fragments where the format genuinely calls for them, such as slide headings, interface labels, or campaign copy.
-
-Do not invent evidence, causal claims, benefits, or specificity that the source does not support. If a grand claim cannot be made concrete from the available material, narrow it or surface the missing support.
-
-### Preserve fit and voice
-
-Adapt the revision to the artifact. A board memo, slide title, onboarding screen, email, and social post should not all sound the same. Keep useful domain language, intentional warmth, humor, and strong phrasing. The goal is clarity with character, not uniformly flat prose.
-
-If the user requests an audit, return the smallest useful set of findings using this shape:
-
-1. Original passage
-2. Why it feels formulaic or unclear
-3. A direct rewrite
-
-Do not label the user's writing "AI slop." Describe the specific pattern and its effect.
-
-## Instagram explainer style library
-
-Choose a format by what the viewer needs to see. Each card pairs published Instagram examples with directions for making an original reel on another subject. Watch links open the creator’s post. The production directions and sample briefs are editorial adaptations.
-
-| If the viewer needs to… | Choose | What you need |
-| --- | --- | --- |
-| Follow a relationship as somebody draws it | [Hand-drawn explainer](#hand-drawn-explainer) | A drawable relationship and a sheet or canvas |
-| Notice a detail in an object they already know | [Object demonstration](#object-demonstration) | The object and a visible test or comparison |
-| Read a revealing detail in a source with a host | [Green-screen commentary](#green-screen-commentary) | A legible source and a presenter layer |
-| See how two places, boundaries or routes relate | [Map explainer](#map-explainer) | A sourced base map and a spatial question |
-| Understand a rule by seeing two people act on it | [Two-character skit](#two-character-skit) | Two roles with different information or incentives |
-| Repeat a task in an app | [Screen-recorded walkthrough](#screen-recorded-walkthrough) | Access to the actual interface or supplied capture |
-| Trace a process that happens out of sight | [Animated diagram](#animated-diagram) | A verified sequence and a visual key |
-| See which part moves inside a physical object | [3D cutaway](#3d-cutaway) | A reliable reference for geometry and motion |
-
-### What the research supports
-
-Reviewed 30 November 2026. In Aubrium’s sample of 51,000+ viral Reels from accounts with 1,000–100,000 followers, skits rose from 7.3% in the preceding 180 days to 10.7% during 12 September–10 November. Tutorials were the largest format at 19.9%, down from 23%. Those figures cover viral Reels across subjects. They establish a direction for skits as a family and prevalence for tutorials as a family. The individual cards document repeated use and reception among explainer creators. A platform-wide ranking of explainer styles remains unverified. [November sample and method](https://aubrium.com/blog/instagram-trends)
-
-The counts below belong to the named posts or series. Read them as snapshots from creators and public trackers. Views can include replays, and sources that pick breakout posts favor successes. Instagram restricted direct playback during this review. The examples were identified through creator accounts of their work, published post descriptions, frame studies and linked originals. Where a source supplies frames or excerpts, its link is included. No engagement figure is assumed for a post without a count.
-
-### Hand-drawn explainer
-
-[Full production guide](#hand-drawn-explainer-production-guide)
-
-**Watch.** Natalie Fratto starts her Crusoe case study on camera, then draws the energy problem and the company’s response. Viral Hooks lists 981.7K views for the 25 August Reel. Marcelina uses hand-drawn charts in a news roundup, which the same tracker lists at 114.4K views. [Crusoe Reel](https://www.instagram.com/p/Dcd0nZkCnAa) · [News roundup Reel](https://www.instagram.com/p/DZBk8FSteZG) · [Crusoe breakdown](https://viralhooks.org/database/42783-hand-drawn-business-case-study/) · [Roundup breakdown](https://viralhooks.org/database/37583-hand-drawn-data-viz-news-roundup/) · [Fratto on how she draws the series](https://www.linkedin.com/posts/nataliefratto_i-gained-155k-instagram-followers-in-the-activity-7477414448287084544-CIhO)
-
-**Build it.** Compose the finished drawing first so the last label fits. Lock the camera above the paper or record pen strokes on a tablet. Start with one entity. Draw the second as it enters the explanation, then add the arrow, crossing or missing link that changes the meaning. Speed up repetitive lettering and play the decisive stroke at reading speed. Return to the whole drawing.
-
-**Check the cut.** Keep the pen tip in view at contact, place captions off the working area and hold the finished diagram. With sound off, a viewer should be able to point to the relationship that changed. A digital stroke reveal works for a faceless version.
-
-**Try it.** “Draw how an agent retrieves one saved preference when a new conversation starts.” The hand can trace the path from the new question to the stored note and back.
-
-### Object demonstration
-
-[Full production guide](#object-demonstration-production-guide)
-
-**Watch.** Thoughtfully Designed asks viewers to inspect a gym weight stack. Scrptly recorded 1.9M views and found a similar invitation to look in five of the account’s six selected Reels. Craighill demonstrates how a conventional pen clip bends, then handles a wire-gate alternative. Viral Hooks lists 7.8M views for that Reel. [Weight-stack Reel](https://www.instagram.com/reel/DbxiVAcJWIY/) · [Pen-clip Reel](https://www.instagram.com/p/DU4ELyXkoV5) · [Six-Reel study](https://scrptly.io/learn/thoughtfully-designed-instagram-reels) · [Pen-clip breakdown](https://viralhooks.org/database/19406-explains-engineering-behind-pen-clips/)
-
-**Build it.** Frame enough of the object for recognition. Move close to the one detail the audience should inspect. Ask for a prediction, give the eye a moment to look, then perform the test under the same light and at the same scale. End on the visible consequence. Keep tactile sound if it helps locate the action.
-
-**Check the cut.** The before and after must be comparable. Keep the moment of contact in frame, especially when it confirms the claim. For a silent version, use the object, a brief question and a held reveal. An actual test needs real footage or a verified demonstration supplied by the user.
-
-**Try it.** “Show why lettering on a lino block looks backwards.” Show the block, align the paper and pull one print in an unbroken shot. Hold the block beside its impression.
-
-### Green-screen commentary
-
-[Full production guide](#green-screen-commentary-production-guide)
-
-**Watch.** Astro Alexandra talks over a James Webb telescope image and points out features against comparison images. Learning Nik uses a tiger photograph and visual comparisons to explain what prey can see. EditorOP’s 25 October snapshot lists 2.7M and 2.1M views respectively. Its selected sample contained 14 Instagram green screens. [Webb image Reel](https://www.instagram.com/reel/Dd4uJwZR28C/) · [Tiger Reel](https://www.instagram.com/reel/DeT1q6goGef/) · [Post-level figures and method](https://editorop.com/blog/green-screen-reels)
-
-**Build it.** Open with the source already readable. Place the presenter on the emptier side and line up their gaze or pointing hand with one feature. Enlarge that feature on the sentence that interprets it. Change the background when the evidence changes. Return to the original image so the viewer can find the feature unaided.
-
-**Check the cut.** Check the placement of the presenter, captions and Instagram controls against the feature. Preserve the source’s date, labels and context. Use supplied host footage or an original presenter treatment that the brief permits. For a faceless brief with a central document, use the source-led collage route.
-
-**Try it.** “Use this old theatre programme to explain how to read the evening’s concert lineup.” Start with the full programme, then point to the specific line that answers the question.
-
-### Map explainer
-
-[Full production guide](#map-explainer-production-guide)
-
-**Watch.** Matt Forrest layers geography over an ancient US coastline. Psychopoly follows Karl Bushby’s walk with a route map and archive images. EditorOP’s 25 October snapshot lists 3.1M and 5.2M views respectively. Both pair a presenter with the map. [Coastline Reel](https://www.instagram.com/reel/Dd70KOytDrx/) · [Walking-route Reel](https://www.instagram.com/reel/DeKt8F4y_AS/) · [Post breakdowns and counts](https://editorop.com/blog/documentary-style-reels)
-
-**Build it.** Write the geographic question first. Open wide enough to locate a familiar landmark. Keep it visible as a route draws, a boundary appears or two dated layers align. At the decisive point, pause the map and label the relationship. End on a view that lets the viewer recover the route or see both layers together. A narrator or a small presenter panel can guide the eye.
-
-**Check the cut.** Verify place names, dates, route geometry and attribution. Align historical layers to common landmarks and show uncertainty when the evidence calls for it. If a strip diagram compresses distance, label it schematic. Keep map labels legible without audio.
-
-**Try it.** “Turn my George Town walk itinerary into a map Reel. Show where the route doubles back.” Trace the supplied stops and highlight the repeated stretch only if the itinerary contains one.
-
-### Two-character skit
-
-[Full production guide](#two-character-skit-production-guide)
-
-**Watch.** Jack Corbett plays a new CEO and the person explaining his pay in an NPR/Planet Money Reel. Viral Hooks lists 2.5M views. Chris Kohler plays two office workers discussing a business decline, and a character’s own habit makes the point. The skit family also has a measured upward trend in the November sample above. [NPR Reel](https://www.instagram.com/p/DYxXS31gzBB) · [Kohler Reel](https://www.instagram.com/reel/DfGoRHrA0cI/) · [NPR breakdown](https://viralhooks.org/database/30431-skit-explains-ceo-pay-loophole/) · [Kohler scene breakdown](https://shorti.ai/en/v/instagram_DfGoRHrA0cI)
-
-**Build it.** Give each role a reason to speak. Start on a request, refusal or choice. Let one person act on a plausible assumption, let the other introduce the missing rule, and replay the decision with the consequence visible. Film both angles with fixed opposing eyelines. A prop, position or wardrobe cue should identify each speaker before the captions do.
-
-**Check the cut.** Name the speaker on every line of the approval script. Time cuts to a decision or reaction. Use the user’s performers, original characters or two clearly distinct illustrated roles. For a silent version, use short dialogue cards and let the final action answer the question.
-
-**Try it.** “Explain an ambiguous product requirement as a PM and an engineer trying to decide whether a feature is done.” Let the second character try a concrete case that the first forgot to specify.
-
-### Screen-recorded walkthrough
-
-[Full production guide](#screen-recorded-walkthrough-production-guide)
-
-**Watch.** Nolan Perkins builds a supermarket aisle from flat components inside Figma. The detailed post record lists 1.1M views for the 18 November Reel and identifies it as a Figma partnership. Miss Excel demonstrates email colour-coding over a screen recording. EditorOP recorded 941.8K views on 25 October. [Figma Reel](https://www.instagram.com/p/Df4yslKt88d) · [Miss Excel Reel](https://www.instagram.com/reel/DeNdoFsCyl1/) · [Figma breakdown](https://viralhooks.org/database/51471-figma-3d-supermarket-aisle-tutorial/) · [Miss Excel breakdown](https://editorop.com/blog/green-screen-reels)
-
-**Build it.** Show the finished result, reset to the starting state and record the shortest reproducible path. Keep the pointer still while introducing a control. Click once, show the interface response, then move on. Crop into the active area for a small menu and pull back when position matters. Match button labels to the recorded software version.
-
-**Check the cut.** Try reproducing the result from the edit. Keep the input, the control and its resulting state visible. A face overlay is optional. Without voice, caption the action with the actual control name. If the interface is unavailable, draft the capture list and identify the missing footage before production.
-
-**Try it.** “Show how editing one component updates all its instances in my design file.” Show the original instances together, change the component once, then return to those same instances.
-
-### Animated diagram
-
-[Full production guide](#animated-diagram-production-guide)
-
-**Watch.** Hugues at @speedy_devv explains how a touchscreen works in a full-screen animation. He reported 12,265,011 views in his 21 October Instagram API snapshot. A second Reel uses the treatment for a phone keyboard. Gauss.Watt uses animated diagrams for mathematics and reported 290K+ views for its imaginary-number Reel by 23 November. [Touchscreen Reel](https://www.instagram.com/reel/DeW3kuNM2v5/) · [Keyboard Reel](https://www.instagram.com/reel/DeZ-ddqMWFE/) · [Creator’s figures and frames](https://getkeyframes.com/blogs/guides/43-million-views-in-30-days) · [Gauss.Watt’s three playable excerpts](https://claudiasolutions.com/videos)
-
-**Build it.** Assign each entity a stable shape and a short label. Open on the familiar outcome. Rewind to the starting condition, send one input through the system and animate only the element that changes at each beat. Reveal the result in the same visual vocabulary. Record the voice before setting holds, or use a short state label for each silent beat.
-
-**Check the cut.** A viewer should be able to follow one entity across every transition. Label arrows with the action they represent, distinguish a causal step from a comparison, and verify all quantities. Use original graphics and a legend that survives the phone crop.
-
-**Try it.** “Animate what happens when two people try to book the last seat.” Keep the same seat icon on screen and illustrate the verified booking rule in the chosen system.
-
-### 3D cutaway
-
-[Full production guide](#3d-cutaway-production-guide)
-
-**Watch.** See Through Works uses a transparent model to explain a tape measure’s loose hook. PostReadyGo shows frames and reports 37.8M views as of 12 November. A related engineering Reel by @desmontandoomundo reveals a wall and the surrounding soil in 3D. Its frame study recorded 16.78M plays on 7 November. [Wall Reel](https://www.instagram.com/reel/DfK3j32JpGS/) · [Tape-measure frames and count](https://www.postreadygo.com/playbooks/claude-everyday-object-3d-explainers) · [Wall frame study](https://aivideoeditingflows.com/faceless-theme-pages/profiles/desmontandoomundo/)
-
-**Build it.** Establish the whole object in its normal orientation. Choose a section plane that exposes the relevant contact point. Make the housing transparent or remove one face, retain a fixed landmark, and run one complete motion cycle. Restore the exterior and show what the viewer would see in daily use. Use lighting, a restrained colour cue and a brief hold to make the moving part easy to follow.
-
-**Check the cut.** Verify the geometry, direction and travel against a diagram or a working example. Never let a part clip through another in the decisive frame. The mechanism itself supplies the payoff. Use the project’s Plot Twist route when the user explicitly wants a separate surprise ending.
-
-**Try it.** “Show what keeps a retractable pen extended after the thumb comes off the button.” Use the reference for that exact pen mechanism and hold the engagement point.
-
-### Trying the same topic in different styles
-
-A request can name a style and a topic in either order. “Why does lettering reverse in a lino print?” can open on a real block and its impression in an **object demonstration**. In a **hand-drawn explainer**, trace an asymmetric letter and mark where its left edge lands after the transfer. In an **animated diagram**, assign a dot to one corner and keep that dot visible as the surfaces meet and separate. Each route answers the same question through a different visible action.
-
-When updating this library, add a format only when there are traceable Instagram examples, evidence of repeated explainer use and a documented reception signal. Record the post, metric, source and observation date when available. Use “rising” only when a source compares periods. Keep the project’s three earlier treatments available by name alongside these researched formats.
 
 ## Hand-drawn explainer production guide
 
@@ -685,3 +650,174 @@ Give the reference variant, fixed component, moving component, pivot or travel a
 - If parts pass through each other, fix pivots, travel limits or geometry before changing the camera.
 - If the camera turn looks like a part turn, freeze the camera and replay the motion against a fixed landmark.
 - Scrub one cycle forwards and backwards. At the decisive frame, the viewer should be able to identify what moved, what stayed still and how that produced the visible result.
+
+## Instagram explainer style library
+
+Choose a format by what the viewer needs to see. Each card pairs published Instagram examples with directions for making an original reel on another subject. Watch links open the creator’s post. The production directions and sample briefs are editorial adaptations.
+
+| If the viewer needs to… | Choose | What you need |
+| --- | --- | --- |
+| Follow a relationship as somebody draws it | [Hand-drawn explainer](#hand-drawn-explainer) | A drawable relationship and a sheet or canvas |
+| Notice a detail in an object they already know | [Object demonstration](#object-demonstration) | The object and a visible test or comparison |
+| Read a revealing detail in a source with a host | [Green-screen commentary](#green-screen-commentary) | A legible source and a presenter layer |
+| See how two places, boundaries or routes relate | [Map explainer](#map-explainer) | A sourced base map and a spatial question |
+| Understand a rule by seeing two people act on it | [Two-character skit](#two-character-skit) | Two roles with different information or incentives |
+| Repeat a task in an app | [Screen-recorded walkthrough](#screen-recorded-walkthrough) | Access to the actual interface or supplied capture |
+| Trace a process that happens out of sight | [Animated diagram](#animated-diagram) | A verified sequence and a visual key |
+| See which part moves inside a physical object | [3D cutaway](#3d-cutaway) | A reliable reference for geometry and motion |
+
+### What the research supports
+
+Reviewed 30 November 2026. In Aubrium’s sample of 51,000+ viral Reels from accounts with 1,000–100,000 followers, skits rose from 7.3% in the preceding 180 days to 10.7% during 12 September–10 November. Tutorials were the largest format at 19.9%, down from 23%. Those figures cover viral Reels across subjects. They establish a direction for skits as a family and prevalence for tutorials as a family. The individual cards document repeated use and reception among explainer creators. A platform-wide ranking of explainer styles remains unverified. [November sample and method](https://aubrium.com/blog/instagram-trends)
+
+The counts below belong to the named posts or series. Read them as snapshots from creators and public trackers. Views can include replays, and sources that pick breakout posts favor successes. Instagram restricted direct playback during this review. The examples were identified through creator accounts of their work, published post descriptions, frame studies and linked originals. Where a source supplies frames or excerpts, its link is included. No engagement figure is assumed for a post without a count.
+
+### Hand-drawn explainer
+
+[Full production guide](#hand-drawn-explainer-production-guide)
+
+**Watch.** Natalie Fratto starts her Crusoe case study on camera, then draws the energy problem and the company’s response. Viral Hooks lists 981.7K views for the 25 August Reel. Marcelina uses hand-drawn charts in a news roundup, which the same tracker lists at 114.4K views. [Crusoe Reel](https://www.instagram.com/p/Dcd0nZkCnAa) · [News roundup Reel](https://www.instagram.com/p/DZBk8FSteZG) · [Crusoe breakdown](https://viralhooks.org/database/42783-hand-drawn-business-case-study/) · [Roundup breakdown](https://viralhooks.org/database/37583-hand-drawn-data-viz-news-roundup/) · [Fratto on how she draws the series](https://www.linkedin.com/posts/nataliefratto_i-gained-155k-instagram-followers-in-the-activity-7477414448287084544-CIhO)
+
+**Build it.** Compose the finished drawing first so the last label fits. Lock the camera above the paper or record pen strokes on a tablet. Start with one entity. Draw the second as it enters the explanation, then add the arrow, crossing or missing link that changes the meaning. Speed up repetitive lettering and play the decisive stroke at reading speed. Return to the whole drawing.
+
+**Check the cut.** Keep the pen tip in view at contact, place captions off the working area and hold the finished diagram. With sound off, a viewer should be able to point to the relationship that changed. A digital stroke reveal works for a faceless version.
+
+**Try it.** “Draw how an agent retrieves one saved preference when a new conversation starts.” The hand can trace the path from the new question to the stored note and back.
+
+### Object demonstration
+
+[Full production guide](#object-demonstration-production-guide)
+
+**Watch.** Thoughtfully Designed asks viewers to inspect a gym weight stack. Scrptly recorded 1.9M views and found a similar invitation to look in five of the account’s six selected Reels. Craighill demonstrates how a conventional pen clip bends, then handles a wire-gate alternative. Viral Hooks lists 7.8M views for that Reel. [Weight-stack Reel](https://www.instagram.com/reel/DbxiVAcJWIY/) · [Pen-clip Reel](https://www.instagram.com/p/DU4ELyXkoV5) · [Six-Reel study](https://scrptly.io/learn/thoughtfully-designed-instagram-reels) · [Pen-clip breakdown](https://viralhooks.org/database/19406-explains-engineering-behind-pen-clips/)
+
+**Build it.** Frame enough of the object for recognition. Move close to the one detail the audience should inspect. Ask for a prediction, give the eye a moment to look, then perform the test under the same light and at the same scale. End on the visible consequence. Keep tactile sound if it helps locate the action.
+
+**Check the cut.** The before and after must be comparable. Keep the moment of contact in frame, especially when it confirms the claim. For a silent version, use the object, a brief question and a held reveal. An actual test needs real footage or a verified demonstration supplied by the user.
+
+**Try it.** “Show why lettering on a lino block looks backwards.” Show the block, align the paper and pull one print in an unbroken shot. Hold the block beside its impression.
+
+### Green-screen commentary
+
+[Full production guide](#green-screen-commentary-production-guide)
+
+**Watch.** Astro Alexandra talks over a James Webb telescope image and points out features against comparison images. Learning Nik uses a tiger photograph and visual comparisons to explain what prey can see. EditorOP’s 25 October snapshot lists 2.7M and 2.1M views respectively. Its selected sample contained 14 Instagram green screens. [Webb image Reel](https://www.instagram.com/reel/Dd4uJwZR28C/) · [Tiger Reel](https://www.instagram.com/reel/DeT1q6goGef/) · [Post-level figures and method](https://editorop.com/blog/green-screen-reels)
+
+**Build it.** Open with the source already readable. Place the presenter on the emptier side and line up their gaze or pointing hand with one feature. Enlarge that feature on the sentence that interprets it. Change the background when the evidence changes. Return to the original image so the viewer can find the feature unaided.
+
+**Check the cut.** Check the placement of the presenter, captions and Instagram controls against the feature. Preserve the source’s date, labels and context. Use supplied host footage or an original presenter treatment that the brief permits. For a faceless brief with a central document, use the source-led collage route.
+
+**Try it.** “Use this old theatre programme to explain how to read the evening’s concert lineup.” Start with the full programme, then point to the specific line that answers the question.
+
+### Map explainer
+
+[Full production guide](#map-explainer-production-guide)
+
+**Watch.** Matt Forrest layers geography over an ancient US coastline. Psychopoly follows Karl Bushby’s walk with a route map and archive images. EditorOP’s 25 October snapshot lists 3.1M and 5.2M views respectively. Both pair a presenter with the map. [Coastline Reel](https://www.instagram.com/reel/Dd70KOytDrx/) · [Walking-route Reel](https://www.instagram.com/reel/DeKt8F4y_AS/) · [Post breakdowns and counts](https://editorop.com/blog/documentary-style-reels)
+
+**Build it.** Write the geographic question first. Open wide enough to locate a familiar landmark. Keep it visible as a route draws, a boundary appears or two dated layers align. At the decisive point, pause the map and label the relationship. End on a view that lets the viewer recover the route or see both layers together. A narrator or a small presenter panel can guide the eye.
+
+**Check the cut.** Verify place names, dates, route geometry and attribution. Align historical layers to common landmarks and show uncertainty when the evidence calls for it. If a strip diagram compresses distance, label it schematic. Keep map labels legible without audio.
+
+**Try it.** “Turn my George Town walk itinerary into a map Reel. Show where the route doubles back.” Trace the supplied stops and highlight the repeated stretch only if the itinerary contains one.
+
+### Two-character skit
+
+[Full production guide](#two-character-skit-production-guide)
+
+**Watch.** Jack Corbett plays a new CEO and the person explaining his pay in an NPR/Planet Money Reel. Viral Hooks lists 2.5M views. Chris Kohler plays two office workers discussing a business decline, and a character’s own habit makes the point. The skit family also has a measured upward trend in the November sample above. [NPR Reel](https://www.instagram.com/p/DYxXS31gzBB) · [Kohler Reel](https://www.instagram.com/reel/DfGoRHrA0cI/) · [NPR breakdown](https://viralhooks.org/database/30431-skit-explains-ceo-pay-loophole/) · [Kohler scene breakdown](https://shorti.ai/en/v/instagram_DfGoRHrA0cI)
+
+**Build it.** Give each role a reason to speak. Start on a request, refusal or choice. Let one person act on a plausible assumption, let the other introduce the missing rule, and replay the decision with the consequence visible. Film both angles with fixed opposing eyelines. A prop, position or wardrobe cue should identify each speaker before the captions do.
+
+**Check the cut.** Name the speaker on every line of the approval script. Time cuts to a decision or reaction. Use the user’s performers, original characters or two clearly distinct illustrated roles. For a silent version, use short dialogue cards and let the final action answer the question.
+
+**Try it.** “Explain an ambiguous product requirement as a PM and an engineer trying to decide whether a feature is done.” Let the second character try a concrete case that the first forgot to specify.
+
+### Screen-recorded walkthrough
+
+[Full production guide](#screen-recorded-walkthrough-production-guide)
+
+**Watch.** Nolan Perkins builds a supermarket aisle from flat components inside Figma. The detailed post record lists 1.1M views for the 18 November Reel and identifies it as a Figma partnership. Miss Excel demonstrates email colour-coding over a screen recording. EditorOP recorded 941.8K views on 25 October. [Figma Reel](https://www.instagram.com/p/Df4yslKt88d) · [Miss Excel Reel](https://www.instagram.com/reel/DeNdoFsCyl1/) · [Figma breakdown](https://viralhooks.org/database/51471-figma-3d-supermarket-aisle-tutorial/) · [Miss Excel breakdown](https://editorop.com/blog/green-screen-reels)
+
+**Build it.** Show the finished result, reset to the starting state and record the shortest reproducible path. Keep the pointer still while introducing a control. Click once, show the interface response, then move on. Crop into the active area for a small menu and pull back when position matters. Match button labels to the recorded software version.
+
+**Check the cut.** Try reproducing the result from the edit. Keep the input, the control and its resulting state visible. A face overlay is optional. Without voice, caption the action with the actual control name. If the interface is unavailable, draft the capture list and identify the missing footage before production.
+
+**Try it.** “Show how editing one component updates all its instances in my design file.” Show the original instances together, change the component once, then return to those same instances.
+
+### Animated diagram
+
+[Full production guide](#animated-diagram-production-guide)
+
+**Watch.** Hugues at @speedy_devv explains how a touchscreen works in a full-screen animation. He reported 12,265,011 views in his 21 October Instagram API snapshot. A second Reel uses the treatment for a phone keyboard. Gauss.Watt uses animated diagrams for mathematics and reported 290K+ views for its imaginary-number Reel by 23 November. [Touchscreen Reel](https://www.instagram.com/reel/DeW3kuNM2v5/) · [Keyboard Reel](https://www.instagram.com/reel/DeZ-ddqMWFE/) · [Creator’s figures and frames](https://getkeyframes.com/blogs/guides/43-million-views-in-30-days) · [Gauss.Watt’s three playable excerpts](https://claudiasolutions.com/videos)
+
+**Build it.** Assign each entity a stable shape and a short label. Open on the familiar outcome. Rewind to the starting condition, send one input through the system and animate only the element that changes at each beat. Reveal the result in the same visual vocabulary. Record the voice before setting holds, or use a short state label for each silent beat.
+
+**Check the cut.** A viewer should be able to follow one entity across every transition. Label arrows with the action they represent, distinguish a causal step from a comparison, and verify all quantities. Use original graphics and a legend that survives the phone crop.
+
+**Try it.** “Animate what happens when two people try to book the last seat.” Keep the same seat icon on screen and illustrate the verified booking rule in the chosen system.
+
+### 3D cutaway
+
+[Full production guide](#3d-cutaway-production-guide)
+
+**Watch.** See Through Works uses a transparent model to explain a tape measure’s loose hook. PostReadyGo shows frames and reports 37.8M views as of 12 November. A related engineering Reel by @desmontandoomundo reveals a wall and the surrounding soil in 3D. Its frame study recorded 16.78M plays on 7 November. [Wall Reel](https://www.instagram.com/reel/DfK3j32JpGS/) · [Tape-measure frames and count](https://www.postreadygo.com/playbooks/claude-everyday-object-3d-explainers) · [Wall frame study](https://aivideoeditingflows.com/faceless-theme-pages/profiles/desmontandoomundo/)
+
+**Build it.** Establish the whole object in its normal orientation. Choose a section plane that exposes the relevant contact point. Make the housing transparent or remove one face, retain a fixed landmark, and run one complete motion cycle. Restore the exterior and show what the viewer would see in daily use. Use lighting, a restrained colour cue and a brief hold to make the moving part easy to follow.
+
+**Check the cut.** Verify the geometry, direction and travel against a diagram or a working example. Never let a part clip through another in the decisive frame. The mechanism itself supplies the payoff. Use the project’s Plot Twist route when the user explicitly wants a separate surprise ending.
+
+**Try it.** “Show what keeps a retractable pen extended after the thumb comes off the button.” Use the reference for that exact pen mechanism and hold the engagement point.
+
+### Trying the same topic in different styles
+
+A request can name a style and a topic in either order. “Why does lettering reverse in a lino print?” can open on a real block and its impression in an **object demonstration**. In a **hand-drawn explainer**, trace an asymmetric letter and mark where its left edge lands after the transfer. In an **animated diagram**, assign a dot to one corner and keep that dot visible as the surfaces meet and separate. Each route answers the same question through a different visible action.
+
+When updating this library, add a format only when there are traceable Instagram examples, evidence of repeated explainer use and a documented reception signal. Record the post, metric, source and observation date when available. Use “rising” only when a source compares periods. Keep the project’s three earlier treatments available by name alongside these researched formats.
+
+## Clear Professional Writing
+
+Make the writing sound like a person with a clear point, not a template generating emphasis. Preserve the user's meaning, facts, terminology, and recognizable voice.
+
+### Apply the standard
+
+When drafting, apply these checks silently. When reviewing, identify only passages that materially weaken the writing and provide a concrete rewrite for each.
+
+Flag a passage when its underlying claim is understandable but is packaged as rhetoric instead of analysis, especially:
+
+- inflated contrasts such as "not just X, but Y" or "X is not a detail; it is the heart of Y";
+- stock transformation claims such as "not only saves time, but transforms how teams work";
+- generic rhetorical triads such as "faster, smarter, more intuitive";
+- slogan-like fragments or staged cadence used as transitions;
+- repeated negative parallelism such as "not X, not Y, just Z";
+- canned emotional language or strained metaphors such as "gateway," "heartbeat," or "game changer" when no literal mechanism is explained;
+- repeated colons, semicolons, em dashes, or one-line fragments used to manufacture rhythm rather than clarify syntax.
+
+Treat these as diagnostic patterns, not banned constructions. Keep them when they express a real contrast, fit the chosen genre, or are intentionally part of brand or campaign voice.
+
+### Rewrite for substance
+
+Recover the actual claim, then state it in terms of the subject, action, effect, and relevant condition or evidence. Prefer concrete consequences over vague transformation language.
+
+For example:
+
+> The checklist is not just a tracker - it is the gateway to a more reliable release.
+
+becomes:
+
+> The checklist shows which requirements are complete for reliable release tracking.
+
+Use punctuation to show relationships between ideas, not to simulate drama. Combine fragments when they interrupt comprehension, but retain concise labels and fragments where the format genuinely calls for them, such as slide headings, interface labels, or campaign copy.
+
+Do not invent evidence, causal claims, benefits, or specificity that the source does not support. If a grand claim cannot be made concrete from the available material, narrow it or surface the missing support.
+
+### Preserve fit and voice
+
+Adapt the revision to the artifact. A board memo, slide title, onboarding screen, email, and social post should not all sound the same. Keep useful domain language, intentional warmth, humor, and strong phrasing. The goal is clarity with character, not uniformly flat prose.
+
+If the user requests an audit, return the smallest useful set of findings using this shape:
+
+1. Original passage
+2. Why it feels formulaic or unclear
+3. A direct rewrite
+
+Do not label the user's writing "AI slop." Describe the specific pattern and its effect.

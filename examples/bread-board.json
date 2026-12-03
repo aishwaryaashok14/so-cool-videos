@@ -1,0 +1,172 @@
+{
+  "brief": "Why does bread rise?",
+  "audience": "Curious home bakers",
+  "takeaway": "Follow one hole in a slice of toast back to an air pocket in the dough. These frames come from the original Paper Desk film. The other two treatments are proposals.",
+  "mode": "narrated",
+  "tags": [
+    "food",
+    "everyday-science",
+    "change"
+  ],
+  "draft_for": "The hole in the toast",
+  "seconds": 48,
+  "directions": [
+    {
+      "title": "The hole in the toast",
+      "arc": "A little mystery",
+      "opening": "“Pick a hole in this slice of toast. How did it get there?”",
+      "treatment": "Paper Desk",
+      "emotion": "Curiosity, then recognition",
+      "edit": "Let the viewer find the hole. Fold the toast back to reveal what happened inside the dough. Return to exactly the same spot.",
+      "ending": "A curl of butter lands in the hole we picked.",
+      "why": "You can follow one tiny detail all the way from breakfast to the mixing bowl and back. The last shot answers the first question without another explanation.",
+      "traits": {
+        "primary": "paper",
+        "pace": "natural",
+        "structure": "callback"
+      },
+      "scores": {
+        "story": 4,
+        "visual": 4,
+        "feasibility": 4,
+        "emotion": 4,
+        "freshness": 4
+      },
+      "beats": [
+        {
+          "action": "A finger picks out a single hole. Pause long enough to find it.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 2.08,
+          "label": "The clue"
+        },
+        {
+          "action": "Follow one growing pocket as the little blue counters slide inside.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 19.9,
+          "label": "The change"
+        },
+        {
+          "action": "Return to the slice. Watch where the butter settles.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 46.9,
+          "label": "The answer"
+        }
+      ],
+      "references": [
+        {
+          "label": "Study the tabletop gestures",
+          "url": "https://www.instagram.com/reel/Dfm8v3rMFd3/"
+        },
+        {
+          "label": "Read the original production notes",
+          "url": "https://github.com/aishwaryaashok14/so-cool-videos/tree/main/productions/why-bread-rises"
+        }
+      ]
+    },
+    {
+      "title": "Past the red line",
+      "arc": "A prediction",
+      "opening": "“I’m going to draw a line here. Where do you think the dough will be in an hour?”",
+      "treatment": "Hand-drawn explainer",
+      "emotion": "Anticipation",
+      "edit": "Keep the bowl still. Draw one line in real time, then compress the wait. Save the close-up for the surprising part.",
+      "ending": "Hold on the distance between the original mark and the top of the dough.",
+      "why": "The viewer gets to make a guess and check it against a fixed mark. This version gives the change in height more attention than the texture of the finished loaf.",
+      "traits": {
+        "primary": "drawing",
+        "pace": "natural",
+        "structure": "prediction"
+      },
+      "scores": {
+        "story": 4,
+        "visual": 4,
+        "feasibility": 3,
+        "emotion": 3,
+        "freshness": 3
+      },
+      "beats": [
+        {
+          "action": "Sketch the bowl and mark the starting height in red.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 28.7,
+          "label": "Bowl reference"
+        },
+        {
+          "action": "Draw one pocket getting larger, then repeat the stroke across the dough.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 23.5,
+          "label": "Detail reference"
+        },
+        {
+          "action": "Pull back to the same red line. The dough has passed it.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 36.5,
+          "label": "Payoff reference"
+        }
+      ],
+      "references": [
+        {
+          "label": "Study how the drawing unfolds",
+          "url": "https://www.instagram.com/p/Dcd0nZkCnAa"
+        },
+        {
+          "label": "See another reveal on paper",
+          "url": "https://www.instagram.com/p/DZBk8FSteZG"
+        }
+      ]
+    },
+    {
+      "title": "Inside one bubble",
+      "arc": "An invisible process",
+      "opening": "“Let’s stay inside one tiny pocket of air until this loaf comes out of the oven.”",
+      "treatment": "Animated diagram",
+      "emotion": "Wonder",
+      "edit": "Track a single outlined pocket. Keep the outline fixed in the viewer’s eye as the scale changes.",
+      "ending": "The pocket holds its shape as the picture widens into the cut face of a loaf.",
+      "why": "Staying inside the dough makes the mechanism easier to follow. It asks viewers to care about a diagram before they’ve seen breakfast.",
+      "traits": {
+        "primary": "animation",
+        "pace": "brisk",
+        "structure": "process"
+      },
+      "scores": {
+        "story": 4,
+        "visual": 3,
+        "feasibility": 3,
+        "emotion": 3,
+        "freshness": 4
+      },
+      "beats": [
+        {
+          "action": "Select one pocket just after mixing. Leave the other pockets faintly visible.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 8.6,
+          "label": "Starting point"
+        },
+        {
+          "action": "Follow the gas into the pocket and trace its changing edge.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 25.5,
+          "label": "Motion reference"
+        },
+        {
+          "action": "Keep its outline in place while the surrounding loaf comes into view.",
+          "clip": "productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4",
+          "at": 42.3,
+          "label": "End reference"
+        }
+      ],
+      "references": [
+        {
+          "label": "Study a change of scale",
+          "url": "https://www.instagram.com/reel/DeW3kuNM2v5/"
+        },
+        {
+          "label": "See the animator’s process",
+          "url": "https://getkeyframes.com/blogs/guides/43-million-views-in-30-days"
+        }
+      ]
+    }
+  ],
+  "script": "Pick a hole in this slice of toast. How did it get there?\n\nWhen you mix bread dough, you fold tiny pockets of air into it. As the dough rests, yeast feeds on sugars and releases a gas called carbon dioxide. Some of that gas makes its way into those pockets.\n\nGluten forms a stretchy web in the dough. It helps hold the gas in as the pockets grow. You can see the effect from outside the bowl. Mark the height of the dough, leave it on the counter, and come back to find it’s risen past the mark.\n\nIn the oven, the dough sets around those bubbles. The next morning, you spread butter on your toast, and a little of it melts right where a bubble used to be."
+}
