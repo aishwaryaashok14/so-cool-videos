@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose Taste? · Story study</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1120px;padding:clamp(18px,4vw,56px);background:#f6f4ec;color:#222b28;font:17px/1.55 system-ui,sans-serif}
+header{border-bottom:1px solid #979f96;padding-bottom:16px;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+h1{font:normal clamp(2rem,5vw,3.6rem)/1.1 Georgia,serif;margin:36px 0 20px}p{max-width:65ch}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr));gap:14px;margin:28px 0 16px}
+article{padding:18px;border:1px solid #b8c1b7;background:#fffdf7;border-radius:12px}article:has(:checked){outline:3px solid #1b5948}
+article label{font-weight:700;display:block}ol{padding-left:22px}li{margin:.7em 0}video{width:100%;max-height:50vh;background:#172822;margin-top:14px}
+button,select{font:inherit;border:1px solid #215745;border-radius:6px;padding:10px 16px;background:#fffdf7;color:#215745}
+button{cursor:pointer;display:block;margin:24px 0}button.primary{color:white;background:#164e3d;font-weight:600}button:disabled{opacity:.5}
+input{accent-color:#164e3d;width:18px;height:18px;margin:0 8px 0 0;vertical-align:-2px}label{cursor:pointer}select{margin:8px 12px}
+fieldset{border:0;padding:0;margin-top:24px}fieldset label{display:block}strong{display:block;color:#81530c}
+#notice{color:#8c3422}footer{margin-top:32px;border-top:1px solid #b8c1b7;font-size:.92rem}
+</style>
+<header>Whose Taste? &nbsp; / &nbsp; Story study</header>
+<main id="screen" tabindex="-1"></main>
+<p id="notice" role="alert"></p>
+<footer id="controls"></footer>
+<noscript>Please enable JavaScript to take part.</noscript>
+<script>
+const screenView = document.querySelector('#screen');
+const controls = document.querySelector('#controls');
+const notice = document.querySelector('#notice');
+const token = location.hash.slice(1);
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function button(parent, text, handler, primary = false) {
+  const el = add(parent, 'button', text);
+  el.type = 'button';
+  el.onclick = handler;
+  if (primary) el.className = 'primary';
+  return el;
+}
+let sending = false;
+async function send(action, fields = {}) {
+  if (sending) return;
+  sending = true;
+  notice.textContent = '';
+  try {
+    const res = await fetch('/act', {method:'POST', cache:'no-store',
+      headers:{'Authorization':'Bearer ' + token, 'Content-Type':'application/json'},
+      body:JSON.stringify({action, ...fields})});
+    if (!res.ok) throw Error();
+    render(await res.json());
+  } catch {
+    notice.textContent = 'Could not confirm your progress. Refresh the original private link to check what was saved.';
+  } finally { sending = false; }
+}
+function render(data) {
+  screenView.replaceChildren();
+  controls.replaceChildren();
+  const heading = text => add(screenView, 'h1', text);
+  const line = text => add(screenView, 'p', text);
+  if (data.stage === 'withdrawn') {
+    heading('You’ve withdrawn');
+    line('Your responses for this task have been removed. This invitation is closed.');
+  } else if (data.stage === 'consent') {
+    heading('Which story would you make?');
+    line('Taking part is optional. You’ll choose twice from the same stories. The second round may show a suggestion. You can choose your own idea and skip any rating.');
+    line('Consent saves your study code and story order on this computer. Each submitted choice is saved immediately. The first locks your answer and randomly assigns a second round. The last saves any ratings you give.');
+    line('The host can export coded responses for research. Your answers stay separate from reel approvals and creative preferences.');
+    line('Close this tab to decline or pause. Reopen this private link to resume while the study is running. Unsubmitted changes are lost. Ask the host for a fresh link if needed.');
+    line('Closing the tab keeps saved answers. Withdraw here, even after finishing, to delete this task’s local answers. A code prevents reuse. Ask the host to remove any earlier exports.');
+    button(screenView, 'I consent and want to begin', () => send('consent'), true);
+  } else {
+    if (data.stage === 'complete') {
+      heading('Both choices saved');
+      line('Thank you. You can close this tab or withdraw below.');
+    } else {
+      const first = data.stage === 'blind';
+      heading(first ? '1 of 2 · Pick a story' : '2 of 2 · Choose again');
+      line(data.brief);
+      const grid = add(screenView, 'section');
+      let choice;
+      function radio(parent, id, text) {
+        const label = add(parent, 'label');
+        const input = add(label, 'input');
+        input.type = 'radio';
+        input.name = 'choice';
+        input.value = id;
+        input.onchange = () => {
+          choice = id;
+          submit.disabled = false;
+          ratings.hidden = first || id === 'own';
+        };
+        label.append(document.createTextNode(text));
+      }
+      data.options.forEach((o, i) => {
+        const card = add(grid, 'article');
+        radio(card, o.id, 'Story ' + (i + 1));
+        if (!first && data.highlight === o.id) add(card, 'strong', 'Agent’s suggestion');
+        if (o.video) {
+          const video = add(card, 'video');
+          video.controls = true;
+          video.playsInline = true;
+          video.setAttribute('aria-label', 'Silent story ' + (i + 1));
+          video.src = o.video;
+        } else {
+          add(card, 'p', o.opening);
+          const list = add(card, 'ol');
+          o.beats.forEach(beat => add(list, 'li', beat));
+        }
+      });
+      radio(screenView, 'own', 'I’d make something else');
+      const ratings = add(screenView, 'fieldset');
+      ratings.hidden = true;
+      const scores = {};
+      if (!first) {
+        add(ratings, 'legend', 'Optional ratings · 1 means low, 5 means high');
+        for (const [key, label] of [['quality','How strong is this story?'], ['identity','How much does it feel like yours?']]) {
+          const select = add(add(ratings, 'label', label), 'select');
+          for (const value of ['',1,2,3,4,5]) add(select, 'option', value || 'Skip').value = value;
+          scores[key] = select;
+        }
+      }
+      const submit = button(screenView, first ? 'Lock choice and continue' : 'Save final choice', () => {
+        const fields = {choice, manifest:data.manifest};
+        if (choice !== 'own') {
+          for (const [key, select] of Object.entries(scores)) fields[key] = Number(select.value) || null;
+        }
+        send(first ? 'blind' : 'final', fields);
+      }, true);
+      submit.disabled = true;
+    }
+    button(controls, 'Withdraw and delete answers', () => {
+      if (confirm('Remove this task’s answers and close this invitation permanently?')) send('withdraw');
+    });
+  }
+  screenView.focus();
+}
+send('state');
+</script>
+</html>
