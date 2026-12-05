@@ -16,6 +16,50 @@ Read the returned preferences, prior cases, evidence and current decisions. Chec
 
 Open selects.html and media.json, inspect frames and listen where needed. Use only relevant permitted paths. An unreadable file is reported separately. An earlier export may be used as a labeled reference. Never treat it as raw material without checking.
 
+## Record the decision
+
+Use the existing conversation, footage and brief. Keep the creator's workflow unchanged. Capture only relevant details. If memory is off, work in a temporary root and discard the temporary records after delivering the requested output.
+
+**Before proposing options.** Run context with known dimensions, for example `studio context closing-time street --intent anticipation --audience neighbours --mode silent`. Include `--override pace` for a current exception and carry the same key into the plan's `overrides`. Inspect three results.
+
+- `preferences` contains active rules with source event, reel, series and reason. Read `exceptions` for rules displaced by current instructions, missing conditions, more specific instructions or unresolved conflicts.
+- `observations` recalls up to eight same-series decisions and local edits, prioritising shared intent, tags and other context. Look at the order and label the creator encountered. Old feedback with no recorded board has unknown context and can supply a question for the edit. Never let an example become a standing rule on its own.
+- `cases` includes the alternatives and any recorded omissions. The top direction is the agent's proposal unless the creator explicitly chose it. Keep approval, preference, audience performance and technical checks separate.
+
+**While building.** Add these optional fields to the plan. Keep the agent's guesses out of the creator's words. Omit unknown fields. Use a short repeatable intent and mark its source as `creator` or `inferred`. Only record an `instinct` the creator supplied before seeing suggestions. Include a discarded idea only if it was actually considered and left off the board.
+
+```json
+{
+  "runtime": {
+    "intent": "anticipation",
+    "intent_source": "inferred",
+    "situation": "A neighbourhood shop is closing for the night.",
+    "materials": "A half-lowered shutter and an exchange at the counter.",
+    "constraints": "Keep the customer's face out of frame.",
+    "hypothesis": "Waiting for the parcel may make the final gesture clearer.",
+    "explore": "Try staying outside the shop."
+  },
+  "discarded": [
+    {"title": "The view from the till", "reason": "That angle exposes the customer's face."}
+  ]
+}
+```
+
+The private board event stores the context, candidate scores, alternatives, omissions and evidence IDs. Its `trace` compares the same candidates with and without the preference adjustment, before any explicit selection. When the order differs, check what a prior rule would displace and whether the current purpose justifies that. The comparison cannot detect bias in the original generation of ideas. Keep private notes out of the visible story text.
+
+**When presenting.** Use the integer `board` returned by the final board command. Record the actual offered titles in order, including options accessible in a delivered comparison board. Put the title explicitly recommended in `label`, or use JSON null when no recommendation was shown. Rendering alone provides no evidence of exposure. If delivery ends the turn, log it from the delivered message at the next turn before recording the response or revising. An offer never proves the creator inspected every option.
+
+```sh
+studio observe closing-time .reel-studio/closing/offer.json
+studio observe closing-time .reel-studio/closing/response.json
+```
+
+For example, the first file might contain `{"board":12,"offered":["Under the shutter","At the counter"],"label":"Under the shutter"}`. Use the returned presentation event ID in the second file, for example `{"board":12,"presentation":13,"action":"picked","title":"At the counter","words":"I like seeing the parcel first."}`. Use the real IDs and exact titles.
+
+**When the creator responds.** Record `picked`, `rejected` or `reworked` with the offered title, `own` for an independent alternative, or `none` for explicit rejection of all options. Include the actual words for a rework or independent alternative. Preserve other volunteered reasons when available. Silence, a revision request without a clear choice and permission to render are insufficient to infer a pick. Use ordinary feedback for individual changes. A decision never grants script approval or changes scoring by itself.
+
+**Review the pilot.** Run `studio pilot --out .reel-studio/pilot.html` for a private offline snapshot across this creator’s series. Regenerate it after a session. Omit `--out` for JSON only. It tracks the first ten new reels with instrumented boards. Counts cover distinct reels with presentations, responses, completed exports and any change in ranking. Revisions stay on the same reel. Use `history` on a reel to inspect its evidence. These are coverage and ranking checks. Testing influence or long-term changes in creative range requires independent, controlled comparisons.
+
 ## Build the board
 
 Write the plan JSON yourself in the private project directory. The creator only supplies their story. This one-route example shows the schema. For open briefs include distinct alternatives in directions. Add "clip" and "at" (seconds) to a beat to embed an existing frame. Use working-directory paths. Add "label" for context and "references" with label/url pairs to a route. Use real references. Set "missing" to a plain-language asset gap when appropriate.
@@ -48,9 +92,10 @@ Return the board and the script in chat. Use only the one normal script approval
 
 ## Record feedback and outcomes
 
-Capture corrections in the creator's words, plus a short reusable key and value. A specific change defaults to this reel. Use --scope series or --scope creator only for an explicit broader preference or clear repeated evidence. Use --avoid for a rejected trait. A newer value for the same key at the same scope supersedes the old one. Use value clear to remove a preference at that scope. More specific instructions win. Do not convert a technical fault into a style preference. Add a regression test for recurring defects.
+Capture corrections in the creator's words, plus a short reusable key and value. A specific change defaults to this reel. Use --scope series or --scope creator only for an explicit broader preference or clear repeated evidence. Use --avoid for a rejected trait. Use `--when intent=anticipation`, `--when mode=silent`, `--when audience=neighbours` or `--when tag=street` for an explicitly conditional instruction. Conditions use exact matches after normalising case and whitespace. Multiple different conditions must all match. Scope takes priority in reel, series, creator order. At a given scope, more conditions win. Equally specific conflicting matches leave the key unscored. A new value replaces the same key, scope and condition set. Use `clear` with the same conditions to retire a single rule. Without conditions it retires the key across that scope. Do not convert a technical fault into a style preference. Add a regression test for recurring defects.
 
 ```sh
+studio feedback closing-time pace hold "Give the reveal room in silent street stories" --scope series --when mode=silent --when tag=street
 studio feedback closing-time pace natural "Keep the breath before the shutter falls"
 studio feedback closing-time music added "I add my own music for this series" --scope series --avoid
 studio feedback closing-time pace clear "Let the action decide the pace"

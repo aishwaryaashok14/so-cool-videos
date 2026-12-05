@@ -9,9 +9,11 @@ Use a topic as the brief. Carry forward the user's audience, language, runtime, 
 
 ## Direct the story
 
-For a new brief, follow [directing](references/directing.md) and the [private studio workflow](references/studio.md). Run context before deciding on an angle. Inspect relevant available assets, check facts and retrieve comparable decisions. The agent owns the research, story, visual choices and preview. A creator can give a single sentence. Do not ask them to fill out a form, choose from the style index or operate the helper.
+For a new brief, follow [directing](references/directing.md) and the [private studio workflow](references/studio.md). Run context with the current intent, audience, mode and tags when known. Keep creator instructions distinct from inferences. Treat prior choices and exceptions as evidence to inspect. Only applicable rules affect scoring. Inspect relevant available assets, check facts and retrieve comparable decisions. The agent owns the research, story, visual choices and preview. A creator can give a single sentence. Do not ask them to fill out a form, choose from the style index or operate the helper.
 
 For an open story brief, use the studio helper to compare distinct story angles, save the recommendation and build a portable HTML board with sample openings, three or more frames per direction, concrete references and a complete recommended draft. Use existing media or written shot descriptions before approval. Put your strongest recommendation and its reason in chat. Show alternatives briefly when useful. For a named style, approved script, revision or a limited request stay within that scope. Never generate a new voice take, visual asset or cut on a draft request.
+
+For each brief, follow [the decision record](references/studio.md#record-the-decision) in the normal workflow. Capture relevant runtime context and meaningful omitted ideas. Check how the shortlist changes without saved rules. Log what was actually offered, then record an explicit response separately from approval. Keep the record private. Skip history on request.
 
 ## Compose the treatment
 

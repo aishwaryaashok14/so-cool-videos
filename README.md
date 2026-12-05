@@ -32,6 +32,12 @@ python3 -m unittest discover -s tests -v
 python3 build_guide.py
 ```
 
+## Explore creative decisions
+
+The private studio records a brief alongside the situation, available material and the difference between a creator's intention and an editorial inference. Each board compares the same candidates with and without saved preference adjustments. An explicit choice still wins. The agent can record offered options, discarded ideas and a creator's response independently of script approval.
+
+Use [the decision workflow](plugins/reel-studio/skills/make-a-reel/references/studio.md#record-the-decision) to inspect the evidence behind a recommendation, apply conditional feedback and review the first ten new reels. The pilot reports changes in ranking and coverage of the decision history. It cannot establish that any recommendation caused a choice.
+
 ## Install Reel Studio
 
 For this checkout, open the repository in Codex. The [agent instructions](AGENTS.md) point directly to the bundled workflow. To make the skill discoverable by name in another project, run the installer from this repository. It uses Python’s standard library and copies the skill together with its style references, writing guide and narration helper.

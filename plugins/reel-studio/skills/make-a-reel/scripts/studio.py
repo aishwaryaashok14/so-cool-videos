@@ -10,6 +10,7 @@ import sqlite3
 import sys
 from urllib.parse import urlparse
 
+import creative_memory as memory
 from storyboard import render
 from footage import inspect_media, check, assemble
 
@@ -42,6 +43,10 @@ def serial(obj):
     return json.dumps(obj, ensure_ascii=False, allow_nan=False)
 
 
+def base_score(route):
+    return sum(route["scores"][k]*w for k,w in RUBRIC.items())
+
+
 def fingerprint(obj):
     def stable(value):
         if isinstance(value, dict):
@@ -49,7 +54,9 @@ def fingerprint(obj):
         if isinstance(value, list):
             return [stable(v) for v in value]
         return value
-    return hashlib.sha256(serial(stable(obj)).encode()).hexdigest()[:12]
+    # Evidence can change without changing the draft that was approved.
+    content = {k: v for k, v in obj.items() if k != "_trace"}
+    return hashlib.sha256(serial(stable(content)).encode()).hexdigest()[:12]
 
 
 def compare(evidence):
@@ -100,18 +107,15 @@ class Studio:
         for i, series, name, kind, stamp, data in self.db.execute(sql+" ORDER BY id", params):
             yield dict(id=i, series=series, reel=name, kind=kind, recorded=stamp, data=json.loads(data))
 
-    def context(self, reel, query):
+    def context(self, reel, query, current=None, overrides=()):
         query = tags(query)
-        prefs, cases, techniques, stats, revisions = {}, {}, {}, {}, {}
-        for row in self.events():
+        events = list(self.events())
+        recalled = memory.recall(events, self.series, reel, query, current or {}, overrides)
+        cases, techniques, stats, revisions = {}, {}, {}, {}
+        for row in events:
             d, kind = row["data"], row["kind"]
             same = row["series"] == self.series
-            here = same and row["reel"] == reel
-            if kind == "feedback":
-                scope = d["scope"]
-                if scope == "creator" or (scope == "series" and same) or here:
-                    prefs[scope, d["key"]] = dict(d, source=row["reel"], event=row["id"])
-            elif same and kind == "reference":
+            if same and kind == "reference":
                 techniques[d["url"]] = d
             elif same and kind == "outcome":
                 stats[row["reel"], d["platform"], d["window"]] = d
@@ -120,14 +124,12 @@ class Studio:
                 best = d["directions"][0]
                 cases[row["reel"]] = dict(reel=row["reel"], brief=d["brief"], title=best["title"],
                     tags=d["tags"], treatment=best["treatment"], why=best["why"], status="proposed",
-                    seconds=d.get("seconds"), traits=best["traits"], arc=best["arc"])
+                    seconds=d.get("seconds"), traits=best["traits"], arc=best["arc"],
+                    board=row["id"], runtime=d.get("runtime", {}), chosen=d.get("chosen"),
+                    alternatives=[dict(title=r["title"], arc=r["arc"], why=r["why"]) for r in d["directions"][1:]],
+                    discarded=d.get("discarded", []))
             elif same and kind in ("approve", "finish") and row["reel"] in cases:
                 cases[row["reel"]].update(status=kind, **{k:v for k,v in d.items() if k!="timeline"})
-        active = {}
-        for scope in ("creator", "series", "reel"):
-            for (s, key), pref in prefs.items():
-                if s == scope and pref["value"] != "clear":
-                    active[key] = pref
         def related(items):
             ranked = sorted(reversed(list(items)), key=lambda x: len(tags(x["tags"]) & query), reverse=True)
             return [x for x in ranked if not query or query & tags(x["tags"])][:5]
@@ -149,18 +151,21 @@ class Studio:
                 reviews.append(dict(url=ref["url"], action="Compare this technique against the same beat without it"))
             elif ref["status"] == "tested" and (date.today()-date.fromisoformat(ref["observed"])).days>=90:
                 reviews.append(dict(url=ref["url"], action="Recheck the original before citing current performance"))
-        return dict(preferences=active, cases=selected, research_queue=reviews,
+        recent = [r for r in events if r["series"] == self.series and r["reel"] == reel][-3:]
+        return dict(**recalled, cases=selected, research_queue=reviews,
                     techniques=related(x for x in techniques.values() if x["status"] == "tested"),
                     candidates=related(x for x in techniques.values() if x["status"] == "candidate"),
                     outcomes=evidence[-10:], comparisons=compare(evidence),
                     current=[{**e, "data":{k:v for k,v in e["data"].items() if k!="timeline"}}
-                             for e in list(self.events(reel))[-3:]])
+                             for e in recent])
 
     def board(self, reel, plan, target):
         fields(plan, "brief", "takeaway", "audience", "mode")
         require(plan["mode"] in MODES, f"Choose one of {MODES}")
         require(tags(plan["tags"]), "Add at least one story tag")
-        prefs = self.context(reel, plan["tags"])["preferences"]
+        memory.validate_plan(plan)
+        recall = self.context(reel, plan["tags"], memory.dimensions(plan), plan.get("overrides", []))
+        prefs = recall["preferences"]
         routes = plan["directions"]
         require(1 <= len(routes) <= 3, "Use one to three distinct directions")
         seen, openings, sequences = set(), set(), set()
@@ -183,20 +188,30 @@ class Studio:
             require(isinstance(route.get("traits"), dict), "Supply treatment traits")
             matches, conflicts = [], []
             for key, p in prefs.items():
-                if key in route["traits"] and key not in plan.get("overrides", []):
+                if key in route["traits"]:
                     hit = route["traits"][key] == p["value"]
                     if p.get("avoid") and not hit:
                         continue
                     (matches if hit and not p.get("avoid") else conflicts).append(key)
             route["fit"] = dict(matches=matches, conflicts=conflicts)
-            route["rank"] = sum(scores[k]*w for k,w in RUBRIC.items()) + max(-6,min(6,3*(len(matches)-len(conflicts))))
+            route["rank"] = base_score(route) + max(-6,min(6,3*(len(matches)-len(conflicts))))
             for ref in route.get("references", []):
                 fields(ref, "label", "url")
                 web(ref["url"])
         locked = plan.get("chosen")
         require(not locked or any(d["title"] == locked for d in routes), "Chosen title is missing")
-        routes.sort(key=lambda d: (d["title"] == locked, not bool(d.get("missing")),
-                    d["rank"], d["scores"]["story"], d["scores"]["visual"]), reverse=True)
+        def order(score):
+            return sorted(routes, key=lambda d: (not bool(d.get("missing")), score(d),
+                          d["scores"]["story"], d["scores"]["visual"]), reverse=True)
+        baseline = order(base_score)
+        ranked = order(lambda d: d["rank"])
+        trace = dict(without_rules=[d["title"] for d in baseline],
+                     with_rules=[d["title"] for d in ranked],
+                     rules={k: v["event"] for k,v in prefs.items()},
+                     exceptions=[dict(event=p["event"], skipped=p["skipped"]) for p in recall["exceptions"]],
+                     observations=[r["event"] for r in recall["observations"]])
+        plan = dict(plan, directions=sorted(ranked, key=lambda d: d["title"] != locked), _trace=trace)
+        routes = plan["directions"]
         selected = routes[0]
         if plan.get("draft_for"):
             require(plan["draft_for"] == selected["title"],
@@ -208,10 +223,24 @@ class Studio:
         render(plan, target)
         revision = fingerprint(plan)
         last = self.latest(reel, "board")
-        if not last or fingerprint(last["data"]) != revision:
-            self.add(reel, "board", plan)
-        return dict(revision=revision, recommended=selected["title"], preview=str(target.resolve()),
+        if not last or fingerprint(last["data"]) != revision or last["data"].get("_trace") != trace:
+            board_id = self.add(reel, "board", plan)
+        else:
+            board_id = last["id"]
+        return dict(revision=revision, board=board_id, trace=trace,
+                    recommended=selected["title"], preview=str(target.resolve()),
                     order=[(x["title"],x["fit"]) for x in routes])
+
+    def observe(self, reel, data):
+        kind = memory.observation(list(self.events(reel)), data)
+        return self.add(reel, kind, data)
+
+    def feedback(self, reel, key, value, reason, scope="reel", avoid=False, when=()):
+        fields(dict(key=key, value=value, reason=reason), "key", "value", "reason")
+        require(scope in ("creator", "series", "reel"), "Unknown preference scope")
+        board = self.latest(reel, "board")
+        return self.add(reel, "feedback", dict(key=key, value=value, reason=reason, scope=scope,
+                        avoid=avoid, when=memory.conditions(when), board=board["id"] if board else None))
 
     def latest(self, reel, kind):
         return next((e for e in reversed(list(self.events(reel))) if e["kind"] == kind), None)
@@ -276,21 +305,27 @@ def main():
     cli.add_argument("--creator", default="default")
     cli.add_argument("--series", default="general")
     sub = cli.add_subparsers(dest="cmd",required=True)
-    for name in ("context","board","feedback","history","approve","copy","reference","outcome","finish","cut","check"):
+    sub.add_parser("pilot").add_argument("--out", type=Path)
+    for name in ("context","board","observe","feedback","history","approve","copy","reference","outcome","finish","cut","check"):
         p = sub.add_parser(name)
         p.add_argument("reel")
-        if name in ("board","reference","outcome","cut","check","finish"):
+        if name in ("board","observe","reference","outcome","cut","check","finish"):
             p.add_argument("file",type=Path)
         if name in ("board","cut","copy"):
             p.add_argument("--out",type=Path,required=True)
         if name == "context":
             p.add_argument("tags",nargs="*")
+            p.add_argument("--intent")
+            p.add_argument("--audience")
+            p.add_argument("--mode", choices=MODES)
+            p.add_argument("--override", action="append", default=[])
         if name == "feedback":
             p.add_argument("key")
             p.add_argument("value")
             p.add_argument("reason")
             p.add_argument("--scope", choices=["creator","series","reel"], default="reel")
             p.add_argument("--avoid",action="store_true")
+            p.add_argument("--when", action="append", default=[], metavar="KEY=VALUE")
         if name == "approve":
             p.add_argument("revision")
     p = sub.add_parser("inspect")
@@ -301,18 +336,29 @@ def main():
     if a.cmd == "inspect":
         return inspect_media(a.media,a.out,a.samples)
     s = Studio(a.root,a.creator,a.series)
+    if a.cmd == "pilot":
+        events = list(s.events())
+        report = memory.pilot(events)
+        if a.out:
+            from pilot_report import render as render_report
+            render_report(events, report, a.out)
+            report["preview"] = str(a.out.resolve())
+        return report
     r = a.reel
     if a.cmd == "context":
-        return s.context(r,a.tags)
+        return s.context(r, a.tags, dict(intent=a.intent, audience=a.audience, mode=a.mode), a.override)
     if a.cmd == "history":
         return list(s.events(r))
     if a.cmd == "feedback":
-        return s.add(r,"feedback",dict(key=a.key,value=a.value,reason=a.reason,scope=a.scope,avoid=a.avoid))
+        return s.feedback(r, a.key, a.value, a.reason, a.scope, a.avoid, a.when)
     if a.cmd == "copy":
         return s.copy(r,a.out)
     if a.cmd == "approve":
         return s.approve(r,a.revision)
     data = json.loads(a.file.read_text(encoding="utf-8"))
+    if a.cmd == "observe":
+        require(isinstance(data, dict), "Supply one presentation or decision object")
+        return s.observe(r, data)
     if a.cmd == "board":
         return s.board(r,data,a.out)
     if a.cmd == "reference":
