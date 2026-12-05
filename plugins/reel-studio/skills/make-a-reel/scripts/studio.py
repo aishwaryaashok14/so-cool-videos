@@ -11,6 +11,7 @@ import sys
 from urllib.parse import urlparse
 
 import creative_memory as memory
+import exploration
 from storyboard import render
 from footage import inspect_media, check, assemble
 
@@ -83,8 +84,9 @@ def compare(evidence):
 
 class Studio:
     """One local database per workspace. Creator and series filter every query."""
-    def __init__(self, root, creator, series):
+    def __init__(self, root, creator, series, taste=None):
         self.creator, self.series = creator, series
+        self.imported = exploration.load_profile(taste, creator, series) if taste is not None else []
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.db = sqlite3.connect(root / "history.sqlite3", timeout=10)
         self.db.execute("""CREATE TABLE IF NOT EXISTS events (
@@ -110,7 +112,7 @@ class Studio:
     def context(self, reel, query, current=None, overrides=()):
         query = tags(query)
         events = list(self.events())
-        recalled = memory.recall(events, self.series, reel, query, current or {}, overrides)
+        recalled = memory.recall(self.imported + events, self.series, reel, query, current or {}, overrides)
         cases, techniques, stats, revisions = {}, {}, {}, {}
         for row in events:
             d, kind = row["data"], row["kind"]
@@ -198,6 +200,8 @@ class Studio:
             for ref in route.get("references", []):
                 fields(ref, "label", "url")
                 web(ref["url"])
+        exploratory = any("lens" in route for route in routes)
+        contrasts = exploration.contrast(routes) if exploratory else []
         locked = plan.get("chosen")
         require(not locked or any(d["title"] == locked for d in routes), "Chosen title is missing")
         def order(score):
@@ -210,6 +214,11 @@ class Studio:
                      rules={k: v["event"] for k,v in prefs.items()},
                      exceptions=[dict(event=p["event"], skipped=p["skipped"]) for p in recall["exceptions"]],
                      observations=[r["event"] for r in recall["observations"]])
+        if contrasts:
+            trace["contrasts"] = contrasts
+        if self.imported:
+            trace["portable"] = {str(e["id"]):e["data"] for e in self.imported
+                                 if e["id"] in trace["rules"].values()}
         plan = dict(plan, directions=sorted(ranked, key=lambda d: d["title"] != locked), _trace=trace)
         routes = plan["directions"]
         selected = routes[0]
@@ -304,7 +313,20 @@ def main():
     cli.add_argument("--root", type=Path, default=Path(".reel-studio"))
     cli.add_argument("--creator", default="default")
     cli.add_argument("--series", default="general")
+    cli.add_argument("--taste", type=Path, help="Apply a matching profile for this invocation only")
     sub = cli.add_subparsers(dest="cmd",required=True)
+    p = sub.add_parser("study")
+    p.add_argument("reel")
+    p.add_argument("--motion", action="store_true")
+    p.add_argument("--out", type=Path, required=True)
+    p = sub.add_parser("benchmark")
+    p.add_argument("trials", type=Path, nargs="*")
+    p.add_argument("--reviews", type=Path)
+    sub.add_parser("taste").add_argument("--out", type=Path, required=True)
+    p = sub.add_parser("explore")
+    p.add_argument("reel")
+    p.add_argument("file", type=Path)
+    p.add_argument("--out", type=Path, required=True)
     sub.add_parser("pilot").add_argument("--out", type=Path)
     for name in ("context","board","observe","feedback","history","approve","copy","reference","outcome","finish","cut","check"):
         p = sub.add_parser(name)
@@ -335,7 +357,28 @@ def main():
     a = cli.parse_args()
     if a.cmd == "inspect":
         return inspect_media(a.media,a.out,a.samples)
-    s = Studio(a.root,a.creator,a.series)
+    if a.taste and a.cmd not in ("board", "context", "explore"):
+        cli.error("--taste applies only to board, context and explore")
+    if a.cmd == "benchmark":
+        from individuality import attribution, benchmark
+        require(a.reviews or a.trials, "Supply trial exports or blind reviews")
+        report = benchmark([json.loads(p.read_text(encoding="utf-8")) for p in a.trials]) if a.trials else {}
+        if a.reviews:
+            report["independent_reviews"] = attribution(json.loads(a.reviews.read_text(encoding="utf-8")))
+        return report
+    profile = json.loads(a.taste.read_text(encoding="utf-8")) if a.taste else None
+    if a.taste:
+        require(isinstance(profile, dict), "Invalid profile")
+    s = Studio(a.root, a.creator, a.series, profile)
+    if a.cmd == "study":
+        from individuality import study
+        board = s.latest(a.reel, "board")
+        require(board, "Create an exploration board first")
+        return study(board["data"], a.out, a.motion)
+    if a.cmd == "taste":
+        data = exploration.profile(s.events(), s.creator, s.series)
+        exploration.write_new(a.out, data)
+        return dict(rules=len(data["rules"]), path=str(a.out.resolve()))
     if a.cmd == "pilot":
         events = list(s.events())
         report = memory.pilot(events)
@@ -356,6 +399,14 @@ def main():
     if a.cmd == "approve":
         return s.approve(r,a.revision)
     data = json.loads(a.file.read_text(encoding="utf-8"))
+    if a.cmd == "explore":
+        require(isinstance(data, dict) and data.get("mode") in MODES and tags(data.get("tags")), "Invalid brief")
+        memory.validate_plan(dict(data, directions=[]))
+        tasks = exploration.assignments(s, r, data)
+        a.out.mkdir(mode=0o700, parents=True, exist_ok=False)
+        for name, task in tasks.items():
+            exploration.write_new(a.out/(name+".json"), task)
+        return dict(directory=str(a.out.resolve()), draft_order=list(tasks))
     if a.cmd == "observe":
         require(isinstance(data, dict), "Supply one presentation or decision object")
         return s.observe(r, data)

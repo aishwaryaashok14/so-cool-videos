@@ -38,6 +38,12 @@ The private studio records a brief alongside the situation, available material a
 
 Use [the decision workflow](plugins/reel-studio/skills/make-a-reel/references/studio.md#record-the-decision) to inspect the evidence behind a recommendation, apply conditional feedback and review the first ten new reels. The pilot reports changes in ranking and coverage of the decision history. It cannot establish that any recommendation caused a choice.
 
+## Whose Taste?
+
+[Explore creative range](plugins/reel-studio/skills/make-a-reel/references/exploration.md) with the same story brief. The agent can prepare a familiar interpretation, one guided by the current situation and one that challenges an editorial assumption. The studio compares their narrative structure, point of view, ending and actual beat sequence. A portable JSON file carries the reusable rules the creator selects.
+
+The optional offline study presents three anonymous options, then randomises whether a recommendation appears on a second pass. The benchmark summarises exported sessions, outside choices, ratings and changes across briefs. A separate review format supports blinded creator recognition. The studio never submits participant responses or converts a study into production approval.
+
 ## Install Reel Studio
 
 For this checkout, open the repository in Codex. The [agent instructions](AGENTS.md) point directly to the bundled workflow. To make the skill discoverable by name in another project, run the installer from this repository. It uses Python’s standard library and copies the skill together with its style references, writing guide and narration helper.

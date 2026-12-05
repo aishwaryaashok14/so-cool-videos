@@ -16,6 +16,8 @@ Read the returned preferences, prior cases, evidence and current decisions. Chec
 
 Open selects.html and media.json, inspect frames and listen where needed. Use only relevant permitted paths. An unreadable file is reported separately. An earlier export may be used as a labeled reference. Never treat it as raw material without checking.
 
+For portable taste rules, separate drafting inputs and the optional blind benchmark, follow [creative exploration](exploration.md). A study export stays separate from this production history.
+
 ## Record the decision
 
 Use the existing conversation, footage and brief. Keep the creator's workflow unchanged. Capture only relevant details. If memory is off, work in a temporary root and discard the temporary records after delivering the requested output.
