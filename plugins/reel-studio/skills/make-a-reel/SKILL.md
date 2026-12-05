@@ -1,19 +1,25 @@
 ---
 name: make-a-reel
-description: Direct a short video from a story idea, compare creative directions, inspect footage, recall scoped feedback and produce the approved reel with ElevenLabs narration. Use for topic-only requests, choosing a researched Instagram explainer style, or a named treatment such as Paper Desk, Plot Twist, Vox Paper Collage, hand-drawn, map, skit, screencast, animated diagram or 3D cutaway. Includes original Reel references, storyboards and shot prompts.
+description: Direct a short video from a story brief, compare storyboards, edit supplied footage and produce an approved reel. Use for reel scripts, style selection, silent edits, narration, portable taste profiles, creative memory, Whose Taste blind comparisons and analysis of exported study sessions or independent reviews.
 ---
 
 # Make a reel from any topic
 
 Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
 
+## Choose the workflow
+
+- **Story or edit.** Follow [directing](references/directing.md) and the [private studio workflow](references/studio.md). A one-line brief is enough. Inspect accessible material, verify claims and use the current audience, intention, language, duration and constraints. The agent handles the research, creative choices and preview. Honor a named style, exact approved copy or a request limited to one step.
+- **Creative memory.** Use [the decision record](references/studio.md#record-the-decision) to recall choices, scope a correction or review the first ten new reels with `pilot`. For a portable profile, follow [the taste profile instructions](references/exploration.md#carry-a-reviewed-taste-profile). Export only when asked. Keep creator and series separate, apply a supplied profile only for the requested work and respect requests to skip memory.
+- **Whose Taste?** For a requested blind study or benchmark, follow [the study procedure](references/exploration.md#run-whose-taste). Keep the ranked board private until after the blind choice. Use written storyboards by default or silent previews from permitted footage for a motion study. A study request authorises the requested comparison only. Keep trial exports and independent reviews separate from production history. Report how many responses were available and distinguish self-ratings, blinded attribution and changes in choice.
+
 ## Direct the story
 
-For a new brief, follow [directing](references/directing.md) and the [private studio workflow](references/studio.md). For exploration, prepare the current-brief direction before reading history. Run context with the current intent, audience, mode and tags when known before ranking. Keep creator instructions distinct from inferences. Treat prior choices and exceptions as evidence to inspect. Only applicable rules affect scoring. Inspect relevant available assets, check facts and retrieve comparable decisions. The agent owns the research, story, visual choices and preview. A creator can give a single sentence. Do not ask them to fill out a form, choose from the style index or operate the helper.
+For an open brief, [explore three interpretations](references/exploration.md#generate-three-interpretations) when viable. Draft from the current brief and available material before reading the creator's history. Then retrieve relevant feedback and develop one familiar route and one that challenges an assumption. Check that each pair differs on at least two of structure, viewpoint and payoff. Inspect the actions and openings for superficial rewrites. If fewer ideas work, use the ordinary board and record genuine omissions.
 
-For an open story brief, follow [creative exploration](references/exploration.md) when three distinct interpretations are viable. Draft the direction grounded in today's brief first, then the familiar and unexpected directions. Use the studio helper to compare distinct story angles, save the recommendation and build a portable HTML board with sample openings, three or more frames per direction, concrete references and a complete recommended draft. Use existing media or written shot descriptions before approval. Put your strongest recommendation and its reason in chat. For a requested blind study, keep the recommendation hidden until the study reveals it. Show alternatives briefly when useful. For a named style, approved script, revision or a limited request stay within that scope. Never generate a new voice take, visual asset or cut on a draft request.
+Run `context` with known intent, audience, mode and tags before ranking. Separate direct instructions from guesses and local corrections from standing preferences. Inspect which rules applied, which were skipped and how the order changes without preference adjustments. Preserve explicit creator choices. Record runtime context, the actual offered order, any recommendation shown and any explicit response as distinct evidence. A rendered board alone says nothing about what the creator saw.
 
-For each brief, follow [the decision record](references/studio.md#record-the-decision) in the normal workflow. Capture relevant runtime context and meaningful omitted ideas. Check how the shortlist changes without saved rules. Log what was actually offered, then record an explicit response separately from approval. Keep the record private. Skip history on request.
+For a normal draft, present the strongest direction and its reason, a complete script and a compact visual comparison. Use existing frames or clearly marked planned shots. Keep private notes and unused ideas out of shared previews. For a named style, revision or limited request, stay within scope. Drafting alone never starts recording, asset generation or production.
 
 ## Compose the treatment
 

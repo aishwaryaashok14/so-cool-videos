@@ -1,6 +1,10 @@
 # So Cool Videos
 
-Start with a story, a question or a moment you filmed. Reel Studio compares possible openings and endings, shows what the footage can carry, and recommends one script for approval. The finished Paper Desk example follows a hole in a slice of toast back to an air pocket in the dough.
+Give Reel Studio a story, a question or a moment you filmed. The agent inspects your material, compares ways to tell the story and recommends a script for approval. Its private studio can remember why an edit worked, test when that preference should apply and show which ideas it would have ranked differently.
+
+**[Try a blind comparison](examples/Whose-Taste.html)** · [Install Reel Studio](#install-reel-studio) · [See a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Read the complete guide](Reel-Styles.md)
+
+Download the HTML example and open it in a browser. It uses a fictional bus stop scene, runs offline and keeps your answers in the tab until you save them.
 
 [![Four frames from Why Bread Rises](productions/why-bread-rises/export-check.jpg)](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4)
 
@@ -15,7 +19,7 @@ Open either downloaded HTML file locally. The comparison works offline. The refe
 
 ## How the next reel improves
 
-1. Start from the story question. The [directing guide](plugins/reel-studio/skills/make-a-reel/references/directing.md) separates the narrative, emotion, edit and visual treatment. The agent can combine a footage-led documentary with an explanatory insert or use one of the eleven earlier formats.
+1. Start from the story question. The [directing guide](plugins/reel-studio/skills/make-a-reel/references/directing.md) separates the narrative, emotion, edit and visual treatment. The agent can combine a footage-led documentary with an explanatory insert or choose another of the twelve supported treatments.
 2. Inspect accessible footage before drafting. Review timestamped frames, motion, sound and gaps. Compare the directions against evidence, available assets and creator preferences. Only the recommended route needs a full script.
 3. Record edits for the current reel by default. Apply a broader preference to a creator or series when supported. A current request takes precedence. The local history saves revisions, production decisions, references and outcomes in the working project's private `.reel-studio/` directory. Keep it out of source control and shared folders.
 4. After approval, check the edit against the approved words and timing. Watch the export and save one lesson for a comparable project. Research new references when a brief or revision reveals a gap. Review candidate techniques before reusing them. Compare metrics only when real observations are available.
@@ -32,21 +36,68 @@ python3 -m unittest discover -s tests -v
 python3 build_guide.py
 ```
 
-## Explore creative decisions
+## Creative memory and exploration
 
-The private studio records a brief alongside the situation, available material and the difference between a creator's intention and an editorial inference. Each board compares the same candidates with and without saved preference adjustments. An explicit choice still wins. The agent can record offered options, discarded ideas and a creator's response independently of script approval.
+For a new story, the agent can develop three different directions. The **contextual** version starts with the present brief and footage. The **familiar** version draws on relevant preferences or a conventional starting point. The **unexpected** version challenges an editorial assumption. Each pair must differ on at least two of structure, viewpoint and payoff. The agent checks that the actions really differ. If only one or two ideas earn their place, the ordinary board still works.
 
-Use [the decision workflow](plugins/reel-studio/skills/make-a-reel/references/studio.md#record-the-decision) to inspect the evidence behind a recommendation, apply conditional feedback and review the first ten new reels. The pilot reports changes in ranking and coverage of the decision history. It cannot establish that any recommendation caused a choice.
+| Part of the workflow | What the studio does |
+| --- | --- |
+| Runtime context | Records intent and its source, audience, materials, constraints and relevant first instincts. It keeps an agent’s hypothesis separate from a creator’s words. |
+| Contextual memory | Recalls examples and applies matching reel, series or creator rules. A pause kept in one film can remain local to that film. Current instructions take priority. |
+| Decision history | Records alternatives, actual omissions, presentation order, labels and explicit responses. Choosing an idea and approving the final script are separate actions. |
+| Ranking check | Compares the same candidates with and without saved preference adjustments. It cannot recover ideas that were never generated. |
+| Portable taste | Exports reusable creator and series rules as editable JSON. The file omits scripts, footage, raw feedback and one-off edits. Review the values before moving it. |
+| Ten-reel pilot | Counts distinct new reels across a creator’s series, including presentations, responses, completed exports and changes in ranking. Revisions stay on the original reel. |
+
+See [the decision record](plugins/reel-studio/skills/make-a-reel/references/studio.md#record-the-decision) for evidence, scope and exceptions, and [exploration](plugins/reel-studio/skills/make-a-reel/references/exploration.md) for profile portability and the three drafting inputs. The agent writes the directions. The local code checks, ranks and renders them.
 
 ## Whose Taste?
 
-[Explore creative range](plugins/reel-studio/skills/make-a-reel/references/exploration.md) with the same story brief. The agent can prepare a familiar interpretation, one guided by the current situation and one that challenges an editorial assumption. The studio compares their narrative structure, point of view, ending and actual beat sequence. A portable JSON file carries the reusable rules the creator selects.
+**[Download the example study](examples/Whose-Taste.html)** or inspect [its fictional storyboard plan](examples/rain-study.json). Try the study first if you want a blind first choice. The same three options appear twice in a random order fixed for that session. The second pass randomly shows or withholds the studio’s recommendation. You can also choose an idea outside the shortlist.
 
-The optional offline study presents three anonymous options, then randomises whether a recommendation appears on a second pass. The benchmark summarises exported sessions, outside choices, ratings and changes across briefs. A separate review format supports blinded creator recognition. The studio never submits participant responses or converts a study into production approval.
+The optional benchmark separates how well an idea serves the brief from how much it feels like your own work. It reports switching, disagreement between participants, outside choices and changes across briefs. Separate blinded reviews can test creator recognition against uniform guessing. These are descriptive measures. A single session cannot establish why a choice changed.
+
+### Run the offline example
+
+From the repository root, use Python 3.10 or newer. The fictional example needs no accounts, footage or narration. These commands use a fresh demo root and leave your production pilot untouched.
+
+```sh
+S=plugins/reel-studio/skills/make-a-reel/scripts/studio.py
+DEMO=$(mktemp -d)
+demo() { python3 "$S" --root "$DEMO" --creator demo --series street "$@"; }
+demo explore rain examples/rain-study.json --out "$DEMO/inputs"
+demo board rain examples/rain-study.json --out "$DEMO/board.html"
+demo study rain --out "$DEMO/Whose-Taste.html"
+demo pilot --out "$DEMO/pilot.html"
+```
+
+The command output gives the full paths. Open the study before the ranked board. For equal-length silent video previews, use a plan with permitted clips for every beat and add `--motion` to `study`. Motion previews require FFmpeg and ffprobe.
+
+### Try a conditional preference
+
+This fictional rule applies only to silent street projects. The final command reads the exported profile in a separate, empty workspace.
+
+```sh
+demo feedback rain pace hold "Hold the last gesture" --scope series --when mode=silent
+demo taste --out "$DEMO/taste.json"
+python3 "$S" --root "$DEMO/fresh" --creator demo --series street \
+  --taste "$DEMO/taste.json" context crossing street --mode silent
+```
+
+### Analyse real responses
+
+Use one anonymous participant code per person and increase the session number across different briefs. Keep one response per participant per task. Put only session exports in the response folder. Run the review command separately when independently collected ratings are available.
+
+```sh
+python3 "$S" benchmark .reel-studio/responses/*.json
+python3 "$S" benchmark --reviews .reel-studio/reviews.json
+```
+
+See [the study protocol and review schema](plugins/reel-studio/skills/make-a-reel/references/exploration.md#run-whose-taste). The benchmark reads files locally. It never turns a study choice into a standing preference or approval. HTML studies can embed footage and answers, and JSON exports can contain optional notes. Keep private inputs and results outside Git.
 
 ## Install Reel Studio
 
-For this checkout, open the repository in Codex. The [agent instructions](AGENTS.md) point directly to the bundled workflow. To make the skill discoverable by name in another project, run the installer from this repository. It uses Python’s standard library and copies the skill together with its style references, writing guide and narration helper.
+For this checkout, open the repository in Codex. The [agent instructions](AGENTS.md) point directly to the bundled workflow. To make the skill discoverable by name in another project, run the installer from this repository. It uses Python’s standard library and copies the skill, style and writing guides, studio commands, comparison template, evaluation tools and narration helper.
 
 ```sh
 git clone https://github.com/aishwaryaashok14/so-cool-videos.git
@@ -54,7 +105,7 @@ cd so-cool-videos
 python3 install_skill.py --project /path/to/existing-project
 ```
 
-For a user-wide standalone installation, run `python3 install_skill.py --user` instead. The project destination is `.agents/skills/make-a-reel`; the user destination is `~/.agents/skills/make-a-reel`. Running the same install again verifies the existing copy. The installer preserves a different copy already at that path. Use `--upgrade` to explicitly replace an older Make a Reel installation while keeping a dated backup outside the skills directory.
+For a user-wide standalone installation, run `python3 install_skill.py --user` instead. The project destination is `.agents/skills/make-a-reel`; the user destination is `~/.agents/skills/make-a-reel`. After pulling updates, run `python3 install_skill.py --project /path/to/existing-project --upgrade` to refresh a standalone copy. Running the same install again verifies the existing copy. The installer preserves a different copy already at that path. Use `--upgrade` to explicitly replace an older Make a Reel installation while keeping a dated backup outside the skills directory.
 
 For a **plugin installation**, register the repository as a marketplace, then select **Reel Studio** from **so-cool-videos** in the desktop plugin directory. The plugin and standalone installation expose the same workflow. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills) · [OpenAI plugin installation](https://developers.openai.com/plugins/build/plugins)
 
@@ -72,6 +123,7 @@ The first response should give you the exact spoken script, estimated runtime an
 
 | Style | Example request | What shapes the edit |
 | --- | --- | --- |
+| [Footage-led documentary](plugins/reel-studio/skills/make-a-reel/references/footage-led.md) | “Tell the story of this walk using my clips.” | Real motion, location sound and a visual observation shape the cut. |
 | [Paper Desk](plugins/reel-studio/skills/make-a-reel/references/paper-desk.md) | “Make a Paper Desk reel about how AI agents use memory.” | A fixed overhead desk, a saturated blue mat, paper props and hand-lettered notes. Pinch a tab to retrieve it, slide a slip to move it, or point to a change that deserves a closer look. |
 | [Plot Twist](plugins/reel-studio/skills/make-a-reel/references/plot-twist.md) | “Make a Plot Twist reel about how bubbles travel through sparkling water, with a café reveal.” | A glossy 3D demonstration, a curiosity hook, quick cuts and a hard turn into the supplied product or payoff. |
 | [Vox Paper Collage](plugins/reel-studio/skills/make-a-reel/references/vox-paper-collage.md) | “Explain how my neighbourhood changed using these two dated maps. Vox Paper Collage style.” | An editorial question, visible source material and purposeful crops, annotations or reveals. Each move directs attention to a piece of evidence. |

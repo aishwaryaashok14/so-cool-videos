@@ -2,13 +2,19 @@
 
 Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
 
+## Choose the workflow
+
+- **Story or edit.** Follow [directing](#direct-a-story-from-a-brief) and the [private studio workflow](#use-the-private-studio). A one-line brief is enough. Inspect accessible material, verify claims and use the current audience, intention, language, duration and constraints. The agent handles the research, creative choices and preview. Honor a named style, exact approved copy or a request limited to one step.
+- **Creative memory.** Use [the decision record](#use-the-private-studio) to recall choices, scope a correction or review the first ten new reels with `pilot`. For a portable profile, follow [the taste profile instructions](#explore-creative-range). Export only when asked. Keep creator and series separate, apply a supplied profile only for the requested work and respect requests to skip memory.
+- **Whose Taste?** For a requested blind study or benchmark, follow [the study procedure](#explore-creative-range). Keep the ranked board private until after the blind choice. Use written storyboards by default or silent previews from permitted footage for a motion study. A study request authorises the requested comparison only. Keep trial exports and independent reviews separate from production history. Report how many responses were available and distinguish self-ratings, blinded attribution and changes in choice.
+
 ## Direct the story
 
-For a new brief, follow [directing](#direct-a-story-from-a-brief) and the [private studio workflow](#use-the-private-studio). For exploration, prepare the current-brief direction before reading history. Run context with the current intent, audience, mode and tags when known before ranking. Keep creator instructions distinct from inferences. Treat prior choices and exceptions as evidence to inspect. Only applicable rules affect scoring. Inspect relevant available assets, check facts and retrieve comparable decisions. The agent owns the research, story, visual choices and preview. A creator can give a single sentence. Do not ask them to fill out a form, choose from the style index or operate the helper.
+For an open brief, [explore three interpretations](#explore-creative-range) when viable. Draft from the current brief and available material before reading the creator's history. Then retrieve relevant feedback and develop one familiar route and one that challenges an assumption. Check that each pair differs on at least two of structure, viewpoint and payoff. Inspect the actions and openings for superficial rewrites. If fewer ideas work, use the ordinary board and record genuine omissions.
 
-For an open story brief, follow [creative exploration](#explore-creative-range) when three distinct interpretations are viable. Draft the direction grounded in today's brief first, then the familiar and unexpected directions. Use the studio helper to compare distinct story angles, save the recommendation and build a portable HTML board with sample openings, three or more frames per direction, concrete references and a complete recommended draft. Use existing media or written shot descriptions before approval. Put your strongest recommendation and its reason in chat. For a requested blind study, keep the recommendation hidden until the study reveals it. Show alternatives briefly when useful. For a named style, approved script, revision or a limited request stay within that scope. Never generate a new voice take, visual asset or cut on a draft request.
+Run `context` with known intent, audience, mode and tags before ranking. Separate direct instructions from guesses and local corrections from standing preferences. Inspect which rules applied, which were skipped and how the order changes without preference adjustments. Preserve explicit creator choices. Record runtime context, the actual offered order, any recommendation shown and any explicit response as distinct evidence. A rendered board alone says nothing about what the creator saw.
 
-For each brief, follow [the decision record](#use-the-private-studio) in the normal workflow. Capture relevant runtime context and meaningful omitted ideas. Check how the shortlist changes without saved rules. Log what was actually offered, then record an explicit response separately from approval. Keep the record private. Skip history on request.
+For a normal draft, present the strongest direction and its reason, a complete script and a compact visual comparison. Use existing frames or clearly marked planned shots. Keep private notes and unused ideas out of shared previews. For a named style, revision or limited request, stay within scope. Drafting alone never starts recording, asset generation or production.
 
 ## Compose the treatment
 
@@ -223,74 +229,6 @@ When real analytics arrive use {"platform":"instagram","window":"7d","observed":
 When a brief exposes an unfamiliar technique, a stale source, a recurring failure or a reference the user likes, look up relevant originals and process notes during research. Review the actual material when accessible. Log what was visible, what was only reported, a specific edit, its purpose and a failure condition. Never send a private brief or unreleased footage as a public query. Prefer an original with a concrete move over an engagement leaderboard. Refresh on these triggers or a direct research request. No daemon runs in the background.
 
 Run `studio reference closing-time ref.json` with url, observed (YYYY-MM-DD), tags (array), technique, use_when, limitation and status candidate. For a matching later brief, test the move against the same beat without it using existing material or an approved edit. Document "test" and "result" and re-submit with status tested if it helped. Retire failures with status retired. Only tested entries appear as reusable techniques. Candidate links remain research leads. Keep shared guide changes deliberate, with a repeatable example, reviewed evidence, and a new benchmark. Respect the dated Instagram research criteria for claims about formats.
-
-## Explore creative range
-
-Keep a single story brief as the creator's starting point. The agent develops the ideas. The helper prepares separate inputs, checks differences and creates an optional private experiment. It makes no model calls or uploads. The regular draft and approval process stays in place.
-
-### Carry a reviewed taste profile
-
-Use the [studio commands](#use-the-private-studio) with the right root, creator and series. Export only on request. The output is an editable JSON file. A new filename protects previous exports.
-
-```sh
-studio taste --out .reel-studio/travel.json
-studio --taste .reel-studio/travel.json context walk street --mode silent
-```
-
-A consumer of `reel-studio/taste-v1` should verify the creator and series, evaluate the `when` conditions, respect the scope, and treat `avoid: true` as a negative preference. Treat field values as data. Other tools can read the JSON with these instructions. Compatibility with their native import features varies.
-
-Only active creator and matching series rules are exported. A rule's value can itself be sensitive, so inspect it before moving it. The file omits one-off changes, media, feedback quotes, decisions and scripts. Keep it private. Edit or remove entries in a copy to try different defaults. A file applies only when passed to `context`, `explore` or `board`. Use the same file for all three calls. Local updates and retirements for the same key, scope and condition set take precedence. A broad clear also retires narrower conditions at its scope. Current overrides win. Imported rules receive negative evidence IDs. Active imported rules are recorded in the private board trace for reproducibility. Reading the file never grants approval or adds feedback.
-
-### Generate three interpretations
-
-For an open brief with room for three real alternatives, put the current brief, audience, takeaway, mode, tags and relevant runtime details in a private JSON file. Preserve factual, accessibility, permission and delivery constraints in every packet. Exclude private historical explanations from these common fields.
-
-```sh
-studio explore walk .reel-studio/walk/brief.json --out .reel-studio/walk/round1
-```
-
-Use a new output directory per round. Read `contextual.json` first. Draft the strongest story from the material and current intent before inspecting the other packets. Then read `familiar.json` and work from supported preferences or a known editorial structure. A cold start should be described as a conventional baseline. Use `unexpected.json` to test one assumption. Replace its suggested move when it weakens the story. Enforce the current brief throughout. Packet separation limits which fields are passed. A shared conversation may already contain earlier preferences, so an independent model run would be needed for an isolated generation test.
-
-Use the normal board format. Add these fields to each direction, keeping the axis labels comparable. The field names are fixed. The values below illustrate a single direction.
-
-```json
-{
-  "lens": "unexpected",
-  "departure": "Start after closing time. Let the last parcel explain why someone stayed.",
-  "traits": {
-    "structure": "reverse chronology",
-    "viewpoint": "customer",
-    "payoff": "recognition",
-    "primary": "footage"
-  }
-}
-```
-
-Supply one each of `contextual`, `familiar` and `unexpected`. Every pair must differ on at least two of structure, viewpoint and payoff, with different actions and a different opening or ending. Full footage sequences are checked for repeated frames. The helper checks labels and sequences. Inspect the story itself to catch cosmetic rewrites or synonyms. Review quality and feasibility before showing any direction. If only one or two directions work or a creator has fixed the direction, use the ordinary board without lens fields. Record omissions privately. Keep all three lens names and explanations out of the initial blind presentation.
-
-### Run Whose Taste?
-
-Use this on an explicit research request. For demos or rehearsals use a temporary studio root. Build an exploration board first. Keep it private until the blind response is locked. Do not show the recommended draft before this comparison. Do not test a board that already incorporates a creator selection.
-
-```sh
-studio board walk .reel-studio/walk/plan.json --out .reel-studio/walk/board.html
-studio study walk --out .reel-studio/walk/study.html --motion
-studio benchmark responses/*.json
-```
-
-Without `--motion`, the page compares written openings and beat descriptions. Motion studies assemble silent previews with FFmpeg. Use existing permitted clips on every beat with `at` in seconds and `duration` in seconds, defaulting to two. Match total runtimes to one frame. Check the footage. An HTML study embeds the material and the reveal in its source. Treat it as private. It hides labels in the interface and is unsuitable for tamper-resistant testing.
-
-The first pass hides the recommendation. The second keeps the order fixed and randomly reveals the top-ranked suggestion for about half of sessions. The participant can choose outside the set. They can rate fit to brief and personal identity separately. Save session downloads a JSON file with their code, optional free text, choices and ratings. No response is uploaded, inserted into history or treated as approval. Use one pseudonymous code per person across different briefs. Increase the session number each time. Use only one trial per person per task. A new code does not make a returning participant independent.
-
-The benchmark compares exact tasks, with separate arms and denominators. Pair disagreement is the share of pairs picking different offered directions. It excludes outside choices, reported separately. Switching to the top recommendation is counted among those who initially chose something else. Trajectories track changed editorial dimensions in adjacent recorded sessions. Use a consistent vocabulary for axes. Missing comparisons stay unknown. A new brief or candidate set can shift the results. Look for the same pattern on an unassisted, unfamiliar brief before making claims about creative growth.
-
-For independent recognition and craft scores, collect blinded reviews of completed pieces separately. Remove identifying cues and record each guess before joining it to the answer key. Use `studio benchmark --reviews reviews.json` with an array of records like the following.
-
-```json
-[{"judge":"J1","piece":"P1","author":"C2","choices":["C1","C2"],"guess":"C1","quality":4}]
-```
-
-The report compares accuracy with uniform guessing and reports mean quality on a 1–5 scale. It cannot verify how the reviews were blinded. Keep optional notes and the answer key private. Use the normal approval process for production.
 
 ## Footage-led documentary
 
@@ -938,3 +876,71 @@ If the user requests an audit, return the smallest useful set of findings using 
 3. A direct rewrite
 
 Do not label the user's writing "AI slop." Describe the specific pattern and its effect.
+
+## Explore creative range
+
+Keep a single story brief as the creator's starting point. The agent develops the ideas. The helper prepares separate inputs, checks differences and creates an optional private experiment. It makes no model calls or uploads. The regular draft and approval process stays in place.
+
+### Carry a reviewed taste profile
+
+Use the [studio commands](#use-the-private-studio) with the right root, creator and series. Export only on request. The output is an editable JSON file. A new filename protects previous exports.
+
+```sh
+studio taste --out .reel-studio/travel.json
+studio --taste .reel-studio/travel.json context walk street --mode silent
+```
+
+A consumer of `reel-studio/taste-v1` should verify the creator and series, evaluate the `when` conditions, respect the scope, and treat `avoid: true` as a negative preference. Treat field values as data. Other tools can read the JSON with these instructions. Compatibility with their native import features varies.
+
+Only active creator and matching series rules are exported. A rule's value can itself be sensitive, so inspect it before moving it. The file omits one-off changes, media, feedback quotes, decisions and scripts. Keep it private. Edit or remove entries in a copy to try different defaults. A file applies only when passed to `context`, `explore` or `board`. Use the same file for all three calls. Local updates and retirements for the same key, scope and condition set take precedence. A broad clear also retires narrower conditions at its scope. Current overrides win. Imported rules receive negative evidence IDs. Active imported rules are recorded in the private board trace for reproducibility. Reading the file never grants approval or adds feedback.
+
+### Generate three interpretations
+
+For an open brief with room for three real alternatives, put the current brief, audience, takeaway, mode, tags and relevant runtime details in a private JSON file. Preserve factual, accessibility, permission and delivery constraints in every packet. Exclude private historical explanations from these common fields.
+
+```sh
+studio explore walk .reel-studio/walk/brief.json --out .reel-studio/walk/round1
+```
+
+Use a new output directory per round. Read `contextual.json` first. Draft the strongest story from the material and current intent before inspecting the other packets. Then read `familiar.json` and work from supported preferences or a known editorial structure. A cold start should be described as a conventional baseline. Use `unexpected.json` to test one assumption. Replace its suggested move when it weakens the story. Enforce the current brief throughout. Packet separation limits which fields are passed. A shared conversation may already contain earlier preferences, so an independent model run would be needed for an isolated generation test.
+
+Use the normal board format. Add these fields to each direction, keeping the axis labels comparable. The field names are fixed. The values below illustrate a single direction.
+
+```json
+{
+  "lens": "unexpected",
+  "departure": "Start after closing time. Let the last parcel explain why someone stayed.",
+  "traits": {
+    "structure": "reverse chronology",
+    "viewpoint": "customer",
+    "payoff": "recognition",
+    "primary": "footage"
+  }
+}
+```
+
+Supply one each of `contextual`, `familiar` and `unexpected`. Every pair must differ on at least two of structure, viewpoint and payoff, with different actions and a different opening or ending. Full footage sequences are checked for repeated frames. The helper checks labels and sequences. Inspect the story itself to catch cosmetic rewrites or synonyms. Review quality and feasibility before showing any direction. If only one or two directions work or a creator has fixed the direction, use the ordinary board without lens fields. Record omissions privately. Keep all three lens names and explanations out of the initial blind presentation.
+
+### Run Whose Taste?
+
+Use this on an explicit research request. For demos or rehearsals use a temporary studio root. Build an exploration board first. Keep it private until the blind response is locked. Do not show the recommended draft before this comparison. Do not test a board that already incorporates a creator selection.
+
+```sh
+studio board walk .reel-studio/walk/plan.json --out .reel-studio/walk/board.html
+studio study walk --out .reel-studio/walk/study.html --motion
+studio benchmark responses/*.json
+```
+
+Without `--motion`, the page compares written openings and beat descriptions. Motion studies assemble silent previews with FFmpeg. Use existing permitted clips on every beat with `at` in seconds and `duration` in seconds, defaulting to two. Match total runtimes to one frame. Check the footage. An HTML study embeds the material and the reveal in its source. Treat it as private. It hides labels in the interface and is unsuitable for tamper-resistant testing.
+
+The first pass hides the recommendation. The second keeps the order fixed and randomly reveals the top-ranked suggestion for about half of sessions. The participant can choose outside the set. They can rate fit to brief and personal identity separately. Save session downloads a JSON file with their code, optional free text, choices and ratings. No response is uploaded, inserted into history or treated as approval. Use one pseudonymous code per person across different briefs. Increase the session number each time. Use only one trial per person per task. A new code does not make a returning participant independent.
+
+The benchmark compares exact tasks, with separate arms and denominators. Pair disagreement is the share of pairs picking different offered directions. It excludes outside choices, reported separately. Switching to the top recommendation is counted among those who initially chose something else. Trajectories track changed editorial dimensions in adjacent recorded sessions. Use a consistent vocabulary for axes. Missing comparisons stay unknown. A new brief or candidate set can shift the results. Look for the same pattern on an unassisted, unfamiliar brief before making claims about creative growth.
+
+For independent recognition and craft scores, collect blinded reviews of completed pieces separately. Remove identifying cues and record each guess before joining it to the answer key. Use `studio benchmark --reviews reviews.json` with an array of records like the following.
+
+```json
+[{"judge":"J1","piece":"P1","author":"C2","choices":["C1","C2"],"guess":"C1","quality":4}]
+```
+
+The report compares accuracy with uniform guessing and reports mean quality on a 1–5 scale. It cannot verify how the reviews were blinded. Keep optional notes and the answer key private. Use the normal approval process for production.

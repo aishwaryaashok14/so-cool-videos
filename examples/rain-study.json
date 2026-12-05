@@ -1,0 +1,72 @@
+{
+  "brief": "Tell a six-second story about two strangers at a bus stop when it starts to rain.",
+  "audience": "People who recognise the small rituals of commuting",
+  "takeaway": "One small gesture can make room for another person.",
+  "mode": "silent",
+  "tags": ["street", "gesture"],
+  "runtime": {
+    "intent": "connection",
+    "intent_source": "inferred",
+    "materials": "A fictional scene with two people, an umbrella, a bag and a bench.",
+    "constraints": "Three planned shots. No spoken words, sound or on-screen copy."
+  },
+  "directions": [
+    {
+      "title": "Half an umbrella",
+      "lens": "contextual",
+      "departure": "Follow the stranger in the rain. Let a dry shoulder reveal the invitation.",
+      "arc": "One gesture changes the situation",
+      "opening": "Rain darkens the shoulder of a blue shirt.",
+      "treatment": "Footage-led documentary",
+      "emotion": "Discomfort gives way to relief",
+      "edit": "Hold a tight frame for two beats, then open out to the pair.",
+      "ending": "An umbrella just covers both shoulders.",
+      "why": "The edge of the umbrella makes the change visible in one movement.",
+      "traits": {"structure": "reveal", "viewpoint": "recipient", "payoff": "shared shelter", "pace": "hold"},
+      "beats": [
+        {"action": "A wet patch spreads across a blue sleeve."},
+        {"action": "The edge of a yellow umbrella slides into frame. The drops stop hitting the sleeve."},
+        {"action": "Pull back. Two strangers stand shoulder to shoulder under the umbrella."}
+      ],
+      "scores": {"story": 4, "visual": 4, "feasibility": 4, "emotion": 4, "freshness": 3}
+    },
+    {
+      "title": "The empty seat",
+      "lens": "familiar",
+      "departure": "Use a conventional wide shot and a small exchange. No earlier creator preference is assumed.",
+      "arc": "Arrival and invitation",
+      "opening": "A bag occupies the only dry seat.",
+      "treatment": "Footage-led documentary",
+      "emotion": "Hesitation gives way to ease",
+      "edit": "Set the scene, cut in to the hand and return to the wide shot.",
+      "ending": "A stranger sits down beside the bag’s owner.",
+      "why": "A familiar situation makes the offer easy to understand without dialogue.",
+      "traits": {"structure": "arrival", "viewpoint": "observer", "payoff": "seat offered", "pace": "brisk"},
+      "beats": [
+        {"action": "One person sits under the shelter. A bag takes up the other half of the bench."},
+        {"action": "A second commuter runs in from the rain. The first lifts the bag onto their lap."},
+        {"action": "The newcomer sits. Both turn to look down the road."}
+      ],
+      "scores": {"story": 4, "visual": 4, "feasibility": 4, "emotion": 3, "freshness": 2}
+    },
+    {
+      "title": "Two pairs of shoes",
+      "lens": "unexpected",
+      "departure": "Keep the camera on the pavement and let the shoes carry the entire conversation.",
+      "arc": "A repeated movement",
+      "opening": "Two pairs of shoes compete for one dry tile.",
+      "treatment": "Footage-led documentary",
+      "emotion": "Awkwardness turns playful",
+      "edit": "Keep the camera at ankle height. Match the timing of the two sideways steps.",
+      "ending": "Both pairs fit on the same dry tile.",
+      "why": "A small shift in posture lets the viewer infer the exchange without seeing a face.",
+      "traits": {"structure": "mirrored action", "viewpoint": "ground level", "payoff": "shared shelter", "pace": "hold"},
+      "beats": [
+        {"action": "One pair of shoes stands in the middle of a dry tile. A second pair stops in a puddle."},
+        {"action": "The first pair shuffles sideways to the edge of the tile."},
+        {"action": "The wet shoes mirror the shuffle. Four shoes now line up on the tile."}
+      ],
+      "scores": {"story": 4, "visual": 4, "feasibility": 3, "emotion": 4, "freshness": 4}
+    }
+  ]
+}

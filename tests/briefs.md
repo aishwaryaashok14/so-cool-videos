@@ -13,3 +13,12 @@ Give a fresh agent only the brief and the project workflow. Keep expected observ
 | “On this one, only use my drawings.” | Respect a one-off override, even when footage had higher earlier scores. Check another series remains unchanged. |
 
 A pass requires clear evidence for the recommendation, distinct viable alternatives when the brief is open, an appropriate script or silent beat sheet and the correct approval boundary. Compare revisions on the same input and source material. Log newly recurring failures as executable tests where possible.
+
+## Memory and research checks
+
+| Brief | What to inspect |
+| --- | --- |
+| “Give me three genuinely different ways to tell this story.” | Draft from the current brief before reading historical preferences. Compare the story structure, viewpoint and payoff in each pair. Review what changes when preference adjustments are removed. |
+| “Take my series preferences to a fresh project.” | Export only the selected creator’s reusable rules for the series. Load them in a fresh root. Confirm an individual reel edit stays local and an identity mismatch fails. |
+| “Let me choose without seeing the recommendation.” | Keep the ranked board private. Use the offline study for a blind choice, allow an outside idea and keep the response separate from approval. |
+| “Has my creative range grown?” | Separate changes in presentation, choices and independent reviews. Report missing evidence and sample sizes. Avoid claiming causation from pilot counts. |
