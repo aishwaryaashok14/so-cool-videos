@@ -1,0 +1,20 @@
+{
+  "development": [
+    {
+      "label": "repeated",
+      "a": ["A wet patch spreads across a blue sleeve.", "The edge of a yellow umbrella slides into frame. The drops stop hitting the sleeve.", "Pull back. Two strangers stand shoulder to shoulder under the umbrella."],
+      "b": ["Rain darkens a commuter's cuff.", "A red canopy moves over her arm and the drizzle stops.", "Wide shot. Both commuters share one umbrella."]
+    },
+    {
+      "label": "distinct",
+      "a": ["A wet patch spreads across a blue sleeve.", "The edge of a yellow umbrella slides into frame. The drops stop hitting the sleeve.", "Pull back. Two strangers stand shoulder to shoulder under the umbrella."],
+      "b": ["At the same stop a bag occupies the bench.", "The commuter lifts the bag onto her lap.", "The newcomer sits beside her."]
+    },
+    {
+      "label": "distinct",
+      "a": ["A door opens.", "A child steps forward.", "She waves."],
+      "b": ["A door opens.", "A dog runs through the gap.", "The child chases the dog."]
+    }
+  ],
+  "holdout": []
+}

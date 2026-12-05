@@ -1,5 +1,7 @@
 # Use the private studio
 
+Start new work with [the shared director](reel-loop.md). The commands below document the underlying tools and older histories. On a new brief, freeze the initial interpretation before using context. Keep director projects on the same versioned path through approval, production and review. Standalone cut, copy and finish helpers do not provide managed job recovery.
+
 ## Start and recall
 
 Run the packaged helper from the user's project working directory. Set S to the absolute path to scripts/studio.py in this skill. Use the same project root throughout. Use Python 3.10 or newer. FFmpeg and ffprobe are needed for frame previews, media inspection, selects and export checks. Plain boards and history use only the standard library. Without execution, follow the editorial workflow in chat and say which records or checks could not be saved.
@@ -58,13 +60,13 @@ studio observe closing-time .reel-studio/closing/response.json
 
 For example, the first file might contain `{"board":12,"offered":["Under the shutter","At the counter"],"label":"Under the shutter"}`. Use the returned presentation event ID in the second file, for example `{"board":12,"presentation":13,"action":"picked","title":"At the counter","words":"I like seeing the parcel first."}`. Use the real IDs and exact titles.
 
-**When the creator responds.** Record `picked`, `rejected` or `reworked` with the offered title, `own` for an independent alternative, or `none` for explicit rejection of all options. Include the actual words for a rework or independent alternative. Preserve other volunteered reasons when available. Silence, a revision request without a clear choice and permission to render are insufficient to infer a pick. Use ordinary feedback for individual changes. A decision never grants script approval or changes scoring by itself.
+**When the creator responds.** Record `picked`, `retained`, `rejected` or `reworked` with the offered title, `own` for an independent alternative, or `none` for explicit rejection of all options. Include the actual words for a rework or independent alternative. Preserve other volunteered reasons when available. Silence, a revision request without a clear choice and permission to render are insufficient to infer a pick. Use ordinary feedback for individual changes. A decision never grants script approval or changes scoring by itself.
 
 **Review the pilot.** Run `studio pilot --out .reel-studio/pilot.html` for a private offline snapshot across this creator’s series. Regenerate it after a session. Omit `--out` for JSON only. It tracks the first ten new reels with instrumented boards. Counts cover distinct reels with presentations, responses, completed exports and any change in ranking. Revisions stay on the same reel. Use `history` on a reel to inspect its evidence. These are coverage and ranking checks. Testing influence or long-term changes in creative range requires independent, controlled comparisons.
 
 ## Build the board
 
-Write the plan JSON yourself in the private project directory. The creator only supplies their story. This one-route example shows the schema. For open briefs include distinct alternatives in directions. Add "clip" and "at" (seconds) to a beat to embed an existing frame. Use working-directory paths. Add "label" for context and "references" with label/url pairs to a route. Use real references. Set "missing" to a plain-language asset gap when appropriate.
+Write the plan JSON yourself in the private project directory. The creator only supplies their story. This one-route example shows the schema. For open briefs include distinct alternatives in directions. Use a registered "material" ID and "at" (seconds) for director previews. The standalone board helper also accepts a permitted local "clip" path and "at". Add "label" for context and "references" with label/url pairs to a route. Use real references. Set "missing" to a plain-language asset gap when appropriate.
 
 ```json
 {

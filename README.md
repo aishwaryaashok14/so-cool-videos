@@ -10,6 +10,26 @@ Download the HTML example and open it in a browser. It uses a fictional bus stop
 
 **[Watch Why Bread Rises](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4)** · [Follow the production step by step](productions/why-bread-rises/README.md) · [Watch the earlier AI-agent memory example](productions/ai-agent-memory/How-AI-Agents-Use-Memory.mp4). Use GitHub’s **Download raw file** button if the MP4 opens on a file page.
 
+## Start with one sentence
+
+Open the project in an agent host and describe the story. For example, “A city looks different on my walk home after the market closes.” The agent writes the first interpretation before retrieving preferences. You can pick a route, reject every option, write your own ending or work without history. The host creates the draft and scene. The local interface can wait for that work and resume it across sessions.
+
+From the repository root, run these separately. The workspace command prints a private loopback link and stays open while you work.
+
+```sh
+D=plugins/reel-studio/skills/make-a-reel/scripts
+python3 "$D/doctor.py"
+python3 "$D/rehearse.py" build/first-rehearsal
+python3 "$D/workspace.py" --creator owner --series sketchbook
+```
+
+The rehearsal uses a fresh directory. It renders two eight-second silent movies, checks each file, attaches an example correction to the first and shows its effect on a different story in `replay.json`. All responses and reviews in that run are synthetic. No provider or production history is involved. In a standalone project set D to `.agents/skills/make-a-reel/scripts`.
+
+- [Host workflow](plugins/reel-studio/skills/make-a-reel/references/reel-loop.md) and [browser controls](plugins/reel-studio/skills/make-a-reel/references/workspace.md) share one local history. Changing approved words, silent actions, sound mode or locks requires fresh approval. A timing fix can reuse the current approval.
+- [Production support](plugins/reel-studio/skills/make-a-reel/references/capabilities.md) covers all twelve treatments. Built-in rendering supports original wordless shapes and [permitted footage edits](plugins/reel-studio/skills/make-a-reel/references/production.md). Bespoke treatments require additional production work. Use Python 3.10+, macOS or Linux, FFmpeg with libx264 and AAC, and ffprobe for the complete local workflow.
+- [Creative memory](plugins/reel-studio/skills/make-a-reel/references/learning.md) shows the evidence for a possible preference and what it would change. A trial needs explicit permission, resolves eligible ties only and expires after three distinct eligible briefs. [Comparison checks](plugins/reel-studio/skills/make-a-reel/references/divergence.md) flag possible repeats for review.
+- [Consent and recommendation studies](plugins/reel-studio/skills/make-a-reel/references/study-session.md) and [later unaided work](plugins/reel-studio/skills/make-a-reel/references/research-protocol.md) have separate records. Neither a simulated result nor a shift in ranking demonstrates that creators became more individual.
+
 ## See two story briefs
 
 - [Why does bread rise?](examples/Compare-Directions.html) compares a breakfast mystery, a prediction and a trip inside a bubble. All nine frames are from the existing Paper Desk example. The alternatives are proposals.
@@ -26,7 +46,7 @@ Open either downloaded HTML file locally. The comparison works offline. The refe
 
 See the [studio commands and data formats](plugins/reel-studio/skills/make-a-reel/references/studio.md). There is no background crawler, analytics sign-in or model training. The agent does the research and creative review during a session. History stays local to the selected workspace and identity. The comparison files include any existing frames embedded in them, so share only with the intended audience.
 
-To reproduce the examples or run the regression suite from the repository root, use Python 3.10 or newer. Install FFmpeg and ffprobe for media operations. These commands do not purchase narration or create a finished reel.
+To reproduce the examples or run the regression suite from the repository root, use Python 3.10 or newer. Install FFmpeg and ffprobe for media operations. Tests include local synthetic video renders and offline narration fixtures. They make no purchases.
 
 ```sh
 S=plugins/reel-studio/skills/make-a-reel/scripts/studio.py
@@ -132,14 +152,9 @@ For a topic-only request, the agent recommends a story angle and visual treatmen
 
 ## Narration
 
-Use a signed-in ElevenLabs Text to Speech workspace or the bundled [speech-with-timestamps helper](plugins/reel-studio/skills/make-a-reel/scripts/narrate.py). The helper reads `ELEVENLABS_API_KEY` and either `ELEVENLABS_VOICE_ID` or a supplied `--voice-id`. Keep credentials in the environment. Pass the approved script as a UTF-8 file and choose a new output directory for the take.
+For new narration, use the [approved take workflow](plugins/reel-studio/skills/make-a-reel/references/takes.md). The director reserves the exact copy, model, speaker and take number before contacting ElevenLabs. The host must verify an unresolved purchase against provider history before retrying. Keep credentials in the environment. A creator rejecting a take blocks those bytes on that reel. Voice cloning is outside this workflow. A supplied recording keeps its own performance and requires word timings for captions.
 
-```sh
-python3 plugins/reel-studio/skills/make-a-reel/scripts/narrate.py \
-  --script productions/why-bread-rises/approved.txt --out take-01
-```
-
-That command requests a new recording using your ElevenLabs account. To reproduce the bread example with its original voice and timing, use the [offline rebuild](productions/why-bread-rises/README.md#rebuild-the-reel).
+The original [bread rebuild](productions/why-bread-rises/README.md#rebuild-the-reel) uses its existing recording offline.
 
 ## Examples and source files
 

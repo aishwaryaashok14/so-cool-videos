@@ -49,7 +49,7 @@ def render(plan, target):
         for j,beat in enumerate(d["beats"],1):
             html.append('<figure>')
             if beat.get("clip"):
-                key = (beat["clip"],beat.get("at",0))
+                key = (beat["clip"],beat.get("at",0),beat.get("clip_digest"),tuple(beat.get("crop",())) or None)
                 if key not in cache:
                     cache[key] = frame(*key)
                 html.append(f'<img src="{cache[key]}" alt="{esc(beat["action"])}">')

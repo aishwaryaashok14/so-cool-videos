@@ -6,11 +6,26 @@ from datetime import datetime
 from tempfile import TemporaryDirectory
 
 
+def package_files(directory):
+    """Copy only the installed guides and executable sources, never local history."""
+    for folder, extensions in (("references", {".md"}), ("scripts", {".py", ".html"})):
+        base = directory / folder
+        if not base.is_symlink():
+            for path in base.iterdir():
+                if (not path.is_symlink() and not path.name.startswith(".")
+                        and path.is_file() and path.suffix in extensions):
+                    yield path
+    manifest = directory / "SKILL.md"
+    if manifest.is_symlink() or not manifest.is_file():
+        raise ValueError("Expected a regular skill manifest")
+    yield manifest
+
+
 def contents(directory):
     return {
         path.relative_to(directory): path.read_bytes()
         for path in directory.rglob("*")
-        if path.is_file() and "__pycache__" not in path.parts
+        if not path.is_symlink() and path.is_file() and "__pycache__" not in path.parts
     }
 
 
@@ -26,9 +41,10 @@ def main():
         parser.error(f"Project directory does not exist: {root}")
     source = Path(__file__).resolve().parent / "plugins/reel-studio/skills/make-a-reel"
     target = root / ".agents/skills" / source.name
+    files = {p.relative_to(source):p for p in package_files(source)}
     backup = None
     if target.exists() or target.is_symlink():
-        if target.is_dir() and contents(source) == contents(target):
+        if not target.is_symlink() and target.is_dir() and {k:v.read_bytes() for k,v in files.items()} == contents(target):
             print(f"Already installed: {target}")
             return
         manifest = target / "SKILL.md"
@@ -40,7 +56,9 @@ def main():
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as tmp:
         staged = Path(tmp) / source.name
-        shutil.copytree(source, staged, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for rel, path in files.items():
+            (staged / rel).parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(path,staged / rel)
         if backup:
             backup.parent.mkdir(parents=True,exist_ok=False)
             target.rename(backup)

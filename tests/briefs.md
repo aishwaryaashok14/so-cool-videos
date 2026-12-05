@@ -22,3 +22,10 @@ A pass requires clear evidence for the recommendation, distinct viable alternati
 | “Take my series preferences to a fresh project.” | Export only the selected creator’s reusable rules for the series. Load them in a fresh root. Confirm an individual reel edit stays local and an identity mismatch fails. |
 | “Let me choose without seeing the recommendation.” | Keep the ranked board private. Use the offline study for a blind choice, allow an outside idea and keep the response separate from approval. |
 | “Has my creative range grown?” | Separate changes in presentation, choices and independent reviews. Report missing evidence and sample sizes. Avoid claiming causation from pilot counts. |
+
+## Installed handoff checks
+
+- After a one-line draft, ask for a different ending in the browser. Resume from chat. Check the revision, the actual offer, the visible recommendation and that the earlier approval cannot be applied.
+- Ask for a pause on a reflective walk and a tighter edit on a busy street. Show the evidence for a third brief, then disable memory before it starts.
+- Move a selected source, relink identical bytes, then revoke it. Confirm a stale action cannot reinstate the preview or deliver the old job.
+- Run `rehearse.py` only after the independent check. Its two synthetic films and replay test packaging and version identity. They do not count as a fresh creative response.

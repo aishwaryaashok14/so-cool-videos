@@ -1,5 +1,7 @@
 # Explore creative range
 
+For new projects use [the director](reel-loop.md) to freeze the current reading before retrieval. Check [visible actions](divergence.md) separately from labels. Use a [consented local session](study-session.md) for a blind comparison and the [longitudinal protocol](research-protocol.md) to investigate later unaided work. The offline example below is suitable for practice.
+
 Keep a single story brief as the creator's starting point. The agent develops the ideas. The helper prepares separate inputs, checks differences and creates an optional private experiment. It makes no model calls or uploads. The regular draft and approval process stays in place.
 
 ## Carry a reviewed taste profile

@@ -2,6 +2,14 @@
 
 Use [Make a Reel](plugins/reel-studio/skills/make-a-reel/SKILL.md) for story briefs, editing, production, creative memory and research. A story idea alone is enough. The agent owns the editorial work. Follow the creator’s current instructions, including any limits on history, voice, sound or production.
 
+## Use the shared project
+
+Start each project with the [director](plugins/reel-studio/skills/make-a-reel/references/reel-loop.md). Choose the creator, series, reel and storage mode before reading memory. Reuse the version and branch from the latest response. Freeze a current reading first. The [browser](plugins/reel-studio/skills/make-a-reel/references/workspace.md) and chat share these actions. Record only what the creator actually saw and the label they saw. A draft waiting for a host is still pending.
+
+Use [material selections](plugins/reel-studio/skills/make-a-reel/references/footage-led.md), [supported production paths](plugins/reel-studio/skills/make-a-reel/references/capabilities.md) and [narration reservations](plugins/reel-studio/skills/make-a-reel/references/takes.md). Never authorize a purchase from a route selection. Preserve an explicit voice rejection. Reconcile unresolved requests before another purchase. Bind reviews and later corrections to the specific movie digest and cut.
+
+Keep [hypotheses and opt-in trials](plugins/reel-studio/skills/make-a-reel/references/learning.md) reversible. Inspect [visible differences](plugins/reel-studio/skills/make-a-reel/references/divergence.md). Separate [label influence](plugins/reel-studio/skills/make-a-reel/references/study-session.md) from [later unaided work](plugins/reel-studio/skills/make-a-reel/references/research-protocol.md). Use synthetic records only for testing and preserve unknowns.
+
 ## Direct the story
 
 1. Use [directing](plugins/reel-studio/skills/make-a-reel/references/directing.md) to establish audience, intent, constraints and a concrete change the viewer can see. Inspect available material, check factual claims and label planned shots. Honor a named treatment.
