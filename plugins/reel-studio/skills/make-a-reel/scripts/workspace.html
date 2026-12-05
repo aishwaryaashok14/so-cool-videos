@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Studio</title>
+<style nonce="@NONCE@">
+:root{color-scheme:dark;--ink:#0a1714;--green:#10382b;--line:#365048;--text:#f1f7ef;--muted:#a8c1b8;--lime:#c3fd74;--error:#ffb9a3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+body,main{min-height:100vh}
+header,footer,.row,nav,.brand,.switch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.spread{justify-content:space-between}
+header,footer{padding:18px 5vw;background:var(--ink);border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}
+.brand{font-size:23px;font-weight:680;letter-spacing:-1px;gap:10px}
+.brand svg{width:32px;color:var(--lime)}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #567167;background:transparent;border-radius:6px;padding:11px 16px;max-width:100%}
+button,select,summary,.switch{cursor:pointer}
+button{font-size:14px;font-weight:570;line-height:1.4;min-height:42px}
+button:hover,summary:hover{color:var(--lime);border-color:var(--lime)}
+button.main{background:var(--lime);color:var(--ink);border-color:transparent;font-weight:650}
+button.main:hover{background:#deffae}
+button:disabled{cursor:default;opacity:.45}
+button.link{padding:6px 0;border:0;border-radius:0;color:var(--muted);border-bottom:1px solid transparent}
+button.link:hover,button[aria-current=page]{color:var(--lime);border-color:var(--lime)}
+nav{gap:24px}
+:focus-visible{outline:3px solid #b9d7ff;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:480;line-height:1.07;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,76px);max-width:22ch}
+h2{font-size:clamp(29px,3.1vw,46px)}
+h3{font-size:27px}
+em{font-family:Georgia,serif;color:var(--lime);font-weight:400;letter-spacing:-.075em}
+p,label,li{max-width:68ch}
+code,.micro,footer{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.micro{color:var(--lime);text-transform:uppercase;letter-spacing:.12em}
+code{display:block;white-space:pre-wrap;background:#08100e;color:#c1dad1;padding:12px}
+.muted,small{color:var(--muted)}
+small{font-size:14px}
+#content{max-width:1500px;margin:auto;padding:40px 5vw 80px;min-height:calc(100vh - 140px)}
+main{min-height:auto}
+.stack,.field,form,article,section{display:flex;flex-direction:column;gap:18px;min-width:0}
+.stack{gap:32px}
+section{border-top:1px solid var(--line);padding:28px 0}
+section:first-child{border:0;padding-top:0}
+.field{gap:7px;max-width:none;font-size:14px;font-weight:520}
+textarea,input:not([type=checkbox]),select{display:block;background:#0d221c;width:100%;font-weight:400;font-size:16px}
+textarea{resize:vertical;line-height:1.55}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--lime);margin:0}
+.switch{gap:9px;font-size:14px}
+details{border-top:1px solid var(--line);padding-top:16px}
+details[open] summary{margin-bottom:14px}
+summary{font-size:15px;font-weight:580}
+#notice{position:sticky;top:0;z-index:1;text-align:center;background:var(--lime);color:var(--ink);font-size:14px}
+#notice:not(:empty){padding:10px}
+#notice.error{background:var(--error)}
+.hero,.editor{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.hero{min-height:calc(100vh - 260px)}
+.poster{position:relative;isolation:isolate;background:var(--green);padding:clamp(26px,3.9vw,68px);align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden;min-height:480px}
+.poster h1{font-size:clamp(58px,6.8vw,104px);line-height:.97;letter-spacing:-.065em}
+.poster svg{position:absolute;bottom:-26%;right:-26%;width:106%;z-index:-1;color:#257253}
+.poster .micro{color:#d3ebda}
+.poster .tick{width:70px;height:12px;background:repeating-linear-gradient(90deg,var(--lime) 0 2px,transparent 2px 8px)}
+#brief{font:26px/1.35 Georgia,serif;background:transparent;border:0;border-radius:0;border-bottom:1px solid #708e83;padding:12px 0}
+#brief::placeholder{color:#809b90}
+.hero form{gap:25px}
+.hero button.main{font-size:16px;padding:14px 22px}
+.editor{align-items:start;gap:4vw;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:25px}
+article{padding:18px 0;border-top:2px solid var(--line);gap:12px}
+article:first-child{border-color:var(--lime)}
+article .row{margin-top:auto}
+#script{font:21px/1.55 Georgia,serif}
+video{width:min(100%,360px);max-height:67vh;display:block;background:black}
+.callout{border-left:3px solid var(--lime);padding:20px;background:var(--green)}
+@media(max-width:830px){
+ .hero,.editor{grid-template-columns:1fr;gap:30px}
+ .poster{gap:28px;min-height:240px}
+ .poster svg{width:65%;bottom:-45%;right:-20%}
+ .poster h1{font-size:clamp(48px,10vw,72px)}
+ #content{padding-top:24px}
+ header{gap:12px}
+ nav{gap:16px}
+}
+@media(max-width:480px){nav{width:100%;justify-content:space-between;gap:6px}.row{gap:9px}.brand{font-size:21px}.poster{min-height:210px}.poster svg{width:87%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 32" fill="currentColor"><path d="M0 0h8v32H0zM12 0h8v32h-8zM24 0h8l4 32h-8z"/></svg>Reel Studio</div>
+ <nav aria-label="Workspace" id="nav"></nav>
+</header>
+<div id="notice" role="status" aria-live="polite"></div>
+<main id="content" tabindex="-1"><p>Opening the local studio…</p></main>
+<footer><span id="scope"></span><span>LOCAL WORKSPACE</span></footer>
+<template id="poster">
+ <div class="poster">
+  <span class="micro">The brief</span>
+  <h1>What’s<br>the <em>story?</em></h1>
+  <div class="tick"></div>
+  <svg viewBox="-160 -160 320 320" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"></svg>
+ </div>
+</template>
+<script nonce="@NONCE@">
+'use strict';
+const $ = id => document.getElementById(id);
+const token = location.hash.slice(1) || sessionStorage.getItem('studio');
+if (location.hash) {
+  sessionStorage.setItem('studio', token);
+  history.replaceState(null, '', '/');
+}
+let state, page = 'Reel', busy = false, dirty = false;
+const content = $('content');
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function box(cls, ...children) {
+  const b = el('div', null, cls);
+  b.append(...children);
+  return b;
+}
+const row = (...children) => box('row', ...children);
+const meta = text => el('span', text, 'micro');
+const note = text => el('p', text, 'muted');
+function button(text, fn, cls='') {
+  const b = el('button', text, cls);
+  b.type = 'button';
+  b.onclick = fn;
+  return b;
+}
+function form(fn) {
+  const f = el('form');
+  f.onsubmit = e => {e.preventDefault(); fn();};
+  return f;
+}
+function submit(text) {
+  const b = el('button', text, 'main');
+  b.type = 'submit';
+  return b;
+}
+function field(title, id, value='', lines=0, required=true) {
+  const label = el('label', title, 'field');
+  const input = el(lines ? 'textarea' : 'input');
+  input.id = id;
+  input.value = value;
+  input.required = required;
+  if (lines) input.rows = lines;
+  label.append(input);
+  return label;
+}
+function select(title, id, options) {
+  const label = el('label', title, 'field');
+  const input = el('select');
+  input.id = id;
+  for (const [k,v] of options) input.add(new Option(v,k));
+  label.append(input);
+  return label;
+}
+function details(title, ...children) {
+  const d = el('details');
+  d.append(el('summary', title), box('stack', ...children));
+  return d;
+}
+function tell(message, error=false) {
+  $('notice').className = error ? 'error' : '';
+  $('notice').textContent = message;
+}
+function discard() {
+  return !dirty || confirm('Discard your unsaved changes?');
+}
+async function send(action='status', fields={}, message='Saved locally.') {
+  if (busy) return;
+  if (dirty && !['edit','start','finish','feedback','independent','request','decide','present'].includes(action) && !discard()) return;
+  busy = true;
+  content.setAttribute('aria-busy','true');
+  try {
+    const data = action === 'status' ? {action} : {action, ...fields, version:state.version, op:crypto.randomUUID()};
+    const response = await fetch('/api', {method:'POST',headers:{
+      Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const next = await response.json();
+    if (!response.ok) throw new Error(next.error);
+    state = next;
+    if (action === 'present') return;
+    dirty = false;
+    if (['new','private','start','cancel'].includes(action)) page = 'Reel';
+    paint();
+    tell(action === 'status' ? '' : message);
+  } catch (err) {
+    tell(err instanceof TypeError ? 'Connection lost. Keep this tab open to preserve unsaved text. Reconnect and refresh.' : err.message, true);
+  } finally {
+    busy = false;
+    content.removeAttribute('aria-busy');
+  }
+}
+function navigate(view) {
+  if (!busy && discard()) {page = view; dirty = false; tell(''); paint();}
+}
+function paint() {
+  const nav = $('nav');
+  nav.replaceChildren();
+  for (const name of ['Reel', ...(state.reel ? ['Memory'] : []), 'Studies']) {
+    const b = button(name, () => navigate(name), 'link');
+    if (page === name) b.setAttribute('aria-current','page');
+    nav.append(b);
+  }
+  if (state.reel) nav.append(button('+ New reel', () => send('new',{},'Previous reel saved.')));
+  $('scope').textContent = [state.mode.toUpperCase(),state.reel,state.revision].filter(Boolean).join('  /  ');
+  content.replaceChildren();
+  if (page === 'Studies') studies();
+  else if (page === 'Memory') memory();
+  else if (!state.reel) composer();
+  else project();
+  content.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function composer() {
+  const poster = $('poster').content.cloneNode(true);
+  const svg = poster.querySelector('svg');
+  for(let i=0;i<28;i++) {
+    const rect=document.createElementNS(svg.namespaceURI,'rect');
+    for (const [k,v] of Object.entries({x:-68,y:-118,width:136,height:236,rx:10,transform:'rotate('+i*4+') scale('+(1+i*.011)+')'})) rect.setAttribute(k,v);
+    svg.append(rect);
+  }
+  const f = form(() => send('start',{brief:$('brief').value.trim(),memory:$('memory').checked,
+    limit:$('limit').value,constraints:$('assets').value.trim() ? [$('assets').value.trim()] : []},
+    'Brief saved. Resume in chat to develop the draft.'));
+  const story = field('Your idea', 'brief','',4);
+  story.lastChild.placeholder = 'A moment, a question, or one line you can’t shake…';
+  const toggle = el('input');
+  toggle.id='memory'; toggle.type='checkbox'; toggle.checked=state.mode==='production';
+  toggle.disabled=state.mode!=='production';
+  const label = el('label',null,'switch');
+  label.append(toggle, 'Use creative memory');
+  const hint = el('small');
+  toggle.onchange = () => {hint.textContent = toggle.checked ? 'Use this creator’s previous choices and save this reel locally.' :
+    'Work in a separate temporary history. Keep the resume command to return.';};
+  toggle.onchange();
+  f.append(story,
+    details('Material and scope',field('Describe available footage, audio or restrictions','assets','',3,false),
+      note('Share the actual files with your director in chat.'),
+      select('Deliverable','limit',[['film','Finished reel'],['draft','Draft only'],['board','Directions only']])),
+    box('field',label,hint),box('row spread',submit('Start reel  →'),el('small','⌘ / Ctrl + Enter')));
+  if (state.removal) {
+    content.append(el('p','Temporary reel removed.','callout'));
+    if (state.removal.pending) content.append(el('p','An external request remains unresolved. Ask your director to reconcile reservation '+state.removal.pending+' before resubmitting.'),el('code',state.removal.resume));
+  }
+  content.append(box('hero',poster,f));
+}
+function resume() {
+  const cmd = el('code',state.resume);
+  return details('Resume in chat',note('Send this command to your director to open the same reel. Run it from the skill folder.'),
+    cmd,row(button('Copy command',async () => {
+      try {await navigator.clipboard.writeText(state.resume);tell('Resume command copied.');}
+      catch {tell('Select the command and copy it manually.',true);}
+    }),button('Check for updates',()=>send())));
+}
+function project() {
+  const p = state.plan;
+  const status = {awaiting_host:'Waiting for a director', awaiting_draft:'Waiting for a draft',
+    awaiting_revision:'Revision requested',draft:'Draft ready',approved:'Approved for production',
+    rendering:'Rendering',review:'Ready to review',finished:'Finished',cancelled:'Stopped',failed:'Production interrupted'};
+  const head=el('section');
+  head.append(box('row spread',meta(status[state.status] || state.status.replaceAll('_',' ')),
+    row(button(state.mode==='production'?'Memory on':'Memory off',()=>navigate('Memory'),'link'),
+      button('Refresh',()=>send()))),el('h1',state.brief.brief || state.reel));
+  for (const item of state.brief.constraints || []) head.append(note(item));
+  if (state.request.words && state.status==='awaiting_revision') head.append(el('p',state.request.words));
+  if (state.task) head.append(el('p',state.status==='awaiting_revision' ? 'Your changes are saved. Resume in chat for the next version.' : 'Your brief is saved. Resume in chat to develop the directions, then refresh this page.','callout'));
+  if (state.status==='approved') head.append(note('Your director can now produce this exact version. Resume in chat to start the render.'));
+  if (state.job.status && state.status!=='finished') head.append(note('Latest job · '+state.job.status));
+  if (state.job.outstanding || state.job.pending) head.append(el('p','An external request still needs reconciliation. Stopping local work cannot recall it. Do not resubmit. Reservation '+state.job.pending+'','callout'));
+  if (['rendering','queued','review','approved','awaiting_host','awaiting_draft','awaiting_revision'].includes(state.status) ||
+      ['queued','rendering'].includes(state.job.status) || (state.mode==='temporary' && state.status==='finished')) head.append(row(button('Cancel work',()=> {
+    if (confirm(state.mode==='temporary' ? 'Delete this temporary branch, including all its cuts? Keep a copy of any deliverable first.' : 'Stop local work on this reel? Earlier cuts will remain available.')) send('cancel',{},'Cancellation recorded.');
+  })));
+  head.append(resume());
+  content.append(head);
+  if (state.review || state.cuts.length) playback();
+  if (!p) {
+    if (state.status==='awaiting_host' || state.status==='awaiting_draft') {
+      const f=form(()=>send('independent',{words:$('instinct').value}));
+      f.append(field('My own direction','instinct','',3),row(submit('Save idea')));
+      content.append(details('Add an idea before seeing directions',f));
+    }
+    return;
+  }
+  compare(p);
+  if (p.draft_for) editor(p);
+  if (state.status==='draft') present();
+}
+function present() {
+  const board = state.board;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if (page !== 'Reel' || state.board !== board || state.status!=='draft' || document.hidden) return;
+    const offered = [...content.querySelectorAll('.route')].map(node=>node.textContent);
+    const label = state.plan.chosen ? null : offered[0];
+    if (state.offer?.label===label && JSON.stringify(offered)===JSON.stringify(state.offer.offered)) return;
+    if (offered.length) send('present',{offered,label});
+  }));
+}
+document.addEventListener('visibilitychange',()=>{
+  if (!document.hidden && state?.status==='draft' && page==='Reel') present();
+});
+function compare(p) {
+  const area=el('section'), routes=box('routes');
+  area.append(el('h2','Directions'),note(p.takeaway));
+  for (const [i,r] of p.directions.entries()) {
+    const a=el('article');
+    a.append(meta('0'+(i+1)+(i===0 ? (p.chosen?'  /  Your choice':'  /  Recommended') : '')),
+      el('h3',r.title,'route'),el('small',r.treatment+' · '+r.arc),el('p',r.opening),
+      note(r.ending),details('Why this?',el('p',r.why),...r.beats.map((b,j)=>note((j+1)+'  /  '+b.action))));
+    if (r.missing) a.append(el('p',r.missing,'callout'));
+    if (state.status==='draft') a.append(row(button('Choose',()=>send('decide',{choice:'picked',title:r.title})),
+      button('Pass',()=>send('decide',{choice:'rejected',title:r.title}),'link')));
+    routes.append(a);
+  }
+  area.append(routes);
+  if (state.decision.action) area.append(note('Last response · '+[state.decision.action,state.decision.title,state.decision.words].filter(Boolean).join(' / ')));
+  if (state.status==='draft') {
+    const f=form(()=>send('decide',{choice:'own',words:$('own').value}));
+    f.append(field('My direction','own','',2),row(submit('Use my idea')));
+    area.append(row(button('Reject all',()=>send('decide',{choice:'none'})),button('Why this order?',()=>navigate('Memory'),'link')),
+      details('Suggest your own direction',f));
+  }
+  content.append(area);
+}
+function editor(p) {
+  const section=el('section');
+  const route=p.directions.find(r=>r.title===p.draft_for);
+  const spoken=['narrated','supplied'].includes(p.mode);
+  const edits=form(()=>send('edit',{script:$('script').value,beats:route.beats.map((_,i)=>$('beat'+i).value)},'Draft saved. Review the exact version before approval.'));
+  const copy=field(spoken?'Exact voiceover':'Exact on-screen copy','script',p.script,8,spoken);
+  const beats=box('field',...route.beats.map((b,i)=>field('Beat '+(i+1)+'  /  Planned action','beat'+i,b.action,3)));
+  const tools=row(submit('Save draft'));
+  const save=tools.firstChild;
+  const approve=button('Approve this version',()=>send('approve',{revision:state.revision},'Approved. Resume in chat for production.'),'main');
+  const editable=['draft','approved','finished','review'].includes(state.status);
+  if (!editable) [copy,...beats.children].forEach(e=>e.lastChild.readOnly=true);
+  if (state.status==='draft' && state.brief.limit==='film') tools.append(approve);
+  save.disabled=true;
+  edits.oninput=()=>{approve.disabled=true;save.disabled=false;tell('Unsaved edits. Save before approval.');};
+  if (spoken) edits.append(note(p.omit_captions?'Captions omitted':'Captions follow the approved words'));
+  if (p.mode==='narrated') {
+    const v=p.locks;
+    edits.append(el('p',v.voice_id && v.model ?
+      'Approval allows paid narration · '+[v.provider || 'ElevenLabs',v.voice_id,v.model,'Take '+(v.take_number || 1)].join(' / ') :
+      'No provider voice is locked. A paid recording needs a revised draft and approval.','callout'));
+  }
+  if (p.mode==='supplied') edits.append(note('Recording · '+(p.locks.take||'Pending')+' / Timing · '+(p.locks.alignment||'Pending')));
+  if (p.screen_copy) edits.append(note('On screen · '+JSON.stringify(p.screen_copy)));
+  route.beats.forEach((beat,i)=>{if (beat.text) edits.append(note('Beat '+(i+1)+' on screen · '+beat.text));});
+  edits.append(box('editor',copy,beats));
+  if (editable) edits.append(tools);
+  section.append(meta([p.mode,p.seconds+' seconds',state.revision].join('  /  ')),el('h2',p.draft_for),
+    note('For '+p.audience),edits);
+  if (editable) {
+    const f=form(()=>state.status!=='draft' || state.cuts.length || state.review ? send('request',{words:$('change').value}) :
+      send('decide',{choice:'reworked',title:p.draft_for,words:$('change').value}));
+    f.append(field('What should change?','change','',3),row(submit('Request a revision')));
+    section.append(details('Ask your director for a change',f));
+  }
+  content.append(section);
+}
+function playback() {
+  const area=el('section'), cuts=[...(state.review?[state.review]:[]),...state.cuts.slice().reverse()];
+  const list=select('Version','cut',cuts.map((c,i)=>[i,c.id?'Finished cut '+c.id:'Awaiting review']));
+  const video=el('video');
+  video.controls=true; video.playsInline=true; video.preload='metadata';
+  const label=el('small'), info=box('stack',list,label);
+  const review=form(()=>{
+    const data={muted:$('muted').value};
+    if ($('audio')) data.audio=$('audio').value;
+    send('finish',{digest:state.review.digest,review:data,lesson:$('lesson').value},'Review saved with this cut.');
+  });
+  if (state.review) {
+    review.append(field('What reads with the sound muted?','muted','',2));
+    if (state.plan.mode!=='silent') review.append(field('How do the sound and timing work?','audio','',2));
+    review.append(field('Lesson for this reel','lesson','',2),row(submit('Finish reviewed cut')));
+    info.append(review);
+  }
+  function show() {
+    const cut=cuts[list.lastChild.value];
+    review.hidden=cut!==state.review;
+    label.textContent=[cut.seconds && cut.seconds+' seconds',cut.digest?.slice(0,12)].filter(Boolean).join(' · ');
+    if (cut.media) video.src=cut.media;
+    else {video.removeAttribute('src');label.textContent+=' · Playback unavailable';}
+  }
+  list.lastChild.onchange=show;show();
+  video.onerror=()=>tell('The selected file is unavailable or has changed. Refresh to check its status.',true);
+  area.append(el('h2','Screening room'),box('editor',video,info));
+  content.append(area);
+}
+function memory() {
+  const intro=el('section'), trace=state.plan?._trace;
+  intro.append(meta('Creative memory'),el('h1',state.mode==='production'?'What carries forward?':'Separate history'));
+  if (state.mode==='production') {
+    intro.append(note('Switching off opens a clean temporary reel. Work already seen cannot be unseen. Previous records stay saved. Other open sessions and workers will need to reconnect.'),
+      row(button('Switch off and start fresh',()=>{if(confirm('Invalidate open sessions and start with no history?')) send('private',{},'Memory off. Your previous reel remains saved.');})));
+  } else intro.append(note('Only this isolated branch is available. It does not update production history.'));
+  if (trace?.without_rules && trace.with_rules) {
+    intro.append(el('h2','Why this order?'),note('Before preferences · '+trace.without_rules.join(' → ')),
+      note('With preferences · '+trace.with_rules.join(' → ')));
+    if (trace.trial?.used) intro.append(note(trace.trial.reason+' '+trace.trial.order.join(' → ')));
+    const rules=Object.keys(trace.rules||{});
+    intro.append(el('p',rules.length?'Applied preferences · '+rules.join(', '):'No explicit preference applied.'));
+  }
+  content.append(intro);
+  for (const h of state.hypotheses) {
+    const a=el('article');
+    a.append(meta(h.kind+' / '+h.status),el('h3',[h.key,h.value].filter(Boolean).join(' · ') || 'Recorded choice'),note(h.reason));
+    if (h.kind==='inferred') {
+      a.append(note(h.supporting_briefs+' supporting briefs · '+h.conflicting_briefs+' conflicting briefs'),el('p',h.shadow.reason));
+      if (h.shadow.changed) a.append(note('Possible trial order · '+h.shadow.with.join(' → ')));
+      const actions=row();
+      if (h.trial.state) a.append(note('Trial · '+h.trial.state+' · '+h.trial.briefs+' briefs · '+h.trial.changed+' changed orders'));
+      for (const decision of ['trial','retire','decline']) {
+        if (decision==='trial' && (!h.trial_eligible || h.trial.state==='active')) continue;
+        if (decision==='retire' && h.trial.state!=='active') continue;
+        if (decision==='decline' && h.trial.state==='active') continue;
+        actions.append(button({trial:'Try in this series',retire:'Retire',decline:'Decline'}[decision],
+          ()=>send('control',{id:h.id,decision})));
+      }
+      a.append(actions);
+    }
+    content.append(a);
+  }
+  const f=form(()=>send('feedback',{key:$('key').value,value:$('value').value,reason:$('reason').value,
+    scope:$('reach').value,avoid:$('avoid').value==='avoid'}));
+  f.append(box('editor',field('Aspect, such as pace','key'),field('Preference, such as slower','value')),
+    field('Why does this matter?','reason','',2),box('editor',select('Apply to','reach',[['reel','Just this reel'],['series','This series'],['creator','All my series']]),
+      select('Instruction','avoid',[['prefer','Prefer'],['avoid','Avoid']])) ,row(submit('Save preference')));
+  const area=el('section');
+  area.append(el('h2','Correct a preference'),f);
+  if (state.memory.length) area.append(el('h3','Responses on this reel'));
+  for (const item of state.memory) {
+    const d=item.data;
+    area.append(box('row spread',el('p',[item.kind,d.action,d.title,d.key,d.value,d.scope].filter(Boolean).join(' · ')),
+      button('Forget',()=>{if(confirm('Remove this response from history? This cannot be undone.')) send('forget',{event:item.id});})));
+  }
+  content.append(area);
+}
+function studies() {
+  content.append(box('stack',meta('Optional research'),el('h1','Whose Taste?'),
+    note('Compare directions before and after a recommendation. Your study choices stay separate from creative memory and never approve a film.'),
+    el('p','Ask the study host for a private participant link. Open it in a separate browser profile. Keep this creator workspace private.'),
+    details('For the host',note('Use the separate study procedure in references/study-session.md. Prepare a reviewed board and a study-only folder, then issue a distinct invitation for each participant.'))));
+}
+content.addEventListener('input',e=>{if(e.target.id!=='cut') dirty=true;});
+document.addEventListener('keydown',e=>{
+  if (!(e.metaKey||e.ctrlKey) || e.isComposing) return;
+  const f=e.target.closest('form');
+  if (f && (e.key==='Enter' || e.key.toLowerCase()==='s')) {
+    e.preventDefault();
+    const save=f.querySelector('[type=submit]');
+    if (save && !save.disabled) f.requestSubmit(save);
+  }
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
+send();
+</script>
+</body>
+</html>
