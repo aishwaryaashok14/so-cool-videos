@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reel-studio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Turn a brief into a storyboard and an approved reel. Compare story ideas, recall contextual preferences, carry taste profiles across projects and run blind creative studies."
 }
