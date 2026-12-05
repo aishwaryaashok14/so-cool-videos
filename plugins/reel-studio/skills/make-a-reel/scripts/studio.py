@@ -12,6 +12,9 @@ from urllib.parse import urlparse
 
 import creative_memory as memory
 import exploration
+import divergence
+import techniques
+import session
 from storyboard import render
 from footage import inspect_media, check, assemble
 
@@ -63,7 +66,8 @@ def fingerprint(obj):
 def compare(evidence):
     """Use one snapshot per reel/window. A median is descriptive, never a ranking weight."""
     groups = {}
-    for row in evidence:
+    snapshots = {(r["reel"], r["platform"], r["window"]):r for r in evidence}
+    for row in snapshots.values():
         metrics = row["metrics"]
         key = (row["platform"],row["window"],row["length_group"])
         group = groups.setdefault(key, {})
@@ -82,6 +86,23 @@ def compare(evidence):
     return result
 
 
+def editorial(plan):
+    """Authorise the chosen story. Keep layout, timing and unused pitches out."""
+    route = plan["directions"][0]
+    actions = [b["action"] for b in route["beats"]] if plan["mode"] in ("silent", "voice-free") else []
+    return session.digest(dict(route=route.get("id",route["title"]), title=plan.get("draft_for"),
+                               mode=plan["mode"], script=plan.get("script"), actions=actions,
+                               screen=[b.get("text") for b in route["beats"] if b.get("text")],
+                               copy=plan.get("screen_copy"), omit=plan.get("omit_captions",False),
+                               locks=plan.get("locks",{})))
+
+
+def needs_revision(choice, plan):
+    return choice["action"] in ("reworked", "own", "none") or (
+        choice["action"] == "picked" and choice.get("title") != plan.get("draft_for")) or (
+        choice["action"] == "rejected" and choice.get("title") == plan.get("draft_for"))
+
+
 class Studio:
     """One local database per workspace. Creator and series filter every query."""
     def __init__(self, root, creator, series, taste=None):
@@ -89,21 +110,27 @@ class Studio:
         self.imported = exploration.load_profile(taste, creator, series) if taste is not None else []
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.db = sqlite3.connect(root / "history.sqlite3", timeout=10)
-        self.db.execute("""CREATE TABLE IF NOT EXISTS events (
-          id INTEGER PRIMARY KEY, creator TEXT, series TEXT, reel TEXT,
-          kind TEXT, recorded TEXT, data TEXT)""")
-        self.db.execute("CREATE INDEX IF NOT EXISTS scope ON events(creator,series,reel,kind)")
+        self.root, self.mode, self.branch = root, "production", None
+        try:
+            self.workspace, self.epoch = session.migrate(root, self.db)
+        except Exception:
+            self.db.close()
+            raise
 
     def add(self, reel, kind, data):
         now = datetime.now(timezone.utc).isoformat()
-        with self.db:
-            return self.db.execute("INSERT INTO events VALUES(NULL,?,?,?,?,?,?)",
+        with session.transaction(self.db):
+            session.check_access(self)
+            event = self.db.execute("INSERT INTO events VALUES(NULL,?,?,?,?,?,?)",
                 (self.creator, self.series, reel, kind, now, serial(data))).lastrowid
+            self.db.execute("INSERT INTO formats VALUES(?,1)", (event,))
+            return event
 
     def events(self, reel=None):
-        sql = "SELECT id,series,reel,kind,recorded,data FROM events WHERE creator=?"
+        session.check_access(self)
+        sql = "SELECT id,series,reel,kind,recorded,data FROM events WHERE kind!='removed' AND creator=?"
         params = [self.creator]
-        if reel:
+        if reel is not None:
             sql += " AND series=? AND reel=?"
             params.extend([self.series, reel])
         for i, series, name, kind, stamp, data in self.db.execute(sql+" ORDER BY id", params):
@@ -120,7 +147,9 @@ class Studio:
             if same and kind == "reference":
                 techniques[d["url"]] = d
             elif same and kind == "outcome":
-                stats[row["reel"], d["platform"], d["window"]] = d
+                key=(row["reel"], d.get("cut"), d["platform"], d["window"])
+                stats.pop(key,None)
+                stats[key]=d
             elif same and kind == "board":
                 revisions[row["reel"]] = revisions.get(row["reel"],0)+1
                 best = d["directions"][0]
@@ -131,12 +160,12 @@ class Studio:
                     alternatives=[dict(title=r["title"], arc=r["arc"], why=r["why"]) for r in d["directions"][1:]],
                     discarded=d.get("discarded", []))
             elif same and kind in ("approve", "finish") and row["reel"] in cases:
-                cases[row["reel"]].update(status=kind, **{k:v for k,v in d.items() if k!="timeline"})
+                cases[row["reel"]].update(status=kind, **{k:v for k,v in d.items() if k not in ("status","timeline","source","instruction")})
         def related(items):
             ranked = sorted(reversed(list(items)), key=lambda x: len(tags(x["tags"]) & query), reverse=True)
             return [x for x in ranked if not query or query & tags(x["tags"])][:5]
         evidence = []
-        for (name, _, _), d in stats.items():
+        for (name, _, _, _), d in stats.items():
             if name in cases and (not query or query & tags(cases[name]["tags"])):
                 seconds = d["seconds"]
                 length = "up to 30s" if seconds<=30 else "31-60s" if seconds<=60 else "over 60s"
@@ -153,12 +182,13 @@ class Studio:
                 reviews.append(dict(url=ref["url"], action="Compare this technique against the same beat without it"))
             elif ref["status"] == "tested" and (date.today()-date.fromisoformat(ref["observed"])).days>=90:
                 reviews.append(dict(url=ref["url"], action="Recheck the original before citing current performance"))
-        recent = [r for r in events if r["series"] == self.series and r["reel"] == reel][-3:]
+        recent = [r for r in events if r["series"] == self.series and r["reel"] == reel
+                  and r["kind"] not in ("material","job")][-3:]
         return dict(**recalled, cases=selected, research_queue=reviews,
                     techniques=related(x for x in techniques.values() if x["status"] == "tested"),
                     candidates=related(x for x in techniques.values() if x["status"] == "candidate"),
                     outcomes=evidence[-10:], comparisons=compare(evidence),
-                    current=[{**e, "data":{k:v for k,v in e["data"].items() if k!="timeline"}}
+                    current=[{**e, "data":{k:v for k,v in e["data"].items() if k not in ("timeline","source")}}
                              for e in recent])
 
     def board(self, reel, plan, target):
@@ -214,11 +244,18 @@ class Studio:
                      rules={k: v["event"] for k,v in prefs.items()},
                      exceptions=[dict(event=p["event"], skipped=p["skipped"]) for p in recall["exceptions"]],
                      observations=[r["event"] for r in recall["observations"]])
+        if len(routes) > 1:
+            trace["divergence"] = divergence.compare(routes, plan.get("reviews"),
+                                                     attempt=plan.get("attempt",0))
         if contrasts:
             trace["contrasts"] = contrasts
         if self.imported:
             trace["portable"] = {str(e["id"]):e["data"] for e in self.imported
                                  if e["id"] in trace["rules"].values()}
+        _, trial = techniques.evaluate(self.events(),self.series,reel,dict(plan,_trace=trace))
+        trace["trial"]=trial
+        if trial["used"]:
+            ranked.sort(key=lambda d: trial["order"].index(d["title"]))
         plan = dict(plan, directions=sorted(ranked, key=lambda d: d["title"] != locked), _trace=trace)
         routes = plan["directions"]
         selected = routes[0]
@@ -242,14 +279,25 @@ class Studio:
 
     def observe(self, reel, data):
         kind = memory.observation(list(self.events(reel)), data)
-        return self.add(reel, kind, data)
+        with session.transaction(self.db):
+            recorded = self.add(reel, kind, data)
+            if kind=="decision":
+                techniques.close_conflicts(self,reel)
+                board = self.latest(reel,"board")
+                if needs_revision(data,board["data"]):
+                    self.add(reel,"request",dict(board=board["id"],decision=recorded))
+            return recorded
 
-    def feedback(self, reel, key, value, reason, scope="reel", avoid=False, when=()):
+    def feedback(self, reel, key, value, reason, scope="reel", avoid=False, when=(), cut=None):
         fields(dict(key=key, value=value, reason=reason), "key", "value", "reason")
         require(scope in ("creator", "series", "reel"), "Unknown preference scope")
         board = self.latest(reel, "board")
+        link = {"board":board["id"] if board else None}
+        if cut is not None:
+            finished = self.cut(reel,cut)
+            link = dict(cut=cut, board=finished["data"]["board"], digest=finished["data"]["digest"])
         return self.add(reel, "feedback", dict(key=key, value=value, reason=reason, scope=scope,
-                        avoid=avoid, when=memory.conditions(when), board=board["id"] if board else None))
+                        avoid=avoid, when=memory.conditions(when), **link))
 
     def latest(self, reel, kind):
         return next((e for e in reversed(list(self.events(reel))) if e["kind"] == kind), None)
@@ -262,17 +310,50 @@ class Studio:
             out.write(plan["script"])
         return dict(script=str(path),revision=fingerprint(plan))
 
-    def approve(self, reel, revision):
+    def cut(self, reel, cut):
+        result = next((e for e in self.events(reel) if e["id"]==cut and e["kind"]=="finish"),None)
+        require(result and type(cut) is int and result["data"].get("digest"), "Choose a verified cut on this reel")
+        return result
+
+    def approve(self, reel, revision, origin="cli", instruction="Approve current revision"):
+        with session.transaction(self.db):
+            return self._approve(reel,revision,origin,instruction)
+
+    def _approve(self,reel,revision,origin,instruction):
+        brief = self.latest(reel,"brief")
+        require(not brief or brief["data"]["limit"]=="film","This request stops before production")
         last = self.latest(reel, "board")
         require(last and fingerprint(last["data"]) == revision, "The draft has changed. Check the latest version.")
         p = last["data"]
         require(p.get("draft_for"), "A direction alone cannot be approved as a script")
-        return self.add(reel,"approve",dict(revision=revision,title=p["draft_for"],mode=p["mode"]))
+        fields(dict(instruction=instruction),"instruction")
+        for event in self.events(reel):
+            if event["id"] > last["id"]:
+                require(event["kind"] not in ("request","cancel") and not (
+                    event["kind"]=="decision" and needs_revision(event["data"], p)),
+                    "Revise this draft before approval")
+        return self.add(reel,"approve",dict(revision=revision,title=p["draft_for"],mode=p["mode"],
+                        subject=editorial(p),board=last["id"],origin=origin,instruction=instruction))
 
     def approved(self, reel):
         last, approval = self.latest(reel, "board"), self.latest(reel, "approve")
-        require(approval and last and fingerprint(last["data"]) == approval["data"]["revision"],
-                "No approval recorded for the current draft")
+        brief = self.latest(reel,"brief")
+        require(not brief or brief["data"]["limit"]=="film","This request stops before production")
+        error="No approval recorded for the current draft"
+        require(approval and last,error)
+        auth = approval["data"]
+        if "subject" in auth:
+            require(editorial(last["data"]) == auth["subject"],error)
+        else:
+            require(fingerprint(last["data"])==auth["revision"],error)
+        for event in self.events(reel):
+            if event["id"] <= approval["id"]:
+                continue
+            kind,data = event["kind"],event["data"]
+            require(kind not in ("request","cancel") and not (
+                kind=="decision" and needs_revision(data,last["data"])), error)
+            if kind=="board" and "subject" in auth:
+                require(editorial(data)==auth["subject"],error)
         return last["data"]
 
     def reference(self, reel, data):
@@ -286,12 +367,15 @@ class Studio:
             require(any(r["kind"]=="reference" and r["data"]["url"]==data["url"]
                         and r["data"]["status"]=="candidate" and r["series"]==self.series
                         for r in self.events()), "Record a candidate before testing")
+        techniques.validate_reference(self,data)
         return self.add(reel, "reference",data)
 
     def outcome(self, reel, data):
         fields(data,"platform","window","observed")
-        finished = self.latest(reel,"finish")
+        finished = self.cut(reel,data["cut"]) if "cut" in data else self.latest(reel,"finish")
         require(finished, "Link analytics to a finished reel")
+        if finished["data"].get("digest"):
+            data.update(cut=finished["id"],digest=finished["data"]["digest"],board=finished["data"]["board"])
         data["seconds"] = finished["data"]["seconds"]
         data["revision"] = finished["data"]["revision"]
         require(date.fromisoformat(data["observed"]) <= date.today(), "Future observation date")

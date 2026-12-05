@@ -98,7 +98,7 @@ def recall(events, series, reel, query, current, overrides=()):
                       shared_tags=matches, shared_context=shared,
                       brief=prior.get("brief"), context=dimensions(prior))
         if kind == "decision":
-            record["presentation"] = offers[d["presentation"]]
+            record["presentation"] = offers.get(d.get("presentation"))
             record["intent_source"] = prior.get("runtime", {}).get("intent_source")
         if kind == "decision" and d.get("title"):
             route = next(x for x in prior["directions"] if x["title"] == d["title"])
@@ -160,9 +160,9 @@ def observation(events, data):
     if not shown or type(data.get("presentation")) is not int or shown["id"] != data["presentation"]:
         raise ValueError("Link the decision to the latest presentation of this board")
     action = data.get("action")
-    if action not in ("picked", "rejected", "reworked", "own", "none"):
+    if action not in ("picked", "rejected", "reworked", "retained", "own", "none"):
         raise ValueError("Choose picked, rejected, reworked, own or none")
-    if action in ("picked", "rejected", "reworked"):
+    if action in ("picked", "rejected", "reworked", "retained"):
         if data.get("title") not in shown["data"]["offered"]:
             raise ValueError("The named direction was not offered")
     elif "title" in data:
@@ -185,18 +185,22 @@ def pilot(events, limit=10):
             existing.add(key)
             if "_trace" in data and len(sample) < limit:
                 sample[key] = dict(series=key[0], reel=key[1], boards=0, presentations=0,
-                                   decisions=0, finished=False, changed_order=False)
+                                   decisions=0, finished=False, changed_order=False, revised=False, stopped=None)
         if key not in sample:
             continue
         item = sample[key]
         if kind == "board":
             item["boards"] += 1
+            item["revised"] = item["boards"] > 1
             trace = data.get("_trace", {})
-            item["changed_order"] |= trace.get("with_rules") != trace.get("without_rules")
+            item["changed_order"] |= (trace.get("with_rules") != trace.get("without_rules") or
+                                      bool(trace.get("trial",{}).get("changed")))
         elif kind in ("presentation", "decision"):
             item[kind+"s"] += 1
+        elif kind == "cancel":
+            item["stopped"] = data.get("reason","Unspecified")
         elif kind == "finish":
             item["finished"] = True
     return dict(target=limit, started=len(sample), reels=list(sample.values()),
                 **{k: sum(bool(r[k]) for r in sample.values())
-                   for k in ("presentations", "decisions", "finished", "changed_order")})
+                   for k in ("presentations", "decisions", "finished", "changed_order", "revised", "stopped")})

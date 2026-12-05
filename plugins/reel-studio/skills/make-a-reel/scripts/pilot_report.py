@@ -19,10 +19,12 @@ def timeline(rows):
         if kind == "board":
             trace = d["_trace"]
             before, after = trace["without_rules"], trace["with_rules"]
-            change = "Same order" if before == after else "Order changed"
+            change = "Same order" if before == after and not trace.get("trial",{}).get("changed") else "Order changed"
             show = lambda seq: " → ".join(map(esc, seq))
             explanation = (f'<div>Before preferences · {show(before)}</div>'
                            f'<div>With preferences · {show(after)}</div>')
+            if trace.get("trial",{}).get("used"):
+                explanation += f'<div>With permission · {show(trace["trial"]["order"])}</div>'
             if d.get("chosen"):
                 explanation += f'<div>Creator selected · {esc(d["chosen"])}</div>'
             if d.get("discarded"):
@@ -36,8 +38,10 @@ def timeline(rows):
                          +f'</div><div>Recommendation shown · {label}</div></li>')
         elif kind == "decision":
             action = {"own":"Proposed another idea", "none":"Declined all", "picked":"Picked",
-                      "rejected":"Rejected", "reworked":"Reworked"}[d["action"]]
+                      "rejected":"Rejected", "reworked":"Reworked", "retained":"Retained"}[d["action"]]
             parts.append(f'<li><strong>{action}</strong> {esc(d.get("title",""))}</li>')
+        elif kind == "cancel":
+            parts.append("<li>Stopped by creator</li>")
         elif kind in ("approve", "finish"):
             parts.append("<li>"+("Script approved" if kind == "approve" else "Export checked")+"</li>")
     return "<ul>"+"".join(parts)+"</ul>"
