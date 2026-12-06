@@ -175,7 +175,7 @@ function discard() {
 }
 async function send(action='status', fields={}, message='Saved locally.') {
   if (busy) return;
-  if (dirty && !['edit','start','finish','feedback','independent','request','decide','present'].includes(action) && !discard()) return;
+  if (dirty && !['edit','start','finish','feedback','independent','request','decide','reflect','present'].includes(action) && !discard()) return;
   busy = true;
   content.setAttribute('aria-busy','true');
   try {
@@ -208,6 +208,12 @@ function paint() {
     if (page === name) b.setAttribute('aria-current','page');
     nav.append(b);
   }
+  if (state.can_research) nav.append(button('Research',()=>{
+    if (busy || !discard()) return;
+    dirty=false;
+    sessionStorage.setItem('research-version',state.version);
+    location.assign('/research');
+  },'link'));
   if (state.reel) nav.append(button('+ New reel', () => send('new',{},'Previous reel saved.')));
   $('scope').textContent = [state.mode.toUpperCase(),state.reel,state.revision].filter(Boolean).join('  /  ');
   content.replaceChildren();
@@ -290,6 +296,7 @@ function project() {
     return;
   }
   compare(p);
+  if (state.board) reflection();
   if (p.draft_for) editor(p);
   if (state.status==='draft') present();
 }
@@ -366,6 +373,25 @@ function editor(p) {
   }
   content.append(section);
 }
+function reflection() {
+  const saved=state.memory.filter(m=>m.kind==='reflection' && m.data.board===state.board).at(-1);
+  const questions={recognition:'Does this feel like your work?',surprise:'Did an idea surprise you?',freedom:'Did you feel free to go another way?'};
+  const f=form(()=>{
+    const values={board:state.board};
+    for (const k of Object.keys(questions)) if ($(k).value) values[k]=Number($(k).value);
+    if (Object.keys(values).length>1) send('reflect',values,'Reflection saved for this board.');
+    else tell('Choose at least one response or leave the reflection unsaved.',true);
+  });
+  const answers=[['','Skip'],[1,'1 · Not at all'],[2,'2'],[3,'3'],[4,'4'],[5,'5 · Very much']];
+  const group=box('routes');
+  for (const [k,q] of Object.entries(questions)) {
+    const field=select(q,k,answers);
+    field.lastChild.value=saved?.data[k]||'';
+    group.append(field);
+  }
+  f.append(note('Optional and private. Your answers do not change the ranking or approve a film. The latest response on this board is used.'),group,row(submit('Save reflection')));
+  content.append(details(saved?'Review your reflection':'How did these options feel?',f));
+}
 function playback() {
   const area=el('section'), cuts=[...(state.review?[state.review]:[]),...state.cuts.slice().reverse()];
   const list=select('Version','cut',cuts.map((c,i)=>[i,c.id?'Finished cut '+c.id:'Awaiting review']));
@@ -439,7 +465,7 @@ function memory() {
   if (state.memory.length) area.append(el('h3','Responses on this reel'));
   for (const item of state.memory) {
     const d=item.data;
-    area.append(box('row spread',el('p',[item.kind,d.action,d.title,d.key,d.value,d.scope].filter(Boolean).join(' · ')),
+    area.append(box('row spread',el('p',[item.kind,d.action,d.title,d.key,d.value,d.scope,d.board && "Board "+d.board].filter(Boolean).join(' · ')),
       button('Forget',()=>{if(confirm('Remove this response from history? This cannot be undone.')) send('forget',{event:item.id});})));
   }
   content.append(area);

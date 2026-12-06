@@ -108,8 +108,15 @@ def capture(spec):
         first, last = anchor["lines"]
         properties["excerpt"] = "\n".join(lines[first-1:last])
     observations = [_observe(item, anchor) for item in spec.get("observations", [])]
-    return dict(base, status="available", digest=digest, anchor=anchor, properties=properties,
+    record=dict(base, status="available", digest=digest, anchor=anchor, properties=properties,
                 provenance="local", confidence=1.0, observations=observations)
+    if spec.get("measure") is True and kind in STILLS | CLIPS:
+        import visual
+        try:
+            record["visual"]=visual.selection(record)
+        except (ValueError,OSError):
+            record["visual"]={"unavailable":True}
+    return record
 
 
 def validate(record, use="reference", scope=None):

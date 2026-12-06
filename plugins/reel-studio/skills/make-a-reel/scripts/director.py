@@ -15,6 +15,7 @@ import takes
 import techniques
 import materials
 import divergence
+import research
 import shutil
 from studio import require, fields, fingerprint, needs_revision
 
@@ -74,7 +75,7 @@ def _snapshot(s,reel):
                   decision=choice["data"] if choice else None,
                   request=last.get("request",{}).get("data"), review=review,
                   job={k:job[k] for k in ("status","build")} if job else None,
-                  memory=[e for e in events if e["kind"] in ("decision","feedback")],
+                  memory=[e for e in events if e["kind"] in ("decision","feedback","reflection","edit")],
                   hypotheses=techniques.evaluate(s.events(),s.series,reel,plan)[0] if plan else [],
                   frozen=last.get("freeze",{}).get("data"),
                   cuts=[dict(id=e["id"], **{k:e["data"].get(k) for k in
@@ -105,7 +106,11 @@ def context(s,reel):
         frozen=s.latest(reel,"freeze")
         require(frozen,"Freeze this story before retrieving preferences")
         d=frozen["data"]
-        return s.context(reel,d.get("tags",[]),d.get("dimensions"),d.get("overrides",[]))
+        ctx=s.context(reel,d.get("tags",[]),d.get("dimensions"),d.get("overrides",[]))
+        dims=d.get("dimensions",{})
+        target=dict(tags=d.get("tags",[]),mode=dims.get("mode"),audience=dims.get("audience"),
+                    runtime={"intent":dims.get("intent")})
+        return dict(ctx,research=research.guidance(s,reel,target))
 
 
 def draft(s,reel,data,initial):
@@ -134,6 +139,7 @@ def draft(s,reel,data,initial):
     require(len({r["id"] for r in p["directions"]})==len(p["directions"]), "Duplicate route identity")
     require(p.get("draft_for") or initial["limit"]=="board","Attach the exact draft")
     index={r["id"]:r for r in jobs.records(s,reel)}
+    p["_sources"]=research.source_key(index.values())
     for route in p["directions"]:
         for beat in route["beats"]:
             if beat.get("clip") or beat.get("material"):
@@ -192,10 +198,12 @@ def change(s,reel,data,origin):
         first=p["directions"][0]
         fields(first,"opening","ending","why")
         require(len(first["beats"])>=3,"Include opening, turn and ending")
-        s.add(reel,"freeze",dict(direction=first,brief=p["brief"],tags=p["tags"],
-              dimensions=creative_memory.dimensions(p),overrides=p.get("overrides",[])))
+        for beat in first["beats"]:
+            fields(beat,"action")
+        s.add(reel,"freeze",research.freeze(p,initial,first,jobs.records(s,reel)))
         packets=exploration.assignments(s,reel,p)
-        return {"packets":{k:v for k,v in packets.items() if k!="contextual"}}
+        return {"packets":{k:v for k,v in packets.items() if k!="contextual"},
+                "research":research.guidance(s,reel,p)}
     elif action=="draft":
         return draft(s,reel,data,initial)
     elif action=="edit":
@@ -212,7 +220,22 @@ def change(s,reel,data,origin):
         route["opening"],route["ending"]=beats[0],beats[-1]
         p["chosen"]=p["draft_for"]=route["title"]
         p.pop("reviews",None)
-        return draft(s,reel,{"plan":p},initial)
+        changed_copy=p.get("script")!=board["data"].get("script")
+        changed_beats=[i+1 for i,(old,new) in enumerate(zip(board["data"]["directions"][0]["beats"],beats))
+                       if old["action"]!=new]
+        require(changed_copy or changed_beats,"Change the copy or a beat before saving")
+        result=draft(s,reel,{"plan":p},initial)
+        if "preview" in result:
+            s.add(reel,"edit",dict(board=board["id"],revision=s.latest(reel,"board")["id"],
+                                   script=changed_copy,beats=changed_beats,origin=origin))
+        return result
+    elif action=="reflect":
+        board=s.latest(reel,"board")
+        require(board and type(data.get("board")) is int and data["board"]==board["id"],"Choose the current board")
+        ratings={k:data[k] for k in ("recognition","surprise","freedom") if k in data}
+        require(ratings and all(type(v) is int and 1<=v<=5 for v in ratings.values()),
+                "Rate at least one question from 1 to 5")
+        s.add(reel,"reflection",dict(board=board["id"],**ratings))
     elif action=="request":
         fields(data,"words")
         s.add(reel,"request",dict(words=data["words"]))
@@ -307,6 +330,11 @@ def main():
         parser.error("Supply the private branch returned by start")
     s=session.open_studio(a.root,a.creator,a.series,a.mode,a.branch)
     try:
+        if a.action=="reading":
+            return research.reading(s,a.reel)
+        if a.action=="research":
+            data=research.report(s,a.reel)
+            return research.export(data,a.input) if a.input else data
         if a.action=="context":
             return context(s,a.reel)
         if a.action=="status":

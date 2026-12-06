@@ -10,6 +10,8 @@ Use [material selections](plugins/reel-studio/skills/make-a-reel/references/foot
 
 Keep [hypotheses and opt-in trials](plugins/reel-studio/skills/make-a-reel/references/learning.md) reversible. Inspect [visible differences](plugins/reel-studio/skills/make-a-reel/references/divergence.md). Separate [label influence](plugins/reel-studio/skills/make-a-reel/references/study-session.md) from [later unaided work](plugins/reel-studio/skills/make-a-reel/references/research-protocol.md). Use synthetic records only for testing and preserve unknowns.
 
+Use [creative research](plugins/reel-studio/skills/make-a-reel/references/creative-research.md) to prepare the current reading packet before recall. Save exact first copy when in scope. Distinguish a changed proposal from the original moving in the order. Compare offers and choices separately. Treat optional ratings and visual measurements as observations. Never infer causal influence from a dashboard or mix synthetic records with the pilot.
+
 ## Direct the story
 
 1. Use [directing](plugins/reel-studio/skills/make-a-reel/references/directing.md) to establish audience, intent, constraints and a concrete change the viewer can see. Inspect available material, check factual claims and label planned shots. Honor a named treatment.

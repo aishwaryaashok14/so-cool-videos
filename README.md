@@ -30,6 +30,18 @@ The rehearsal uses a fresh directory. It renders two eight-second silent movies,
 - [Creative memory](plugins/reel-studio/skills/make-a-reel/references/learning.md) shows the evidence for a possible preference and what it would change. A trial needs explicit permission, resolves eligible ties only and expires after three distinct eligible briefs. [Comparison checks](plugins/reel-studio/skills/make-a-reel/references/divergence.md) flag possible repeats for review.
 - [Consent and recommendation studies](plugins/reel-studio/skills/make-a-reel/references/study-session.md) and [later unaided work](plugins/reel-studio/skills/make-a-reel/references/research-protocol.md) have separate records. Neither a simulated result nor a shift in ranking demonstrates that creators became more individual.
 
+## Explore the research dashboard
+
+Open **Research** after the first reading. Compare the original idea with the first proposal and the latest edit. Check whether the same story simply moved in the ranking. See which options the creator actually saw, which they chose, and whether those choices or the offers themselves became more alike. Optional ratings record how familiar, surprising and freely chosen the work felt.
+
+Download [the interactive example](examples/Creative-Research.html) and open it in a browser. To rebuild the example using the scripts directory from above, choose a new filename.
+
+```sh
+python3 "$D/research_demo.py" Creative-Research.html
+```
+
+The example uses six city briefs and one locally rendered film. It exercises a deliberate change in the choices while the options stay varied. [How to read the dashboard](plugins/reel-studio/skills/make-a-reel/references/creative-research.md) covers local frame analysis, sample sizes, privacy and the limits of comparisons. A real study of influence or long-term creative change needs separate evidence.
+
 ## See two story briefs
 
 - [Why does bread rise?](examples/Compare-Directions.html) compares a breakfast mystery, a prediction and a trip inside a bubble. All nine frames are from the existing Paper Desk example. The alternatives are proposals.

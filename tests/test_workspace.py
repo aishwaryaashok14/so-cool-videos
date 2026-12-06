@@ -89,6 +89,33 @@ class Workspace(unittest.TestCase):
         with self.assertRaises(ValueError):
             session.version(s, current["reel"])
 
+    def test_research_requires_session_and_freeze_and_does_not_log_an_offer(self):
+        current=self.start()
+        reel=current["reel"]
+        code,headers,html=self.call(path="/research")
+        self.assertEqual(code,200)
+        self.assertIn("frame-ancestors 'none'",headers["Content-Security-Policy"])
+        self.assertNotIn(b"Why does bread rise?",html)
+        self.assertNotIn(b"innerHTML",html)
+        self.assertNotIn(b"@NONCE@",html)
+        self.assertEqual(self.call(dict(action="research"),Authorization="")[0],403)
+        self.api("research",version=current["version"],expected=400)
+        s=session.open_studio(self.root,"me","food")
+        self.addCleanup(s.db.close)
+        for action in ("freeze","draft"):
+            director.act(s,reel,dict(action=action,plan=idea()),session.version(s,reel))
+        d=self.api()
+        self.assertTrue(d["can_research"])
+        self.api("research",version=current["version"],expected=409)
+        self.api("reflect",version=d["version"],board=d["board"],recognition=True,expected=400)
+        saved=self.api("reflect",version=d["version"],board=d["board"],freedom=4)
+        report=self.api("research",version=saved["version"])
+        self.assertEqual(report["freedom"],dict(n=1,mean=4))
+        self.assertEqual(report["counts"]["shown"],0)
+        self.assertEqual(self.api()["version"],saved["version"])
+        self.assertNotIn(str(self.root),json.dumps(report))
+        self.assertIsNone(self.api()["presentation"])
+
     def test_chat_roundtrip_and_stale_approval(self):
         p = idea()
         reel = self.start()["reel"]

@@ -11,6 +11,7 @@ import production
 import render
 import session
 import takes
+import visual
 from studio import editorial, fields, fingerprint, require
 
 
@@ -158,5 +159,11 @@ def finish(s,reel,data):
     require(job["build"]==session.digest([job["approval"],editorial(plan),engine,plan["seconds"],scene]),
             "Source or renderer changed. Render again.")
     verified(plan,job)
-    return s.add(reel,"finish",dict(job,revision=fingerprint(plan),status="finished",subject=editorial(plan),
+    try:
+        measured=visual.cut(job)
+    except (OSError,ValueError):
+        # Optional diagnostics cannot convert a failed file check into a valid finish.
+        require(footage.digest_file(job["export"])==job["digest"],"Reviewed movie changed")
+        measured=None
+    return s.add(reel,"finish",dict(job,visual=measured,revision=fingerprint(plan),status="finished",subject=editorial(plan),
                  review=data["review"],lesson=data["lesson"],job=latest["id"]))

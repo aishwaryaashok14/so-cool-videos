@@ -82,7 +82,7 @@ def forget(s, reel, event):
         if type(event) is not int:
             raise ValueError("Choose an integer event ID")
         row=next((e for e in s.events(reel) if e["id"]==event),None)
-        if not row or row["kind"] not in ("feedback","decision","independent","retained"):
+        if not row or row["kind"] not in ("feedback","decision","independent","retained","reflection","edit"):
             raise ValueError("Choose a decision or feedback event on this reel")
         with (s.root/(s.workspace+".removed")).open("a") as log:
             import os

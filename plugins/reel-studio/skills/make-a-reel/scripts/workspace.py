@@ -16,9 +16,11 @@ import time
 import director
 import footage
 import session
+import research
 
 # Keep the browser away from host-only plans, provider settings, paths and job payloads.
 FIELDS = {
+    "research": "", "reflect": "board recognition surprise freedom",
     "status": "", "new": "", "private": "", "start": "brief memory limit constraints",
     "independent": "words", "present": "offered label", "decide": "choice words title",
     "edit": "script beats", "approve": "revision", "request": "words", "cancel": "",
@@ -39,7 +41,7 @@ def validate(data):
         elif k == "review":
             ok = isinstance(v, dict) and not v.keys() - {"muted", "audio"} and all(
                 isinstance(x, str) for x in v.values())
-        elif k in ("event", "cut"):
+        elif k in ("event", "cut", "board", "recognition", "surprise", "freedom"):
             ok = type(v) is int
         elif k in ("memory", "avoid"):
             ok = type(v) is bool
@@ -47,7 +49,7 @@ def validate(data):
             ok = isinstance(v, str) or (k == "label" and v is None)
         if not ok:
             raise ValueError("Invalid field type.")
-    if action != "status" and not data.get("version"):
+    if action not in ("status","research") and not data.get("version"):
         raise ValueError("Refresh to check the current version.")
     if action == "start" and ("memory" not in data or not data.get("brief", "").strip()):
         raise ValueError("Add a brief and choose whether to use memory.")
@@ -121,6 +123,7 @@ class Workspace(ThreadingHTTPServer):
 
     def project(self, snapshot):
         out = pick(snapshot, "reel version status mode branch board revision presentation task")
+        out["can_research"] = bool(snapshot.get("frozen"))
         out["offer"] = pick(snapshot.get("offer") or {}, "offered label")
         out["brief"] = pick(snapshot.get("brief") or {}, "brief limit constraints")
         out["plan"] = public_plan(snapshot.get("plan"))
@@ -128,8 +131,8 @@ class Workspace(ThreadingHTTPServer):
         out["request"] = pick(snapshot.get("request") or {}, "words")
         out["job"] = pick(snapshot.get("job") or {}, "status build outstanding pending")
         out["memory"] = [
-            dict(id=row["id"], kind=row["kind"], data=pick(row["data"], "action title key value scope avoid"))
-            for row in snapshot.get("memory", []) if row["kind"] in ("feedback", "decision", "independent")
+            dict(id=row["id"], kind=row["kind"], data=pick(row["data"], "action title key value scope avoid recognition surprise freedom board"))
+            for row in snapshot.get("memory", []) if row["kind"] in ("feedback", "decision", "independent", "edit", "reflection")
         ]
         out["hypotheses"] = []
         for row in snapshot.get("hypotheses", []):
@@ -177,6 +180,10 @@ class Workspace(ThreadingHTTPServer):
                 return self.project(current)
 
         with self.studio() as s:
+            if action == "research":
+                if expected != session.version(s,self.reel):
+                    raise ValueError("This project changed. Refresh the Reel tab first.")
+                return research.report(s,self.reel)
             if action in ("new", "private"):
                 with session.transaction(s.db):
                     if expected != session.version(s, self.reel):
@@ -296,9 +303,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return self.error(403, "Session unavailable. Reopen the local workspace.")
-        if self.path == "/":
+        if self.path in ("/", "/research"):
             nonce = secrets.token_urlsafe(20)
-            html = Path(__file__).with_suffix(".html").read_text().replace("@NONCE@", nonce)
+            html = (research.page(nonce=nonce) if self.path=="/research" else
+                    Path(__file__).with_suffix(".html").read_text().replace("@NONCE@", nonce))
             policy = (f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; "
                       "connect-src 'self'; media-src 'self'; frame-ancestors 'none'; "
                       "base-uri 'none'; form-action 'none'")
