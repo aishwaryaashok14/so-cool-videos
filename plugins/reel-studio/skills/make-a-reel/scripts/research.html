@@ -143,6 +143,17 @@ function visuals(){
   pair('Image detail · left / centre / right',m.detail?m.detail.join('% / ')+'%':'Uniform'),pair('Median '+m.timing,m.median_seconds==null?'—':m.median_seconds+' s'),pair('Caption cues',m.captions)),
   note('Approximate colours and brightness come from 48 × 48 samples. Detail measures contrast at edges. Image change includes both camera movement and edits. A single cut cannot establish a preference.'));
 }
+function versions(){
+ section(h('Versions of this reel'),note('Each group shares one creative specification. Imported model names are supplied by the editor. Ratings reflect the review of each cut. The same file counts once.'));
+ for(const group of report.executions){
+  const s=section(meta('Spec '+group.spec.slice(0,12)+' · '+group.cuts.length+' distinct cuts'));
+  for(const c of group.cuts){
+   s.append(box('rows entry',node('h3',c.model+' · Cut '+c.cut),note(c.origin+' · '+c.shots+' shots · '+c.seconds+' s of '+c.expected+' s planned'),
+    ...['story','look','pacing'].map(k=>pair(k[0].toUpperCase()+k.slice(1),c.fidelity[k]?c.fidelity[k]+' / 5':'Unrated')),
+    note('Mean image change · '+(c.change==null?'Unknown':c.change+'%')+' · Duplicate files excluded · '+c.duplicates.length)));
+  }
+ }
+}
 const tabs={'Overview':overview,'Story comparison':stories,'Visual choices':visuals};
 function paint(name){
  $('view').replaceChildren();$('nav').replaceChildren();
@@ -161,6 +172,7 @@ async function load(){
  }
  $('scope').textContent=[report.mode==='rehearsal'?'Synthetic rehearsal':report.mode,report.series,snapshot?'Snapshot':'Live workspace'].join(' / ');
  $('intro').textContent=report.mode==='rehearsal'?'Synthetic examples demonstrate the measures. No real creator or participant results are included.':'Compare what the agent proposed, what you chose and how those choices changed over time.';
+ if(report.executions?.length)tabs['Versions']=versions;
  caseIndex=Math.max(0,report.cases.findIndex(c=>c.reel===report.current));
  paint('Overview');
 }

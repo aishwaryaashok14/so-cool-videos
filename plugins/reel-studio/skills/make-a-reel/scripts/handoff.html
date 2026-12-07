@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production tools · Reel Studio</title>
+<style nonce="@NONCE@">
+:root{color-scheme:dark;--bg:#0b1916;--paper:#112823;--ink:#eff5ed;--dim:#b5c6bd;--line:#334d45;--lime:#c7fb81;--aqua:#82ded0}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+main,header{width:min(90vw,1180px);margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}header{border-bottom:1px solid var(--line);padding:20px 0}
+strong{font-size:21px;letter-spacing:-.04em}strong:before{display:inline-block;content:"";width:24px;height:20px;vertical-align:-2px;margin-right:11px;background:repeating-linear-gradient(90deg,var(--lime) 0 5px,transparent 5px 9px);transform:skew(8deg)}
+small{display:block;color:var(--aqua);font:12px/1.6 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+a,summary{color:var(--lime);text-underline-offset:4px;cursor:pointer}h1,h2,p{margin:0}h1,h2{font-weight:480;letter-spacing:-.05em;line-height:1.12}h1{font-size:clamp(43px,5vw,72px)}h2{font-size:clamp(26px,3vw,36px)}
+p{max-width:72ch;color:var(--dim)}section{padding:28px 0;display:grid;gap:17px;border-bottom:1px solid var(--line);min-width:0}
+button,select{border:1px solid #728b81;background:var(--bg);border-radius:6px;padding:10px 15px;font:inherit;color:var(--ink);max-width:100%;cursor:pointer}
+button.primary{background:var(--lime);color:#10271a;border-color:var(--lime);font-weight:550}button:hover,select:hover{border-color:var(--lime)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.shot{display:flex;flex-direction:column;gap:9px;text-align:left;padding:11px;border:1px solid var(--line);min-width:0}
+.shot[aria-pressed=true]{border-color:var(--lime);background:var(--paper)}.shot img{width:100%;height:clamp(120px,15vw,200px);object-fit:contain;background:#fff6df;border-radius:3px}
+.shot span{font-size:15px;line-height:1.39}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px}
+.box{background:var(--paper);padding:20px;min-width:0;display:grid;align-content:start;gap:13px}.info{display:grid;gap:13px;align-content:start;min-width:0}
+code,pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-width:0}
+details{padding:12px 0}summary{margin-bottom:8px}.track{display:flex;background:#385650;min-height:13px;gap:2px}.track i{background:var(--lime)}.track b{background:repeating-linear-gradient(128deg,#658e86 0 3px,#32594e 3px 7px)}
+a[hidden],[hidden]{display:none}footer{padding:24px 0 42px;color:var(--dim);font-size:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shot{padding:8px}.shot span{font-size:14px}.box{padding:15px}section{padding:20px 0}select{width:100%}}
+</style></head>
+<body>
+<header><strong>Reel Studio</strong><small id="mode">Production tools</small><a href="/" id="back" hidden>Return to reel</a></header>
+<main><section>
+<small id="label">Creative specification</small>
+<div class="row"><h1 id="title">Opening the storyboard…</h1><button id="save" hidden>Save creative specification</button></div>
+<p id="lead"></p><div id="strip" class="strip" aria-label="Storyboard"></div>
+<details><summary>What stays the same?</summary><div id="fixed" class="info"></div></details>
+</section>
+<section><div class="row"><h2>How the shot gets made</h2><select id="tool" aria-label="Production tool"></select></div>
+<div class="cols" id="result" aria-live="polite"></div>
+<details><summary>Compare all tools</summary><div id="options" class="info"></div></details>
+</section><section id="runs" hidden></section>
+<footer>Local planning only. No requests have been sent. Keep the full specification and edit instructions private. Check each visual prompt before sharing it.</footer>
+</main>
+<script nonce="@NONCE@">
+'use strict';
+const snapshot=@DATA@;
+const $=id=>document.getElementById(id);
+function el(tag,value,cls){const x=document.createElement(tag);if(value!=null)x.textContent=value;if(cls)x.className=cls;return x;}
+function download(value,name){
+ const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+ a.download=name+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const names={runway:'Runway Gen-4.5',veo:'Google Veo 3.1',generic:'Other model · manual',vector:'Local drawing',footage:'Local footage'};
+const sec=frames=>Number((frames/24).toFixed(3))+' s';
+let data,index=0;
+function render(){
+ const target=$('tool').value, pack=data.packets[target], row=pack.shots[index],request=row.request;
+ const spec=data.spec,shot=spec.shots[index];
+ [...$('strip').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ const left=el('div',null,'info'),right=el('div',null,'box');
+ left.append(el('small',row.shot+' / '+row.operation),el('h2',sec(row.use_frames)+' in the edit'),el('p',shot.action));
+ const trim=row.trim_tail_frames||0;
+ if(request){
+  const track=el('div',null,'track');
+  for(const [tag,frames] of [['i',row.use_frames],['b',trim]])if(frames){const part=el(tag);part.style.flexGrow=String(frames);track.append(part);}
+  left.append(track,el('p',sec(row.use_frames+trim)+' requested · '+sec(trim)+' trimmed from the end.'));
+ }
+ left.append(el('p',pack.requests+' model requests across the storyboard · '+sec(pack.extra_frames)+' unused in total.'));
+ const save=el('button','Save '+names[target]+' instructions','primary');
+ save.onclick=()=>download(pack,'shots-'+target);
+ left.append(save);
+ right.append(el('small',request?'Picture prompt':'Local instructions'));
+ const words=request?.body?.promptText||request?.body?.instances?.[0]?.prompt||request?.prompt;
+ right.append(el('pre',words||(row.operation==='retain source'?'Keep the selected frame and its original source.':row.action+'\n'+Object.values(row.cues).join('\n'))));
+ const raw=el('details');raw.append(el('summary',request?'View the request':'View shot data'),el('pre',JSON.stringify(request||row,null,2)));right.append(raw);
+ $('result').replaceChildren(left,right);
+}
+async function openPlan(){
+ data=snapshot;
+ if(!data){
+  $('back').hidden=false;
+  const res=await fetch('/api',{method:'POST',headers:{Authorization:'Bearer '+sessionStorage.getItem('studio'),'Content-Type':'application/json'},body:JSON.stringify({action:'handoff',target:'bundle',version:sessionStorage.getItem('handoff-version')})});
+  data=await res.json();if(!res.ok)throw new Error(data.error);
+ }
+ const s=data.spec, o=data.options;
+ $('mode').textContent=data.mode==='rehearsal'?'Synthetic rehearsal':'Private workspace';
+ $('label').textContent=['One storyboard',s.shots.length+' shots',sec(s.timing.frames),s.timing.aspect,s.sound.mode].join(' / ');
+ $('title').textContent=s.story.title;
+ $('lead').textContent=s.story.takeaway+(data.frames?' These frames come from the local drawing. Switch tools below to compare the instructions.':' Select a shot and switch tools to compare the instructions.');
+ $('save').hidden=false;$('save').onclick=()=>download(s,'creative-spec');
+ for(const [i,shot] of s.shots.entries()){
+  const b=el('button',null,'shot');b.append(el('small',shot.id+' · '+sec(shot.start)+' – '+sec(shot.end)));
+  if(data.frames){const img=el('img');img.src=data.frames[i];img.alt='';b.append(img);}
+  b.append(el('span',shot.action));b.onclick=()=>{index=i;render();};$('strip').append(b);
+ }
+ $('fixed').append(el('p',[s.story.audience,s.story.emotion,s.visual.treatment,s.timing.basis+' timing'].join(' · ')),el('p',s.visual.edit),
+  el('p',s.sound.script||'Wordless'),el('p',[...s.constraints,...s.visual.must,...s.visual.avoid.map(v=>'Exclude '+v)].join(' · ')),el('small','Spec '+s.id.slice(0,16)));
+ for(const r of o.options){
+  if(r.eligible)$('tool').add(new Option(names[r.target],r.target));
+  $('options').append(el('p',names[r.target]+' — '+(r.eligible?r.requests+' requests · '+sec(r.extra_frames)+' unused':r.reason)));
+ }
+ $('options').append(el('p','Suggested tool · '+names[o.suggested]+'. '+o.reason+' Timing alone cannot predict quality, access or price.'));
+ $('tool').value=o.suggested;$('tool').onchange=render;render();
+ if(data.results.length){
+  const runs=$('runs');runs.hidden=false;runs.append(el('h2','Reviewed versions'));
+  for(const g of data.results)for(const c of g.cuts)runs.append(el('p',c.model+' · '+c.origin+' · '+c.seconds+' s · '+c.shots+' shots · '+c.digest.slice(0,12)));
+  if(data.frames)runs.append(el('p','The local compositor reassembled the drawing as four clips. Both reviews were simulated. No external model was run.'));
+ }
+}
+openPlan().catch(e=>{$('title').textContent='Could not open this plan';$('lead').textContent=e.message;});
+</script></body></html>

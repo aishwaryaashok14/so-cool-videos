@@ -19,6 +19,8 @@ Use [creative research](plugins/reel-studio/skills/make-a-reel/references/creati
 3. Follow [the studio workflow](plugins/reel-studio/skills/make-a-reel/references/studio.md) before ranking. Check preferences, their evidence and exceptions, including how the order changes without preference adjustments. An explicit choice wins. For a regular draft, show a recommendation, why it fits, a visual comparison when useful, exact copy, runtime and beats. A requested blind study follows the separate procedure below.
 4. Read the reference for each selected treatment and the [writing standard](plugins/reel-studio/skills/make-a-reel/references/clear-professional-writing.md). The [Instagram library](plugins/reel-studio/skills/make-a-reel/references/instagram-explainer-styles.md) includes eight sourced formats. The project also supports footage-led documentary, Paper Desk, Plot Twist and Vox Paper Collage.
 
+For a model change, use [portable production](plugins/reel-studio/skills/make-a-reel/references/portable-production.md). Encode hard visual rules before approval. Use the same specification across adapters. Keep the full file private. Never infer upload or spending permission from a handoff. Recheck returned material digests and review model fidelity separately from creative preferences.
+
 ## Produce the approved version
 
 Wait for approval of the exact script or silent beat sheet before production. Use already approved material as supplied. Approval covers narration, animation, captions, mixing and export. Return changed spoken wording for approval. Keep performance notes separate from spoken text. Use ElevenLabs for new narration unless the creator specifies another source. Respect supplied audio, silent and voice-free modes.

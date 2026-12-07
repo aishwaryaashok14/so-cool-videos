@@ -1,0 +1,95 @@
+{
+  "format": "creative-spec/1",
+  "story": {
+    "title": "A little rain",
+    "opening": "A blue cloud drifts above a golden seed and a smiling clay pot.",
+    "arc": "Three sketches grow a garden",
+    "ending": "One big golden sunflower opens under the cloud. Hold on its smile.",
+    "emotion": "Anticipation, then delight",
+    "audience": "People who draw in notebook margins",
+    "takeaway": "A cloud, a seed and a pot grow a garden together.",
+    "intent": null,
+    "intent_source": "unknown"
+  },
+  "visual": {
+    "treatment": "Wordless animated ink doodles",
+    "edit": "Keep the page still. Follow the seed down, then the stem up.",
+    "traits": {
+      "primary": "doodles",
+      "pace": "playful",
+      "palette": "blue, clay and golden yellow",
+      "composition": "fixed overhead view"
+    },
+    "must": [
+      "Keep the pot in the lower centre and the cloud above it."
+    ],
+    "avoid": [
+      "photographic textures",
+      "lettering"
+    ],
+    "generation": "allowed"
+  },
+  "sound": {
+    "mode": "silent",
+    "script": "",
+    "omit_captions": false,
+    "screen_copy": null,
+    "lock": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "timing": {
+    "aspect": "9:16",
+    "fps": 24,
+    "frames": 192,
+    "basis": "planned"
+  },
+  "shots": [
+    {
+      "id": "s001",
+      "start": 0,
+      "end": 48,
+      "action": "A blue cloud drifts above a golden seed and a smiling clay pot.",
+      "cues": {
+        "camera": "Locked overhead view",
+        "continuity": "Same smiling terracotta pot, blue cloud, pale paper and black ink outlines."
+      },
+      "source": null
+    },
+    {
+      "id": "s002",
+      "start": 48,
+      "end": 96,
+      "action": "The seed tips over and bounces into the soil.",
+      "cues": {
+        "camera": "Locked overhead view",
+        "continuity": "Same smiling terracotta pot, blue cloud, pale paper and black ink outlines."
+      },
+      "source": null
+    },
+    {
+      "id": "s003",
+      "start": 96,
+      "end": 144,
+      "action": "The cloud showers the pot. A green shoot pushes up between the drops.",
+      "cues": {
+        "camera": "Locked overhead view",
+        "continuity": "Same smiling terracotta pot, blue cloud, pale paper and black ink outlines."
+      },
+      "source": null
+    },
+    {
+      "id": "s004",
+      "start": 144,
+      "end": 192,
+      "action": "One big golden sunflower opens under the cloud. Hold on its smile.",
+      "cues": {
+        "camera": "Locked overhead view",
+        "continuity": "Same smiling terracotta pot, blue cloud, pale paper and black ink outlines."
+      },
+      "source": null
+    }
+  ],
+  "constraints": [
+    "No audio stream."
+  ],
+  "id": "6eedb5ec5957dae40f4005efae285a7bd6ad013b4a79ff12bc2244c1177dfbee"
+}

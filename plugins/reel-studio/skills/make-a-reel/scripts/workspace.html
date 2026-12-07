@@ -275,6 +275,12 @@ function project() {
     row(button(state.mode==='production'?'Memory on':'Memory off',()=>navigate('Memory'),'link'),
       button('Refresh',()=>send()))),el('h1',state.brief.brief || state.reel));
   for (const item of state.brief.constraints || []) head.append(note(item));
+  if(p?.visual_policy){
+    const rules=p.visual_policy;
+    if(rules.generation==='forbidden')head.append(note('Use existing materials only. Video generation is disabled for the handoff.'));
+    for(const item of rules.must||[])head.append(note('Keep · '+item));
+    for(const item of rules.avoid||[])head.append(note('Exclude · '+item));
+  }
   if (state.request.words && state.status==='awaiting_revision') head.append(el('p',state.request.words));
   if (state.task) head.append(el('p',state.status==='awaiting_revision' ? 'Your changes are saved. Resume in chat for the next version.' : 'Your brief is saved. Resume in chat to develop the directions, then refresh this page.','callout'));
   if (state.status==='approved') head.append(note('Your director can now produce this exact version. Resume in chat to start the render.'));
@@ -283,6 +289,12 @@ function project() {
   if (['rendering','queued','review','approved','awaiting_host','awaiting_draft','awaiting_revision'].includes(state.status) ||
       ['queued','rendering'].includes(state.job.status) || (state.mode==='temporary' && state.status==='finished')) head.append(row(button('Cancel work',()=> {
     if (confirm(state.mode==='temporary' ? 'Delete this temporary branch, including all its cuts? Keep a copy of any deliverable first.' : 'Stop local work on this reel? Earlier cuts will remain available.')) send('cancel',{},'Cancellation recorded.');
+  })));
+  if (['approved','review','finished'].includes(state.status)) head.append(row(button('Compare production tools',()=>{
+    if (busy || !discard()) return;
+    dirty=false;
+    sessionStorage.setItem('handoff-version',state.version);
+    location.assign('/handoff');
   })));
   head.append(resume());
   content.append(head);
@@ -401,11 +413,20 @@ function playback() {
   const review=form(()=>{
     const data={muted:$('muted').value};
     if ($('audio')) data.audio=$('audio').value;
-    send('finish',{digest:state.review.digest,review:data,lesson:$('lesson').value},'Review saved with this cut.');
+    const fidelity={};
+    for(const k of ['story','look','pacing']) if ($('fit-'+k)?.value) fidelity[k]=Number($('fit-'+k).value);
+    send('finish',{digest:state.review.digest,review:data,lesson:$('lesson').value,fidelity},'Review saved with this cut.');
   });
   if (state.review) {
     review.append(field('What reads with the sound muted?','muted','',2));
     if (state.plan.mode!=='silent') review.append(field('How do the sound and timing work?','audio','',2));
+    if(state.review.execution){
+      const fields=box('stack');
+      for(const [key,name] of [['story','Story'],['look','Visual direction'],['pacing','Timing']]){
+        fields.append(select(name,'fit-'+key,[['','Unrated'],[1,'1 · Far off'],[2,'2'],[3,'3'],[4,'4'],[5,'5 · Faithful']]));
+      }
+      review.append(details('How closely did the cut follow the plan?',note('Optional ratings for this cut. Each is scored out of five.'),fields));
+    }
     review.append(field('Lesson for this reel','lesson','',2),row(submit('Finish reviewed cut')));
     info.append(review);
   }

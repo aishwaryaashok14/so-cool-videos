@@ -14,6 +14,10 @@ For a user installation, set `scripts="$HOME/.agents/skills/make-a-reel/scripts"
 - **Production** needs POSIX file locking for jobs, FFmpeg with the `libx264` encoder and ffprobe for verification. Use a current FFmpeg build with `aac` for any sound track. If a tool is missing or limited, put the complete build on `PATH` and recheck. Keep the approved sound mode while resolving the issue.
 - **New narration** depends on a permitted voice and provider access. The status `configured_unverified` means the environment contains a nonblank `ELEVENLABS_API_KEY`. Jobs use the approved `locks.voice_id` and `locks.model`. The optional `ELEVENLABS_VOICE_ID` default belongs to the standalone helper. The report checks its presence separately. Access, quota, voice identity and live synthesis remain untested. Keep approved copy ready if the connection is missing. Reconcile an uncertain request before retrying. Silent, voice-free and supplied edits need no synthesis account.
 
+## Video model handoffs
+
+[Portable production](portable-production.md) prepares offline instructions for Runway Gen-4.5, Veo 3.1, a manual tool and the two local production paths. External access and generation are separate.
+
 ## Choose a feasible treatment
 
 The host writes the direction and shot plan. A board shows planned actions or stills extracted from permitted clips. The render column describes what the installed code can do **after approval**, once the host supplies a scene. A successful prerequisite check covers basic local tools for a silent export. Check AAC separately for sound. It cannot verify source permissions, timing, a finished movie or playback.

@@ -11,6 +11,7 @@ import sys
 from urllib.parse import urlparse
 
 import creative_memory as memory
+import creative_spec
 import exploration
 import divergence
 import techniques
@@ -90,11 +91,14 @@ def editorial(plan):
     """Authorise the chosen story. Keep layout, timing and unused pitches out."""
     route = plan["directions"][0]
     actions = [b["action"] for b in route["beats"]] if plan["mode"] in ("silent", "voice-free") else []
-    return session.digest(dict(route=route.get("id",route["title"]), title=plan.get("draft_for"),
+    subject = dict(route=route.get("id",route["title"]), title=plan.get("draft_for"),
                                mode=plan["mode"], script=plan.get("script"), actions=actions,
                                screen=[b.get("text") for b in route["beats"] if b.get("text")],
                                copy=plan.get("screen_copy"), omit=plan.get("omit_captions",False),
-                               locks=plan.get("locks",{})))
+                               locks=plan.get("locks",{}))
+    if "visual_policy" in plan:
+        subject["visual_policy"]=plan["visual_policy"]
+    return session.digest(subject)
 
 
 def needs_revision(choice, plan):
@@ -196,6 +200,7 @@ class Studio:
         require(plan["mode"] in MODES, f"Choose one of {MODES}")
         require(tags(plan["tags"]), "Add at least one story tag")
         memory.validate_plan(plan)
+        creative_spec.check_policy(plan.get("visual_policy",{}))
         recall = self.context(reel, plan["tags"], memory.dimensions(plan), plan.get("overrides", []))
         prefs = recall["preferences"]
         routes = plan["directions"]

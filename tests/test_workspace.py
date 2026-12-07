@@ -116,6 +116,38 @@ class Workspace(unittest.TestCase):
         self.assertNotIn(str(self.root),json.dumps(report))
         self.assertIsNone(self.api()["presentation"])
 
+    def test_model_handoff_is_local_approved_scoped_and_read_only(self):
+        from render import demo_plan
+        p=demo_plan()
+        current=self.start(brief=p["brief"])
+        reel=current["reel"]
+        code,headers,body=self.call(path="/handoff")
+        self.assertEqual(code,200)
+        self.assertNotIn(b"@DATA@",body)
+        self.assertNotIn(b"innerHTML",body)
+        self.assertIn("connect-src 'self'",headers["Content-Security-Policy"])
+        self.assertNotIn(p["brief"].encode(),body)
+        self.assertEqual(self.call(dict(action="handoff",target="spec"),Authorization="")[0],403)
+        self.api("handoff",target="bundle",version=current["version"],expected=400)
+        s=session.open_studio(self.root,"me","food")
+        self.addCleanup(s.db.close)
+        p["locks"]=dict(local_path="/private/studio",voice_id="private_voice")
+        p["visual_policy"]=dict(must=["Preserve the pot."],avoid=["Dish"])
+        for action in ("freeze","draft"):
+            director.act(s,reel,dict(action=action,plan=p),session.version(s,reel))
+        d=self.api()
+        self.assertEqual(d["plan"]["visual_policy"],p["visual_policy"])
+        self.api("handoff",version=d["version"],target="runway",expected=400)
+        a=self.api("approve",revision=d["revision"],version=d["version"])
+        self.api("handoff",version=d["version"],target="spec",expected=409)
+        bundle=self.api("handoff",version=a["version"],target="bundle")
+        self.assertEqual(bundle["spec"]["id"],bundle["packets"]["veo"]["spec"])
+        self.assertNotIn("private_voice",json.dumps(bundle))
+        self.assertNotIn("/private/studio",json.dumps(bundle))
+        self.assertEqual(self.api()["version"],a["version"])
+        self.api("handoff",version=a["version"],target="submit",expected=400)
+        self.assertEqual(self.api()["status"],"approved")
+
     def test_chat_roundtrip_and_stale_approval(self):
         p = idea()
         reel = self.start()["reel"]

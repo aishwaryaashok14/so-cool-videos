@@ -9,6 +9,7 @@ Use [the end-to-end workflow](#direct-a-reel-from-one-sentence) for each new pro
 ## Choose the workflow
 
 - **Story or edit.** Follow [directing](#direct-a-story-from-a-brief) and the [private studio workflow](#use-the-private-studio). A one-line brief is enough. Inspect accessible material, verify claims and use the current audience, intention, language, duration and constraints. The agent handles the research, creative choices and preview. Honor a named style, exact approved copy or a request limited to one step.
+- **Production tools.** Use [portable production](#take-one-story-across-production-tools) to preserve the chosen story across models. Translate visual constraints before approval, keep personal history and sound local, and compare returned cuts only under the same specification. Preparing requests never submits them.
 - **Creative memory.** Use [the decision record](#use-the-private-studio) to recall choices, scope a correction or review the first ten new reels with `pilot`. For a portable profile, follow [the taste profile instructions](#explore-creative-range). Export only when asked. Keep creator and series separate, apply a supplied profile only for the requested work and respect requests to skip memory.
 - **Creative research.** Follow [the research workflow](#review-creative-decisions-over-time) to save the first reading, compare the draft and ranking, review visual evidence and track the range of offers and choices. Keep personal reports private and reflections optional.
 - **Whose Taste?** For a requested blind study or benchmark, follow [the study procedure](#explore-creative-range). Keep the ranked board private until after the blind choice. Use written storyboards by default or silent previews from permitted footage for a motion study. A study request authorises the requested comparison only. Keep trial exports and independent reviews separate from production history. Report how many responses were available and distinguish self-ratings, blinded attribution and changes in choice.
@@ -115,6 +116,8 @@ direct --version "$NEXT" --op proposal-1 after-hours draft proposal.json
 
 ### Make and review the film
 
+When changing video tools, follow [portable production](#take-one-story-across-production-tools). Include visual rules and planned shot timings in the draft. After approval use spec, options and adapt for a handoff. Return the clips to this same project.
+
 Run `render` with `{"scene": ...}` only on the approved project. Choose a supported path in the [capability matrix](#check-what-this-installation-can-produce).
 
 - For a wordless drawing, use a 720 × 1280 canvas at 24 fps. Give the scene seconds, background as a six-digit hex colour, beats and back-to-front layers. Each beat has start, end, the exact approved action and requires, an array of active layer IDs. Beats cover the full duration with no gap. Each layer has id, start, end, keys and shapes. A key is [time, x, y, scale, degrees]. Use local coordinates with an oval [cx, cy, rx, ry] or polygon of point pairs and fill. A path of point pairs takes stroke and width. Keep the drawing inside safe margins. Use the timing and layer checks in scripts/render.py. The demonstration there is an installation fixture.
@@ -146,6 +149,7 @@ Open the printed link on the same machine. Treat the entire link as private. The
 - Give the host the resume command, then use Refresh after a handoff. The page waits for a host. It does not run a background model or spend narration credits. Refresh after a conflict to see the current version.
 - Compare directions and open the reasons. Choose, pass, reject all or write your own. The displayed order and recommendation are recorded separately from your response. Use the script and beat fields to revise the selected draft. Save edits before approving. A changed direction needs its own draft from the host.
 - Tab moves between controls. Use Enter or Space on a button. In a form, Control or Command plus Enter or S submits that form. Approval requires its own button.
+- Use **Compare production tools** after approval to inspect and save [per-shot model instructions](#take-one-story-across-production-tools). In the screening room you can rate a portable cut against its story, appearance and pacing. Compare finished versions in Research.
 - Review the exact version and any voice or recording settings. A narrated approval can authorise paid production by the host. The host performs production separately. Check each cut in the player. Record the muted review, an audio review for sound modes, and a lesson against the specific movie. Use the cut selector for an earlier version.
 - After the first reading, [Research](#review-creative-decisions-over-time) compares story proposals, visual characteristics and the range of offers and choices over time. Optional reflections on the reel ask about recognition, surprise and freedom to choose. Save or skip any question.
 - Memory shows the ranking with and without explicit preferences. Inspect evidence before a short trial. Retire a trial or remove a saved response when appropriate. Switching off starts a separate project and invalidates earlier sessions. Existing production records remain in their original project.
@@ -170,6 +174,10 @@ For a user installation, set `scripts="$HOME/.agents/skills/make-a-reel/scripts"
 - **Drafts** need a host agent for creative decisions. Python 3.10+ runs the local board and history tools. Without them, keep the draft in chat. Mark unfilmed shots as planned.
 - **Production** needs POSIX file locking for jobs, FFmpeg with the `libx264` encoder and ffprobe for verification. Use a current FFmpeg build with `aac` for any sound track. If a tool is missing or limited, put the complete build on `PATH` and recheck. Keep the approved sound mode while resolving the issue.
 - **New narration** depends on a permitted voice and provider access. The status `configured_unverified` means the environment contains a nonblank `ELEVENLABS_API_KEY`. Jobs use the approved `locks.voice_id` and `locks.model`. The optional `ELEVENLABS_VOICE_ID` default belongs to the standalone helper. The report checks its presence separately. Access, quota, voice identity and live synthesis remain untested. Keep approved copy ready if the connection is missing. Reconcile an uncertain request before retrying. Silent, voice-free and supplied edits need no synthesis account.
+
+### Video model handoffs
+
+[Portable production](#take-one-story-across-production-tools) prepares offline instructions for Runway Gen-4.5, Veo 3.1, a manual tool and the two local production paths. External access and generation are separate.
 
 ### Choose a feasible treatment
 
@@ -354,6 +362,69 @@ When real analytics arrive use {"platform":"instagram","window":"7d","observed":
 When a brief exposes an unfamiliar technique, a stale source, a recurring failure or a reference the user likes, look up relevant originals and process notes during research. Review the actual material when accessible. Log what was visible, what was only reported, a specific edit, its purpose and a failure condition. Never send a private brief or unreleased footage as a public query. Prefer an original with a concrete move over an engagement leaderboard. Refresh on these triggers or a direct research request. No daemon runs in the background.
 
 Run `studio reference closing-time ref.json` with url, observed (YYYY-MM-DD), tags (array), technique, use_when, limitation and status candidate. For a matching later brief, test the move against the same beat without it using existing material or an approved edit. Document "test" and "result" and re-submit with status tested if it helped. Retire failures with status retired. Only tested entries appear as reusable techniques. Candidate links remain research leads. Keep shared guide changes deliberate, with a repeatable example, reviewed evidence, and a new benchmark. Respect the dated Instagram research criteria for claims about formats.
+
+## Take one story across production tools
+
+Preserve the creative decisions before choosing a renderer. The creator can start with a sentence and leave this work to the host. After approval, open **Compare production tools** in the [workspace](#review-a-reel-in-the-local-workspace). Select a shot and switch between adapters. The specification and each set of instructions can be saved separately. No provider is contacted. Keep the complete files private.
+
+### Prepare the plan
+
+Use the [director](#direct-a-reel-from-one-sentence) for the brief, first reading, alternatives and approval. Preserve the approved words and identified recording. The specification covers the selected route, audience, intention and its source, takeaway, opening, arc, ending, emotion, treatment, editing direction, traits, sound, screen copy and constraints. The model receives only a visual prompt if the host later sends one. Personal learning stays in the creator's original series. [Portable preferences](#explore-creative-range) have a separate, reviewed export.
+
+- Give each beat one action. Optional text fields include camera, composition, movement, lighting, continuity, end_frame and text. Repeat character and location details where needed. Use numeric start and end seconds for every beat when pacing matters. Otherwise the compiler divides 24 fps frames evenly and labels timing as an estimate. Review the estimate before using it. Include 1–100 shots of at least three frames, covering at most five minutes in 9:16.
+- Use the plan's optional `visual_policy` object for model-facing rules. For example, `{"generation":"allowed","must":["Keep the blue door in view"],"avoid":["lettering"]}`. Set generation to `forbidden` for an existing-material-only request. Changing this policy changes approval. Translate relevant free-text restrictions into these fields before approval. General constraints stay in the local editing instructions. The software cannot interpret every restriction in prose.
+- A beat with a material ID pins an existing shot. Keep its selected frame, identity and permissions. The local studio validates it again on return. A reference-only image cannot serve as production footage. A change to a selection can require a fresh board.
+- Keep narration, typography and sound in the local edit. Any supplied take and timing data remain subject to the original locks. A digest identifies the locks without disclosing voice IDs or credentials. Review the visual wording for private details. Do not submit the full document or an unreviewed prompt to a provider.
+
+### Compile without spending credits
+
+The following commands use the director helper from the [shared workflow](#direct-a-reel-from-one-sentence) and an already approved reel. Use a new destination for each saved file. The two standalone Python modules creative_spec.py and adapters.py can recompile a saved specification without access to the studio, network or personal history.
+
+```sh
+direct after-hours options
+direct --out .reel-studio/story.json after-hours spec
+direct --out .reel-studio/runway.json after-hours adapt runway
+python3 "$D/adapters.py" .reel-studio/story.json veo --out .reel-studio/veo.json
+python3 "$D/adapters.py" .reel-studio/story.json generic
+```
+
+The versioned creative-spec/1 document has a SHA-256 ID over its canonical JSON content excluding id. A shot-requests/1 packet covers the spec ID, target, model, ordered shots, edit instructions and trimming. Both IDs detect stale work. Neither proves origin or grants production rights. Never accept an imported JSON file as approval. The director recompiles the packet from the live project before using returned media.
+
+| Target | What is prepared | Limits |
+| --- | --- | --- |
+| runway | [Gen-4.5 text to video](https://docs.dev.runwayml.com/api/) request body, endpoint and version header | [Portrait 720:1280](https://docs.dev.runwayml.com/assets/inputs/), 2–10 integer seconds, conservative 1,000 character limit |
+| veo | [Veo 3.1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate) model ID, operation and [parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelParams) | Portrait, 4, 6 or 8 seconds, audio generation off. Supply your own project and location when using a provider client. |
+| generic | One plain-language prompt and target duration per generated shot | Host must check the chosen tool's capabilities and record its model name and version on return |
+| vector | Timed action list for the local drawing renderer | Host supplies original shapes and animation. Wordless, silent, up to 90 seconds and 64 beats. |
+| footage | Local shot list | Use registered production clips and permitted ranges. No generation. |
+
+Auto suggests the compatible named model with the fewest unused frames, breaking ties alphabetically. Generic instructions are the fallback for unsupported lengths or prompt limits. Footage is suggested when generation is forbidden or all shots are pinned. No tool is chosen for its assumed aesthetics, price or availability. A longer generated shot is trimmed from the end. When the action would be lost, revise its timing before using that shot. No adapter truncates a long prompt or splits an action automatically.
+
+### Bring the result back
+
+1. Review the proposed requests, checking for sensitive details and source rights. External generation requires separately authorised provider access. Only the model-facing request body belongs in that call. The studio sends nothing and cannot verify which external model made a file.
+2. Register each returned clip on this reel through material with produce permission. Bind the returned digest and shot ID in order. Pass a render payload of the following form with one entry per shot. Use the actual packet hash. Add model inside execution only for generic returns. Use the model name and version, with no credentials or file paths.
+
+```json
+{
+  "scene": {
+    "execution": {"target":"runway","packet":"<packet hash>"},
+    "clips": [
+      {"shot":"s001","material":"first","digest":"<selected file hash>","in":0},
+      {"shot":"s002","material":"second","digest":"<selected file hash>","in":0},
+      {"shot":"s003","material":"last","digest":"<selected file hash>","in":0}
+    ]
+  }
+}
+```
+
+3. The compositor takes the specified frame count from each clip starting at in seconds, defaulting to zero. It drops incoming sound. Preserve any caption, take, bed or removal settings through the [compositor](#finish-a-footage-edit). Separate overlays on top of spoken captions require a dedicated finishing pass. For vector, add the execution object to an authored drawing scene. Match the storyboard actions and shot boundaries. Existing standard render calls without execution remain available and do not enter model comparisons.
+4. Check the file in the screening room and finish with the exact digest, review and lesson. Optionally enter story, look and pacing fidelity scores from 1 to 5 in the screening room or a top-level fidelity object. Review the intended emotion, continuity and timing yourself. An output duration check cannot assess meaning.
+5. Use `direct after-hours variations` or Research → Versions. Compare reviewed cuts only within the same specification ID. Identical file digests count once. Imported model labels are declared by the editor. Missing scores stay missing. These comparisons are descriptive. They cannot separate model influence from prompt wording, sampling and editing. Use separate consented studies to investigate influence.
+
+### Rehearse the handoff
+
+Run `python3 "$D/portable_demo.py" build/one-story` with a new directory. The synthetic example draws one eight-second animation, reassembles it as four clips, prepares the two provider packets and a manual packet, and saves an offline viewer. The two local cuts share the same source artwork. No external model output or real creator judgment is included.
 
 ## Review creative decisions over time
 

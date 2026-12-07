@@ -14,18 +14,19 @@ import threading
 import time
 
 import director
+import execution
 import footage
 import session
 import research
 
 # Keep the browser away from host-only plans, provider settings, paths and job payloads.
 FIELDS = {
-    "research": "", "reflect": "board recognition surprise freedom",
+    "handoff": "target", "research": "", "reflect": "board recognition surprise freedom",
     "status": "", "new": "", "private": "", "start": "brief memory limit constraints",
     "independent": "words", "present": "offered label", "decide": "choice words title",
     "edit": "script beats", "approve": "revision", "request": "words", "cancel": "",
     "feedback": "key value reason scope avoid cut", "forget": "event", "control": "id decision",
-    "finish": "digest review lesson",
+    "finish": "digest review lesson fidelity",
 }
 
 
@@ -38,6 +39,9 @@ def validate(data):
     for k, v in data.items():
         if k in ("offered", "beats", "constraints"):
             ok = isinstance(v, list) and all(isinstance(x, str) for x in v)
+        elif k == "fidelity":
+            execution.ratings({"fidelity":v})
+            ok = True
         elif k == "review":
             ok = isinstance(v, dict) and not v.keys() - {"muted", "audio"} and all(
                 isinstance(x, str) for x in v.values())
@@ -67,6 +71,8 @@ def public_plan(plan):
     result = pick(plan, "audience takeaway seconds mode script draft_for chosen")
     result["locks"] = pick(plan.get("locks",{}), "voice_id provider model take_number take alignment")
     result.update(pick(plan,"omit_captions screen_copy"))
+    if "visual_policy" in plan:
+        result["visual_policy"] = pick(plan["visual_policy"],"must avoid generation")
     result["_trace"] = pick(plan.get("_trace", {}), "without_rules with_rules rules")
     result["_trace"]["trial"] = pick(plan.get("_trace", {}).get("trial", {}), "reason changed order used")
     result["directions"] = []
@@ -143,6 +149,8 @@ class Workspace(ThreadingHTTPServer):
         out["cuts"], out["review"] = [], None
         for key, record in media_rows(snapshot):
             cut = pick(record, "id digest seconds revision")
+            if record.get("execution"):
+                cut["execution"]=pick(record["execution"],"target model origin")
             if record.get("digest") and record.get("export"):
                 cut["media"] = self.media_url(key, record)
             if key == "review":
@@ -180,10 +188,15 @@ class Workspace(ThreadingHTTPServer):
                 return self.project(current)
 
         with self.studio() as s:
-            if action == "research":
-                if expected != session.version(s,self.reel):
-                    raise ValueError("This project changed. Refresh the Reel tab first.")
-                return research.report(s,self.reel)
+            if action in ("research","handoff"):
+                with session.transaction(s.db):
+                    if expected != session.version(s,self.reel):
+                        raise ValueError("This project changed. Refresh the Reel tab first.")
+                    if action=="handoff":
+                        if data["target"]=="bundle":
+                            return execution.bundle(s,self.reel)
+                        return execution.project(s,self.reel,data["target"])
+                    return research.report(s,self.reel)
             if action in ("new", "private"):
                 with session.transaction(s.db):
                     if expected != session.version(s, self.reel):
@@ -303,10 +316,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return self.error(403, "Session unavailable. Reopen the local workspace.")
-        if self.path in ("/", "/research"):
+        if self.path in ("/", "/research", "/handoff"):
             nonce = secrets.token_urlsafe(20)
             html = (research.page(nonce=nonce) if self.path=="/research" else
-                    Path(__file__).with_suffix(".html").read_text().replace("@NONCE@", nonce))
+                    Path(__file__).with_name("handoff.html").read_text().replace("@NONCE@",nonce).replace("@DATA@","null")
+                    if self.path=="/handoff" else Path(__file__).with_suffix(".html").read_text().replace("@NONCE@", nonce))
             policy = (f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; "
                       "connect-src 'self'; media-src 'self'; frame-ancestors 'none'; "
                       "base-uri 'none'; form-action 'none'")

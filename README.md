@@ -30,6 +30,20 @@ The rehearsal uses a fresh directory. It renders two eight-second silent movies,
 - [Creative memory](plugins/reel-studio/skills/make-a-reel/references/learning.md) shows the evidence for a possible preference and what it would change. A trial needs explicit permission, resolves eligible ties only and expires after three distinct eligible briefs. [Comparison checks](plugins/reel-studio/skills/make-a-reel/references/divergence.md) flag possible repeats for review.
 - [Consent and recommendation studies](plugins/reel-studio/skills/make-a-reel/references/study-session.md) and [later unaided work](plugins/reel-studio/skills/make-a-reel/references/research-protocol.md) have separate records. Neither a simulated result nor a shift in ranking demonstrates that creators became more individual.
 
+## Use the same storyboard across video models
+
+[Open the interactive example](examples/One-Story.html) or inspect its [model-independent specification](examples/creative-spec.json). Download the HTML and open it locally. Select a shot, switch tools and compare the requested duration with the frames actually used in the edit.
+
+After approval, **Compare production tools** in the workspace prepares Runway Gen-4.5 and Google Veo 3.1 request bodies, generic shot prompts, or instructions for local drawing and footage editing. No credentials, upload or API purchase are involved. The host handles external generation separately. Return permitted clips to the same approved reel, then compare the reviewed cuts in Research → Versions. [Read the workflow and limitations](plugins/reel-studio/skills/make-a-reel/references/portable-production.md).
+
+```sh
+python3 "$D/adapters.py" examples/creative-spec.json options
+python3 "$D/adapters.py" examples/creative-spec.json veo
+python3 "$D/portable_demo.py" build/one-story
+```
+
+The rehearsal draws one eight-second animation and reassembles it as four clips using a second local renderer. Both use the same artwork. It demonstrates timing and material checks without running external models.
+
 ## Explore the research dashboard
 
 Open **Research** after the first reading. Compare the original idea with the first proposal and the latest edit. Check whether the same story simply moved in the ranking. See which options the creator actually saw, which they chose, and whether those choices or the offers themselves became more alike. Optional ratings record how familiar, surprising and freely chosen the work felt.

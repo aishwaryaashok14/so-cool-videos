@@ -1,6 +1,6 @@
 ---
 name: make-a-reel
-description: Direct a short video from a story brief, compare storyboards, edit supplied footage and produce an approved reel. Use for reel scripts, style selection, silent edits, narration, portable taste profiles, creative memory, Whose Taste blind comparisons and analysis of exported study sessions or independent reviews.
+description: Direct a short video from a story brief, compare storyboards, edit supplied footage and produce an approved reel. Use for reel scripts, style selection, silent edits, narration, model-independent story specifications, video model handoffs, portable taste profiles, creative memory, Whose Taste blind comparisons and analysis of exported study sessions or independent reviews.
 ---
 
 # Make a reel from any topic
@@ -14,6 +14,7 @@ Use [the end-to-end workflow](references/reel-loop.md) for each new project. Sta
 ## Choose the workflow
 
 - **Story or edit.** Follow [directing](references/directing.md) and the [private studio workflow](references/studio.md). A one-line brief is enough. Inspect accessible material, verify claims and use the current audience, intention, language, duration and constraints. The agent handles the research, creative choices and preview. Honor a named style, exact approved copy or a request limited to one step.
+- **Production tools.** Use [portable production](references/portable-production.md) to preserve the chosen story across models. Translate visual constraints before approval, keep personal history and sound local, and compare returned cuts only under the same specification. Preparing requests never submits them.
 - **Creative memory.** Use [the decision record](references/studio.md#record-the-decision) to recall choices, scope a correction or review the first ten new reels with `pilot`. For a portable profile, follow [the taste profile instructions](references/exploration.md#carry-a-reviewed-taste-profile). Export only when asked. Keep creator and series separate, apply a supplied profile only for the requested work and respect requests to skip memory.
 - **Creative research.** Follow [the research workflow](references/creative-research.md) to save the first reading, compare the draft and ranking, review visual evidence and track the range of offers and choices. Keep personal reports private and reflections optional.
 - **Whose Taste?** For a requested blind study or benchmark, follow [the study procedure](references/exploration.md#run-whose-taste). Keep the ranked board private until after the blind choice. Use written storyboards by default or silent previews from permitted footage for a motion study. A study request authorises the requested comparison only. Keep trial exports and independent reviews separate from production history. Report how many responses were available and distinguish self-ratings, blinded attribution and changes in choice.

@@ -7,6 +7,8 @@ import secrets
 import sqlite3
 import sys
 
+import adapters
+import execution
 import creative_memory
 import exploration
 import session
@@ -54,6 +56,8 @@ def _snapshot(s,reel):
         if job["status"]=="review":
             status="review"
             review={k:job[k] for k in ("export","digest","seconds","warnings","build")}
+            if len(job.get("engine",[]))==3:
+                review["execution"]=job["engine"][2]
             if last.get("finish",{}).get("data",{}).get("build")==job["build"]:
                 status="finished"
                 review=None
@@ -321,6 +325,7 @@ def main():
     parser.add_argument("--branch")
     parser.add_argument("--version")
     parser.add_argument("--op")
+    parser.add_argument("--out",type=Path,help="New private JSON file for a portable handoff")
     parser.add_argument("--limit",choices=["film","draft","board"],default="film")
     parser.add_argument("reel")
     parser.add_argument("action",nargs="?",default="status")
@@ -330,6 +335,16 @@ def main():
         parser.error("Supply the private branch returned by start")
     s=session.open_studio(a.root,a.creator,a.series,a.mode,a.branch)
     try:
+        if a.action in ("spec","adapt","options","variations"):
+            with session.transaction(s.db):
+                if a.action=="variations":
+                    result=execution.groups(s.events(a.reel))
+                else:
+                    target=(a.input or "auto") if a.action=="adapt" else a.action
+                    result=execution.project(s,a.reel,target)
+            return adapters.save(result,a.out)
+        if a.out:
+            parser.error("Use --out only with spec, adapt, options or variations")
         if a.action=="reading":
             return research.reading(s,a.reel)
         if a.action=="research":

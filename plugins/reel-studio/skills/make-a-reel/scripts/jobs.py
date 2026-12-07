@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 
+import execution
 import footage
 import materials
 import production
@@ -21,10 +22,15 @@ def records(s,reel):
 
 def bind(s,reel,plan,source):
     """Resolve material IDs to the latest permitted bytes before each use."""
-    scene=deepcopy(source)
+    extra=[]
+    if "execution" in source:
+        scene,provenance=execution.conform(s,reel,plan,source)
+        extra=[provenance]
+    else:
+        scene=deepcopy(source)
     if "shots" not in scene:
         render.validate(scene,plan)
-        return scene,["vector",render.VERSION]
+        return scene,["vector",render.VERSION,*extra]
     index={r["id"]:r for r in records(s,reel)}
     def selected(item):
         key=item.get("material")
@@ -55,7 +61,7 @@ def bind(s,reel,plan,source):
     if plan["mode"]=="narrated":
         scene["take"]=takes.resolve(s,reel,plan)
         scene["take"]["remove"]=scene.get("remove",[])
-    return scene,["footage",production.VERSION]
+    return scene,["footage",production.VERSION,*extra]
 
 
 @contextmanager
@@ -75,6 +81,9 @@ def verified(plan,receipt):
     require(footage.digest_file(receipt["export"])==receipt["digest"],"Reviewed movie changed")
     report=footage.check(plan,receipt["timeline"])
     require(not report["errors"]," ".join(report["errors"]))
+    if len(receipt.get("engine",[]))==3:
+        expected=receipt["engine"][2]["frames"]/24
+        require(abs(report["media"]["seconds"]-expected)<=1/24,"Movie differs from the portable timeline")
     return report
 
 
@@ -127,7 +136,7 @@ def perform(s,reel,data,expected,op):
                     current()
                     stage.rename(dest)
             receipt=json.loads((dest/"receipt.json").read_text())
-            require(receipt["build"]==build and receipt["export"]==str(dest/"film.mp4")==
+            require(receipt["build"]==build and receipt["engine"]==engine and receipt["export"]==str(dest/"film.mp4")==
                     receipt["timeline"]["export"] and receipt["source"]==data["scene"],"Invalid receipt")
             verified(plan,receipt)
             with session.transaction(s.db):
@@ -151,6 +160,8 @@ def finish(s,reel,data):
             "Review the current movie before finishing")
     require(not any(e["kind"]=="finish" and e["data"].get("build")==job["build"] for e in s.events(reel)),
             "Already finished")
+    scores=execution.ratings(data)
+    require(not scores or len(job["engine"])==3,"Use a portable rendering for a fidelity review")
     fields(data,"lesson")
     fields(data["review"],"muted")
     if plan["mode"]!="silent":
@@ -165,5 +176,6 @@ def finish(s,reel,data):
         # Optional diagnostics cannot convert a failed file check into a valid finish.
         require(footage.digest_file(job["export"])==job["digest"],"Reviewed movie changed")
         measured=None
-    return s.add(reel,"finish",dict(job,visual=measured,revision=fingerprint(plan),status="finished",subject=editorial(plan),
+    comparison=dict(execution=engine[2],fidelity=scores) if len(engine)==3 else {}
+    return s.add(reel,"finish",dict(job,**comparison,visual=measured,revision=fingerprint(plan),status="finished",subject=editorial(plan),
                  review=data["review"],lesson=data["lesson"],job=latest["id"]))

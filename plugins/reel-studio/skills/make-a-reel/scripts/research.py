@@ -7,6 +7,7 @@ import os
 from statistics import mean
 
 import creative_memory as memory
+import execution
 import materials
 import session
 import techniques
@@ -267,6 +268,7 @@ def project(events,series,reel,mode):
                 c["comparison"][side].pop("script",None)
                 c["comparison"][side].pop("beats",None)
     return dict(format="reel-research/1",mode=mode,series=series,current=reel,window=WINDOW,
+                executions=execution.groups(by_reel[reel]),
                 cases=cases,windows=metrics,styles=visual,patterns=patterns,
                 current_reading=compare(latest.get("freeze"),plan),
                 first_proposal=compare(latest.get("freeze"),first_board),

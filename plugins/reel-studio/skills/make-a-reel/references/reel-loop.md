@@ -35,6 +35,8 @@ direct --version "$NEXT" --op proposal-1 after-hours draft proposal.json
 
 ## Make and review the film
 
+When changing video tools, follow [portable production](portable-production.md). Include visual rules and planned shot timings in the draft. After approval use spec, options and adapt for a handoff. Return the clips to this same project.
+
 Run `render` with `{"scene": ...}` only on the approved project. Choose a supported path in the [capability matrix](capabilities.md).
 
 - For a wordless drawing, use a 720 × 1280 canvas at 24 fps. Give the scene seconds, background as a six-digit hex colour, beats and back-to-front layers. Each beat has start, end, the exact approved action and requires, an array of active layer IDs. Beats cover the full duration with no gap. Each layer has id, start, end, keys and shapes. A key is [time, x, y, scale, degrees]. Use local coordinates with an oval [cx, cy, rx, ry] or polygon of point pairs and fill. A path of point pairs takes stroke and width. Keep the drawing inside safe margins. Use the timing and layer checks in scripts/render.py. The demonstration there is an installation fixture.
