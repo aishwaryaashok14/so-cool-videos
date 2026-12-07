@@ -1,18 +1,50 @@
 # So Cool Videos
 
-Give Reel Studio a story, a question or a moment you filmed. The agent inspects your material, compares ways to tell the story and recommends a script for approval. Its private studio can remember why an edit worked, test when that preference should apply and show which ideas it would have ranked differently.
+**Can an AI learn your taste and still leave room for you to change it?**
 
-**[Try a blind comparison](examples/Whose-Taste.html)** · [Install Reel Studio](#install-reel-studio) · [See a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Read the complete guide](Reel-Styles.md)
+On a quiet landscape film, a creator asked the editor to restore the natural pauses. On a busy market film, the same creator asked for tighter cuts. What should an agent remember when it edits the third film?
 
-Download the HTML example and open it in a browser. It uses a fictional bus stop scene, runs offline and keeps your answers in the tab until you save them.
+**So Cool Videos** explores how working with AI changes creative judgment over time. We built **Reel Studio** to study that question through the everyday work of making short films. You bring a story. The agent studies the material, proposes different ways to tell it and recommends a cut. You decide what feels right, what to change and when to leave the past behind.
 
-[![Four frames from Why Bread Rises](productions/why-bread-rises/export-check.jpg)](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4)
+[Try a blind choice](examples/Whose-Taste.html) · [Explore six creative decisions](examples/Creative-Research.html) · [Compare production tools](examples/One-Story.html) · [Watch a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Install Reel Studio](#install-reel-studio)
 
-**[Watch Why Bread Rises](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4)** · [Follow the production step by step](productions/why-bread-rises/README.md) · [Watch the earlier AI-agent memory example](productions/ai-agent-memory/How-AI-Agents-Use-Memory.mp4). Use GitHub’s **Download raw file** button if the MP4 opens on a file page.
+Download any of the three HTML examples and open it locally. Each runs offline with sample material.
 
 ## Start with one sentence
 
-Open the project in an agent host and describe the story. For example, “A city looks different on my walk home after the market closes.” The agent writes the first interpretation before retrieving preferences. You can pick a route, reject every option, write your own ending or work without history. The host creates the draft and scene. The local interface can wait for that work and resume it across sessions.
+> A city looks different on my walk home after the market closes.
+
+One film follows a woman through the stalls. Shutters come down one by one. She walks back along the same street, now empty.
+
+Another stays close to the pavement. A vendor lifts a basket of limes. A child draws boxes around the chalk price underneath. A stone lands on the number, and a game of hopscotch begins.
+
+The first version lets you feel the quiet. The second asks who gets the street next. You can choose either, reject both or bring your own ending. You can start without picking a style or a video model.
+
+## What changes from one film to the next?
+
+- **The story gets a fresh reading.** The agent saves its first interpretation of the brief and available material before looking up preferences. With history enabled, it can then compare a familiar approach with a different point of view, structure or ending.
+- **Corrections keep their context.** A tighter edit can belong to one crowded market scene. A preference can carry further when there is evidence for it. You can inspect that evidence, try a change temporarily or skip history. Your current instructions take priority.
+- **The creative plan travels.** The approved story, timing, sound decisions and visual constraints live in one specification. Different tools receive the instructions they can use. Changing models can change the result. You can compare returned cuts against the same plan. Private taste history stays local unless you choose to export a reviewed profile.
+
+## Whose taste are we seeing?
+
+If six films end the same way, did the creator keep choosing that ending, or did the agent stop offering alternatives?
+
+Reel Studio keeps separate records of what the agent proposed, which options it showed you and how you responded. That distinction lets us ask five questions.
+
+| Research question | What we can inspect |
+| --- | --- |
+| How does the agent discover taste? | [Choices, rejections, rewrites and ideas you brought yourself](#creative-memory-and-exploration). |
+| When does a preference apply? | [The brief, footage and intent behind an edit](#how-an-edit-carries-forward), including exceptions. |
+| Is your taste evolving? | [Changes in the range of stories offered and chosen](#explore-the-research-dashboard) across a series. |
+| How much influence does a recommendation have? | [A blind choice and a second choice](#whose-taste), with the recommendation shown or withheld. |
+| Are different creators’ stories becoming more alike? | [A separate, voluntary study](plugins/reel-studio/skills/make-a-reel/references/research-protocol.md) comparing creators’ work before assistance and later, working independently. |
+
+The last question concerns **creative homogenisation**. One person repeating a favourite ending cannot answer it. The examples use fictional data to show how the studies work. Whether personalisation helps people develop more individual voices over time remains open.
+
+## Run Reel Studio locally
+
+Open the project in an agent host and describe the story. The host writes the draft and plans the scenes. The local workspace can wait for that work and resume across sessions. For production, you approve the exact script or silent sequence before the agent makes the reel. See the [complete guide](Reel-Styles.md) for the full workflow.
 
 From the repository root, run these separately. The workspace command prints a private loopback link and stays open while you work.
 
@@ -63,7 +95,7 @@ The example uses six city briefs and one locally rendered film. It exercises a d
 
 Open either downloaded HTML file locally. The comparison works offline. The reference links need an internet connection. Choose a direction or give feedback in chat. The agent handles the editorial work. The Python helper stores decisions, orders the agent's proposals and renders previews. It does not call a language model on its own.
 
-## How the next reel improves
+## How an edit carries forward
 
 1. Start from the story question. The [directing guide](plugins/reel-studio/skills/make-a-reel/references/directing.md) separates the narrative, emotion, edit and visual treatment. The agent can combine a footage-led documentary with an explanatory insert or choose another of the twelve supported treatments.
 2. Inspect accessible footage before drafting. Review timestamped frames, motion, sound and gaps. Compare the directions against evidence, available assets and creator preferences. Only the recommended route needs a full script.
@@ -143,17 +175,19 @@ See [the study protocol and review schema](plugins/reel-studio/skills/make-a-ree
 
 ## Install Reel Studio
 
-For this checkout, open the repository in Codex. The [agent instructions](AGENTS.md) point directly to the bundled workflow. To make the skill discoverable by name in another project, run the installer from this repository. It uses Python’s standard library and copies the skill, style and writing guides, studio commands, comparison template, evaluation tools and narration helper.
+The examples and commands above use the development branch in [pull request #1](https://github.com/aishwaryaashok14/so-cool-videos/pull/1). To try this version, use the checkout below.
+
+Open the repository in Codex. The [agent instructions](AGENTS.md) point directly to the bundled workflow. To make the skill discoverable by name in another project, run the installer from this repository. It uses Python’s standard library and copies the skill, style and writing guides, studio commands, comparison template, evaluation tools and narration helper.
 
 ```sh
-git clone https://github.com/aishwaryaashok14/so-cool-videos.git
+git clone --branch feat/reel-studio-end-to-end https://github.com/aishwaryaashok14/so-cool-videos.git
 cd so-cool-videos
 python3 install_skill.py --project /path/to/existing-project
 ```
 
-For a user-wide standalone installation, run `python3 install_skill.py --user` instead. The project destination is `.agents/skills/make-a-reel`; the user destination is `~/.agents/skills/make-a-reel`. After pulling updates, run `python3 install_skill.py --project /path/to/existing-project --upgrade` to refresh a standalone copy. Running the same install again verifies the existing copy. The installer preserves a different copy already at that path. Use `--upgrade` to explicitly replace an older Make a Reel installation while keeping a dated backup outside the skills directory.
+For a user-wide standalone installation, run `python3 install_skill.py --user` instead. Project installations go to `.agents/skills/make-a-reel` and user installations go to `~/.agents/skills/make-a-reel`. After pulling updates, run `python3 install_skill.py --project /path/to/existing-project --upgrade` to refresh a standalone copy. Running the same install again verifies the existing copy. The installer preserves a different copy already at that path. Use `--upgrade` to explicitly replace an older Make a Reel installation while keeping a dated backup outside the skills directory.
 
-For a **plugin installation**, register the repository as a marketplace, then select **Reel Studio** from **so-cool-videos** in the desktop plugin directory. The plugin and standalone installation expose the same workflow. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills) · [OpenAI plugin installation](https://developers.openai.com/plugins/build/plugins)
+For a **plugin installation** from the default branch, register the repository as a marketplace, then select **Reel Studio** from **so-cool-videos** in the desktop plugin directory. Use the branch checkout above for features still in review. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills) · [OpenAI plugin installation](https://developers.openai.com/plugins/build/plugins)
 
 ```sh
 codex plugin marketplace add aishwaryaashok14/so-cool-videos
@@ -183,6 +217,10 @@ For new narration, use the [approved take workflow](plugins/reel-studio/skills/m
 The original [bread rebuild](productions/why-bread-rises/README.md#rebuild-the-reel) uses its existing recording offline.
 
 ## Examples and source files
+
+[![Four frames from Why Bread Rises](productions/why-bread-rises/export-check.jpg)](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4)
+
+**[Watch Why Bread Rises](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4)** · [Follow the production step by step](productions/why-bread-rises/README.md) · [Watch the earlier AI-agent memory example](productions/ai-agent-memory/How-AI-Agents-Use-Memory.mp4). Use GitHub’s **Download raw file** button if the MP4 opens on a file page.
 
 - [Why Bread Rises](productions/why-bread-rises/README.md) includes the approved 130-word script, shot cues, cutout artwork, 53-second pre-narration edit, Roger take, word timings, paper sounds and 48.375-second final.
 - [How AI Agents Use Memory](productions/ai-agent-memory/README.md) preserves the earlier Paper Desk prototype, its Monday/Friday layout, original narration and editable source.

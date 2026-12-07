@@ -1,6 +1,8 @@
 # Working on So Cool Videos
 
-Use [Make a Reel](plugins/reel-studio/skills/make-a-reel/SKILL.md) for story briefs, editing, production, creative memory and research. A story idea alone is enough. The agent owns the editorial work. Follow the creator’s current instructions, including any limits on history, voice, sound or production.
+Reel Studio helps creators make short films and investigate how working with an agent changes their taste over time. Use [Make a Reel](plugins/reel-studio/skills/make-a-reel/SKILL.md) for story briefs, editing, production, creative memory and research. A sentence is enough to start. The agent does the editorial work and explains its recommendation. The creator can reject every option, supply a new idea or change direction.
+
+Protect that freedom throughout the edit. Give the current brief a first reading before recall. Treat a correction as evidence about its context. A familiar choice can be deliberate, and a surprising option still has to serve the story. Keep the approved creative decisions independent of the production tool. Follow the creator’s current instructions, including any limits on history, voice, sound or production.
 
 ## Use the shared project
 

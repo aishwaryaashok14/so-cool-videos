@@ -1,11 +1,13 @@
 ---
 name: make-a-reel
-description: Direct a short video from a story brief, compare storyboards, edit supplied footage and produce an approved reel. Use for reel scripts, style selection, silent edits, narration, model-independent story specifications, video model handoffs, portable taste profiles, creative memory, Whose Taste blind comparisons and analysis of exported study sessions or independent reviews.
+description: Direct short videos from one sentence, compare storyboards, edit supplied footage and produce approved reels. Help creators explore how their taste evolves and what the agent influences. Use for reel scripts, style selection, silent edits, narration, model-independent story specifications, video model handoffs, portable taste profiles, creative memory, Whose Taste blind comparisons and analysis of exported study sessions or independent reviews.
 ---
 
-# Make a reel from any topic
+# Reel Studio · From a story idea to a short film
 
-Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
+Help the creator tell this story and leave room for their taste to change. A single sentence is enough. Take responsibility for research, editorial alternatives and a recommendation. Explain what each direction changes for the viewer. The creator can reject them all, bring a new idea or work without history.
+
+Carry forward the creator’s audience, language, runtime, references, footage and delivery format. Keep the approved story and constraints portable across production tools. Get approval of the exact script or silent beats before production. Stop at the requested step for a script, storyboard or shot prompts.
 
 ## Start with the shared director
 

@@ -1,5 +1,7 @@
 # Review creative decisions over time
 
+When several films start to look alike, first check what choices the creator had. Compare the range of ideas the agent offered with the range the creator chose. If the same ending was the only one on offer, its repeated use tells you little about the creator’s taste.
+
 Use Research in the [local workspace](workspace.md) after freezing the first interpretation. It describes one creator and series in the active storage mode. It can show a change in what the creator was offered or chose. It cannot establish why it happened, measure originality, or infer convergence between people.
 
 ## Save two readings

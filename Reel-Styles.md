@@ -1,6 +1,8 @@
-# Make a reel from any topic
+# Reel Studio · From a story idea to a short film
 
-Use a topic as the brief. Carry forward the user's audience, language, runtime, references, footage and delivery format. This workflow has one script approval before production. It also supports requests limited to a script, storyboard or shot prompts.
+Help the creator tell this story and leave room for their taste to change. A single sentence is enough. Take responsibility for research, editorial alternatives and a recommendation. Explain what each direction changes for the viewer. The creator can reject them all, bring a new idea or work without history.
+
+Carry forward the creator’s audience, language, runtime, references, footage and delivery format. Keep the approved story and constraints portable across production tools. Get approval of the exact script or silent beats before production. Stop at the requested step for a script, storyboard or shot prompts.
 
 ## Start with the shared director
 
@@ -427,6 +429,8 @@ Auto suggests the compatible named model with the fewest unused frames, breaking
 Run `python3 "$D/portable_demo.py" build/one-story` with a new directory. The synthetic example draws one eight-second animation, reassembles it as four clips, prepares the two provider packets and a manual packet, and saves an offline viewer. The two local cuts share the same source artwork. No external model output or real creator judgment is included.
 
 ## Review creative decisions over time
+
+When several films start to look alike, first check what choices the creator had. Compare the range of ideas the agent offered with the range the creator chose. If the same ending was the only one on offer, its repeated use tells you little about the creator’s taste.
 
 Use Research in the [local workspace](#review-a-reel-in-the-local-workspace) after freezing the first interpretation. It describes one creator and series in the active storage mode. It can show a change in what the creator was offered or chose. It cannot establish why it happened, measure originality, or infer convergence between people.
 
