@@ -6,7 +6,15 @@ On a quiet landscape film, a creator asked the editor to restore the natural pau
 
 **So Cool Videos** explores how working with AI changes creative judgment over time. We built **Reel Studio** to study that question through the everyday work of making short films. You bring a story. The agent studies the material, proposes different ways to tell it and recommends a cut. You decide what feels right, what to change and when to leave the past behind.
 
-[Try a blind choice](examples/Whose-Taste.html) · [Explore six creative decisions](examples/Creative-Research.html) · [Compare production tools](examples/One-Story.html) · [Watch a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Install Reel Studio](#install-reel-studio)
+## Which cut would you keep?
+
+![Taste Lab shows a pottery student and two cuts of the same question. Only the size of the ₹500 price tag changes. The agent locks its pick, you choose blind, then you compare notes.](examples/Taste-Lab.gif)
+
+In this scene from *The Fourth Space*, someone says she’s learning pottery. Her friend immediately asks if she’ll sell what she makes. **How big should the price tag get for the joke to land?**
+
+[Taste Lab](plugins/reel-studio/skills/make-a-reel/references/taste-lab.md) lets you compare one editing decision at a time. In these two 24-second films, the tag changes size for 43 frames. The other 533 frames match exactly. The agent commits to a pick before you watch. You can choose either cut, both, neither or say you’re unsure. Then you compare reasons. A choice about this joke stays with this scene.
+
+[Try a fictional bus stop comparison](examples/Whose-Taste.html) · [Explore six creative decisions](examples/Creative-Research.html) · [Compare production tools](examples/One-Story.html) · [Watch a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Install Reel Studio](#install-reel-studio)
 
 Download any of the three HTML examples and open it locally. Each runs offline with sample material.
 
