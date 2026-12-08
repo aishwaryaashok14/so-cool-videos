@@ -17,6 +17,7 @@ For Paper Desk, specify the prop, point of contact, action and cue word. Keep th
 
 ## Protect memory and run studies
 
+- For [Taste Lab](plugins/reel-studio/skills/make-a-reel/references/taste-lab.md), compare two silent renders of the same scene. Verify the unchanged frames, keep the answer key private and save the blind choice separately from any response after the reveal.
 - Keep one private root per workspace and separate creator and series identities. Record the context, alternatives actually considered, options offered and explicit creator responses separately from production approval. Keep individual edits local unless a broader preference is supported. Preserve the difference between creator instructions and agent inferences.
 - Use `taste` only for a requested export. Review rule values before sharing. A supplied `--taste` file applies to the current command. Use `pilot` to review the first ten new reels across the selected creator’s series. Rehearse in an isolated root so tests stay out of that count.
 - For [Whose Taste?](plugins/reel-studio/skills/make-a-reel/references/exploration.md#run-whose-taste), withhold the recommendation until the blind choice. Keep responses separate from ordinary approval and preference records. Benchmark exact tasks, show denominators and keep independent reviewer guesses separate from self-ratings. A ranking change alone cannot establish influence or creative growth.

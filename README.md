@@ -2,7 +2,15 @@
 
 Give Reel Studio a story, a question or a moment you filmed. The agent inspects your material, compares ways to tell the story and recommends a script for approval. Its private studio can remember why an edit worked, test when that preference should apply and show which ideas it would have ranked differently.
 
-**[Try a blind comparison](examples/Whose-Taste.html)** · [Install Reel Studio](#install-reel-studio) · [See a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Read the complete guide](Reel-Styles.md)
+## Which cut would you keep?
+
+![Taste Lab shows a pottery student and two cuts of the same question. Only the size of the ₹500 price tag changes. The agent locks its pick, you choose blind, then you compare notes.](examples/Taste-Lab.gif)
+
+In this scene from *The Fourth Space*, someone says she’s learning pottery. Her friend immediately asks if she’ll sell what she makes. **How big should the price tag get for the joke to land?**
+
+[Taste Lab](plugins/reel-studio/skills/make-a-reel/references/taste-lab.md) lets you compare one editing decision at a time. In these two 24-second films, the tag changes size for 43 frames. The other 533 frames match exactly. The agent commits to a pick before you watch. You can choose either cut, both, neither or say you’re unsure. Then you compare reasons. A choice about this joke stays with this scene.
+
+**[Try a fictional bus stop comparison](examples/Whose-Taste.html)** · [Install Reel Studio](#install-reel-studio) · [See a finished reel](productions/why-bread-rises/Why-Bread-Rises-Paper-Desk.mp4) · [Read the complete guide](Reel-Styles.md)
 
 Download the HTML example and open it in a browser. It uses a fictional bus stop scene, runs offline and keeps your answers in the tab until you save them.
 
